@@ -29,7 +29,7 @@ The sync worker takes a session advisory lock before it claims anything, and wai
 
 ## Consequences
 
-A crash frees the lock with its connection, so a standby takes over. The worker holds the lock on a connection of its own (`acquireSessionLock`, `@meeplewall/db/locks`) and starts the job runner only once it holds it. Losing that connection stops the runner and exits the process, so the deploy restarts it behind the lock rather than letting it run unlocked. The image processor takes no lock: it never calls BGG.
+A crash frees the lock with its connection, so a standby takes over. A standby answers `/healthz` with 200, so a deploy that waits for it to be healthy goes on to stop the holder. The worker holds the lock on a connection of its own (`acquireSessionLock`, `@meeplewall/db/locks`) and starts the job runner only once it holds it. Losing that connection stops the runner and exits the process, so the deploy restarts it behind the lock rather than letting it run unlocked. The image processor takes no lock: it never calls BGG.
 
 ## Revisit when
 

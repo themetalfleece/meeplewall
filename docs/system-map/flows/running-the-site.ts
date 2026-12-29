@@ -107,7 +107,7 @@ export const RUNNING_THE_SITE_FLOWS: FlowGroup = {
       tells: { routes: ["/healthz"] },
       steps: [
         {
-          text: "The site owner stops the old sync worker and starts the new one first, because it prepares the database for the new version.",
+          text: "The site owner replaces the sync worker first, because the new one prepares the database for the new version.",
           boxes: ["owner", "syncWorker", "database"],
           proof: [
             {

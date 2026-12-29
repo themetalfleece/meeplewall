@@ -1,4 +1,4 @@
-import { EventEmitter } from "node:events";
+import { EventEmitter, once } from "node:events";
 import { createServer } from "node:http";
 import { hostname } from "node:os";
 import {
@@ -59,6 +59,21 @@ class FakeWorker implements RunnableWorker {
     });
     this.#events.push("run returned");
   }
+}
+
+/** A port free a moment ago: taken from the system, then released. */
+async function freePort(): Promise<number> {
+  const server = createServer();
+  server.listen(0);
+  await once(server, "listening");
+  const address = server.address();
+  server.close();
+  await once(server, "close");
+  if (address === null || typeof address === "string") {
+    throw new Error("The probe server has no port");
+  }
+
+  return address.port;
 }
 
 function parseLines(lines: string[]) {
@@ -177,6 +192,63 @@ describe("runWorkerProcess", () => {
     await fake.stop();
 
     expect(response.status).toBe(503);
+  });
+
+  it("answers /healthz with 503 while start prepares, then 200 while it stands by and the ping resolves", async () => {
+    const healthPort = await freePort();
+    const signals = new EventEmitter();
+    const events: string[] = [];
+    const steps = new EventEmitter();
+    let isDatabaseUp = true;
+    const ping = () =>
+      isDatabaseUp ? Promise.resolve() : Promise.reject(new Error("down"));
+    const health = () =>
+      fetch(`http://127.0.0.1:${healthPort}/healthz`).then(
+        (response) => response.status,
+        () => undefined
+      );
+
+    const exitCode = runWorkerProcess({
+      name: "Test worker",
+      stoppingMessage: "Stopping",
+      loadConfig: () => ({
+        logLevel: "error",
+        healthPort,
+        errorReporting: REPORTING_OFF,
+      }),
+      start: async ({ onStandby }) => {
+        await once(steps, "prepared");
+        onStandby(ping);
+        await once(steps, "alone");
+        return {
+          worker: new FakeWorker(events),
+          ping,
+          close: () => Promise.resolve(),
+        };
+      },
+      write: () => undefined,
+      signals,
+    });
+
+    await vi.waitFor(async () => {
+      expect(await health()).toBe(503);
+    });
+    steps.emit("prepared");
+    await vi.waitFor(async () => {
+      expect(await health()).toBe(200);
+    });
+    expect(events).toEqual([]);
+    isDatabaseUp = false;
+    expect(await health()).toBe(503);
+    isDatabaseUp = true;
+    steps.emit("alone");
+    await vi.waitFor(() => {
+      expect(events).toContain("run");
+    });
+    expect(await health()).toBe(200);
+
+    signals.emit("SIGTERM", "SIGTERM");
+    expect(await exitCode).toBe(0);
   });
 
   it.each(["SIGTERM", "SIGINT"] as const)(
@@ -305,15 +377,16 @@ describe("runWorkerProcess", () => {
     ]);
   });
 
-  it("logs a crash in start and exits 1", async () => {
+  it("logs a crash in start, closes the health server and exits 1", async () => {
     const lines: string[] = [];
+    const healthPort = await freePort();
 
     const exitCode = await runWorkerProcess({
       name: "Test worker",
       stoppingMessage: "Stopping",
       loadConfig: () => ({
         logLevel: "error",
-        healthPort: 0,
+        healthPort,
         errorReporting: REPORTING_OFF,
       }),
       start: () => Promise.reject(new Error("migration failed")),
@@ -329,6 +402,9 @@ describe("runWorkerProcess", () => {
         error: "migration failed",
       }),
     ]);
+    await expect(
+      fetch(`http://127.0.0.1:${healthPort}/healthz`)
+    ).rejects.toThrow();
   });
 });
 

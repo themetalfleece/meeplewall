@@ -7,7 +7,7 @@ import {
   type ReportError,
   startErrorReporting,
 } from "./error-reporting.ts";
-import { HealthServer } from "./health-server.ts";
+import { type HealthCheck, HealthServer } from "./health-server.ts";
 import { describeError, JsonLogger, type LogLevel } from "./logger.ts";
 
 const HEALTH_CHECK_TIMEOUT_MILLISECONDS = 2_000;
@@ -49,18 +49,27 @@ export interface ConnectionPool {
   on(event: "error", listener: (error: Error) => void): unknown;
 }
 
+/** What `start` is handed. */
+export interface StartContext<Config extends WorkerProcessConfig> {
+  config: Config;
+  logger: JsonLogger;
+  /** Sends an error to Sentry when the worker's DSN is set; the job worker takes it. */
+  reportError: ReportError;
+  /**
+   * Says the worker is ready but for another process that must leave first: from here to the end of
+   * `start`, `/healthz` is 200 while `ping` resolves. A deploy that stops the old process only once
+   * the new one is healthy would otherwise wait for ever.
+   */
+  onStandby: (ping: () => Promise<unknown>) => void;
+}
+
 export interface WorkerProcessOptions<Config extends WorkerProcessConfig> {
   /** Starts the lifecycle log lines: `<name> started`, `stopped` and `crashed`. */
   name: string;
   /** Logged with the signal when one arrives, such as `Stopping after the current job`. */
   stoppingMessage: string;
   loadConfig: () => Config;
-  /** `reportError` sends an error to Sentry when the worker's DSN is set; the job worker takes it. */
-  start: (context: {
-    config: Config;
-    logger: JsonLogger;
-    reportError: ReportError;
-  }) => Promise<StartedWorker>;
+  start: (context: StartContext<Config>) => Promise<StartedWorker>;
   /** Receives each log line. Defaults to stdout. */
   write?: (line: string) => void;
   /** Defaults to `process`. */
@@ -110,23 +119,35 @@ async function runStarted<Config extends WorkerProcessConfig>({
 }): Promise<void> {
   const logger = new JsonLogger({ write, level: config.logLevel });
   const workerId = createWorkerId();
-  const { worker, ping, close } = await start({
-    config,
-    logger,
-    reportError: reporter.report,
-  });
-
+  let check: HealthCheck = () => Promise.resolve(false);
+  // Listens before `start`, which may stand by for longer than a deploy waits for a healthy worker.
   const healthServer = await HealthServer.start({
     port: config.healthPort,
     timeoutMilliseconds: HEALTH_CHECK_TIMEOUT_MILLISECONDS,
-    check: async () => {
-      if (worker.isStopping) {
-        return false;
-      }
-      await ping();
-      return true;
-    },
+    check: () => check(),
   });
+  const started = await start({
+    config,
+    logger,
+    reportError: reporter.report,
+    onStandby: (ping) => {
+      check = async () => {
+        await ping();
+        return true;
+      };
+    },
+  }).catch(async (error: unknown) => {
+    await healthServer.close();
+    throw error;
+  });
+  const { worker, ping, close } = started;
+  check = async () => {
+    if (worker.isStopping) {
+      return false;
+    }
+    await ping();
+    return true;
+  };
 
   const shutDown = (signal: NodeJS.Signals) => {
     logger.info(stoppingMessage, { signal });
@@ -153,9 +174,9 @@ async function runStarted<Config extends WorkerProcessConfig>({
 
 /**
  * Runs a worker process: loads its config, starts error reporting when the config names a DSN,
- * starts the worker, serves `/healthz` beside it, and on SIGTERM or SIGINT lets the work in hand
+ * serves `/healthz`, starts the worker, and on SIGTERM or SIGINT lets the work in hand
  * finish before closing the health server and then whatever `start` opened. `/healthz` is 200 only
- * while the worker runs and `ping` resolves within 2 seconds. When the worker's `run` rejects, both
+ * while the worker runs, or stands by (`onStandby`), and `ping` resolves within 2 seconds. When the worker's `run` rejects, both
  * are still closed before the crash is logged. A crash after the config loaded is also reported,
  * and the process waits up to 2 seconds for the report to be sent before it returns, as it does for
  * any report still in flight after a clean stop. A config that fails to load is logged only: the

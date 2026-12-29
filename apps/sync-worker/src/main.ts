@@ -68,11 +68,15 @@ const exitCode = await runWorkerProcess({
   name: "Sync worker",
   stoppingMessage: "Stopping after the current job",
   loadConfig: loadWorkerConfig,
-  start: async ({ config, logger, reportError }) => {
+  start: async ({ config, logger, reportError, onStandby }) => {
     const database = createDatabase({ connectionString: config.databaseUrl });
     logIdleConnectionErrors({ pool: database.$client, logger, reportError });
     await migrateDatabase(database);
 
+    const ping = () => database.$client.query("select 1");
+    // Healthy while it waits, so a deploy that starts it before stopping the old worker goes on to
+    // stop that one, which frees the lock.
+    onStandby(ping);
     logger.info("Waiting for the sync worker lock", {
       lockKey: SYNC_WORKER_LOCK_KEY,
     });
@@ -169,7 +173,7 @@ const exitCode = await runWorkerProcess({
 
     return {
       worker: new LockHoldingWorker({ worker, lock, stopping }),
-      ping: () => database.$client.query("select 1"),
+      ping,
       close: async () => {
         goneWorkersRelease.cancel();
         await goneWorkersRelease.done;

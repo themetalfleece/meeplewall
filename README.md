@@ -97,7 +97,8 @@ start and the web app never does, so every release deploys the sync worker first
 only once the sync worker is healthy: the web app's reads expect the new schema, and every game
 request reads the game marks table `0009` adds. When a release adds a constraint the older sync
 worker can break, as the box size checks do, deploy the image processor after the sync worker,
-since both migrate on start, so no older sync worker keeps writing under the new schema.
+since both migrate on start, and have the old sync worker stopped before the new one starts: a new
+one is healthy once it has migrated, while the old one may still be finishing a job.
 
 ### What the apps expect around them
 
@@ -116,8 +117,8 @@ Any host that builds a Dockerfile works. One way:
 3. Give each the variables below. What the table calls a build arg is one of its build, and a
    BuildKit secret is mounted there.
 4. Point your domain at port 3000 of `web`. The workers need no domain.
-5. Deploy the sync worker, wait until it is healthy, then the image processor and the web app. A new
-   sync worker waits for the old one's lock, so have the old one stopped before the new one starts.
+5. Deploy the sync worker, wait until it is healthy, then the image processor and the web app. The new
+   sync worker waits for the old one's lock, so either may start or stop first.
 
 ### Environment
 

@@ -1,53 +1,42 @@
-import {
-  ArrowDownNarrowWideIcon,
-  ArrowDownWideNarrowIcon,
-} from "@meeplewall/ui/Icon";
+"use client";
+
+import { SearchIcon, SlidersHorizontalIcon } from "@meeplewall/ui/Icon";
 import { Button } from "@meeplewall/ui/molecules/Button";
-import { ChoiceGroup } from "@meeplewall/ui/molecules/ChoiceGroup";
-import { RangeSlider } from "@meeplewall/ui/molecules/RangeSlider";
-import { Select } from "@meeplewall/ui/molecules/Select";
 import { TextInput } from "@meeplewall/ui/molecules/TextInput";
 import { clsx } from "clsx";
 import {
   hasSearchOrFilter,
-  WEIGHT_SCALE,
   withoutSearchOrFilter,
 } from "@/lib/collection/collection-state";
+import { useIsNarrowScreen } from "@/lib/display/narrow-screen";
 import { routes } from "@/lib/navigation/route-params";
+import { RAIL_IDS } from "./CollectionBrowser.constants";
 import {
-  ANY_PLAY_TIME,
-  ANY_RATING,
-  PLAY_TIME_OPTIONS,
-  PLAYER_OPTIONS,
-  RAIL_IDS,
-  RATING_OPTIONS,
-  SORT_OPTIONS,
-} from "./CollectionBrowser.constants";
-import {
-  describeRange,
-  filtersToggleLabel,
-  formatScaleValue,
+  countFilters,
+  filterOpenerLabel,
   isShelfListed,
   knownPicks,
-  playersValue,
-  sliderRange,
 } from "./CollectionBrowser.data";
+import { useFilterDialog, useTagDialog } from "./CollectionBrowser.hooks";
 import styles from "./CollectionBrowser.module.css";
 import type { RailProps } from "./CollectionBrowser.types";
+import { FilterControls } from "./FilterControls.component";
+import { FilterDialog } from "./FilterDialog.component";
 import { ShelfCheck } from "./ShelfCheck.component";
-import { TagFilter } from "./TagFilter.component";
+import { TagDialog } from "./TagDialog.component";
 
-function weightText({ thumb, value }: { thumb: "min" | "max"; value: number }) {
-  const end = thumb === "min" ? "from" : "to";
-  return `weight ${end} ${formatScaleValue(value)}`;
-}
+const SEARCH_LABEL = "Search names and tags";
+
+/** Short enough for the narrowest phone's field, whose label the stylesheet hides. */
+const SEARCH_PLACEHOLDER = "Search";
 
 /**
- * The collection's rail: a check per shelf that holds games, with its count, the search, the sort and its
- * direction, and the filters: players, optimal players, play time, weight, rating and tag. Every control changes the list as it moves,
- * so nothing is submitted; Enter in the search only writes the address at once. A filter that is set is
- * drawn apart from one left at "Any", and "Clear filters" stands over the search, in reach as the rail scrolls. Below 768 px the sort and filters fold behind a "Sort and
- * filter" button, which says how many are set, open from the start when the address sets one of them.
+ * The collection's rail: a check per shelf that holds games, with its count, the search, and the
+ * sort and filters (`FilterControls`). Every control changes the list as it moves, so nothing is
+ * submitted; Enter in the search only writes the address at once. "Clear filters" stands over the
+ * search, in reach as the rail scrolls. Below 768 px the search and a "Filter" button, which says
+ * how many are set, stay at the window's top as the games scroll, and the button opens the sort
+ * and filters in a dialog (`FilterDialog`); "Clear filters" is in its foot there.
  */
 export function Rail({
   username,
@@ -58,15 +47,27 @@ export function Rail({
   isInteractive,
   searchRef,
   handlers,
-  filters,
 }: RailProps) {
+  const isNarrow = useIsNarrowScreen();
+  const filterDialog = useFilterDialog({ isNarrow });
+  const tagDialog = useTagDialog({ fallbackRef: filterDialog.openerRef });
   const hasFilter = hasSearchOrFilter(query);
   const listedShelves = shelves.filter((shelf) =>
     isShelfListed({ shelf, chosen: query.shelves })
   );
   const picked = knownPicks({ picked: query.tags, tags });
-  const isAscending = query.direction === "asc";
-  const directionLabel = isAscending ? "Ascending" : "Descending";
+  const filterCount = countFilters({ ...query, tags: picked });
+  const controls = (
+    <FilterControls
+      query={query}
+      tags={tags}
+      picked={picked}
+      isInteractive={isInteractive}
+      handlers={handlers}
+      tagOpenerRef={tagDialog.openerRef}
+      onOpenTags={tagDialog.handleOpen}
+    />
+  );
 
   return (
     <search className={styles.rail} aria-label="Shelves, search and filters">
@@ -111,116 +112,70 @@ export function Rail({
             </Button>
           )}
         </div>
-        <TextInput
-          ref={searchRef}
-          id={RAIL_IDS.search}
-          type="search"
-          label="Search names and tags"
-          value={query.search}
-          onChange={handlers.handleSearchChange}
-          onKeyDown={handlers.handleSearchKeyDown}
-          enterKeyHint="search"
-          autoComplete="off"
-          spellCheck={false}
-        />
-        <Button
-          className={styles.filtersToggle}
-          appearance="secondary"
-          aria-expanded={filters.isOpen}
-          aria-controls={RAIL_IDS.filters}
-          onClick={filters.handleToggle}
-        >
-          {filtersToggleLabel({ ...query, tags: picked })}
-        </Button>
-        <div
-          className={styles.filters}
-          id={RAIL_IDS.filters}
-          data-open={filters.isOpen ? "true" : "false"}
-        >
-          <div className={styles.sort}>
-            <Select
-              id={RAIL_IDS.sort}
-              label="Sort by"
-              options={SORT_OPTIONS}
-              value={query.sort}
-              onChange={handlers.handleSortChange}
-            />
-            <Button
-              className={styles.direction}
-              appearance="secondary"
-              aria-label={`Sort direction: ${directionLabel}`}
-              title={directionLabel}
-              onClick={handlers.handleDirectionClick}
-            >
-              {isAscending ? (
-                <ArrowDownNarrowWideIcon size={20} />
-              ) : (
-                <ArrowDownWideNarrowIcon size={20} />
-              )}
-            </Button>
-          </div>
-          <ChoiceGroup
-            id={RAIL_IDS.players}
-            label="Players"
-            choices={PLAYER_OPTIONS}
-            value={playersValue(query.players)}
-            onChange={handlers.handlePlayersChange}
-            isSet={query.players !== null}
+        <div className={styles.searchBar} data-pinned-bar="">
+          <TextInput
+            ref={searchRef}
+            className={styles.search}
+            id={RAIL_IDS.search}
+            type="search"
+            label={SEARCH_LABEL}
+            icon={<SearchIcon size={18} />}
+            placeholder={SEARCH_PLACEHOLDER}
+            value={query.search}
+            onChange={handlers.handleSearchChange}
+            onClear={handlers.handleSearchClear}
+            onKeyDown={handlers.handleSearchKeyDown}
+            enterKeyHint="search"
+            autoComplete="off"
+            spellCheck={false}
           />
-          <ChoiceGroup
-            id={RAIL_IDS.optimalPlayers}
-            label="Optimal players"
-            choices={PLAYER_OPTIONS}
-            value={playersValue(query.optimalPlayers)}
-            onChange={handlers.handleOptimalPlayersChange}
-            isSet={query.optimalPlayers !== null}
-          />
-          <Select
-            id={RAIL_IDS.playTime}
-            label="Play time"
-            options={PLAY_TIME_OPTIONS}
-            value={query.playTime ?? ANY_PLAY_TIME}
-            onChange={handlers.handlePlayTimeChange}
-            isSet={query.playTime !== null}
-          />
-          <RangeSlider
-            id={RAIL_IDS.weight}
-            label="Weight"
-            summary={describeRange(query.weight)}
-            min={WEIGHT_SCALE.min}
-            max={WEIGHT_SCALE.max}
-            step={0.5}
-            value={sliderRange({ filter: query.weight, scale: WEIGHT_SCALE })}
-            onValueChange={handlers.handleWeightChange}
-            thumbLabels={{ min: "Lowest weight", max: "Highest weight" }}
-            valueText={weightText}
-            isSet={query.weight !== null}
-            disabled={!isInteractive}
-          />
-          <div className={styles.rating}>
-            <ChoiceGroup
-              id={RAIL_IDS.rating}
-              label="Rating"
-              choices={RATING_OPTIONS}
-              value={query.rating === null ? ANY_RATING : String(query.rating)}
-              onChange={handlers.handleRatingChange}
-              isSet={query.rating !== null}
-              aria-describedby={RAIL_IDS.ratingHint}
-            />
-            <p className={styles.hint} id={RAIL_IDS.ratingHint}>
-              The owner's own rating where they gave one, else BGG's average.
-            </p>
-          </div>
-          {tags !== null && (
-            <TagFilter
-              tags={tags}
-              picked={picked}
-              gameCount={gameCount}
-              onToggle={handlers.handleTagToggle}
-              onOpen={filters.open}
-            />
-          )}
+          <Button
+            ref={filterDialog.openerRef}
+            className={styles.filterOpener}
+            appearance="secondary"
+            aria-haspopup="dialog"
+            aria-label={filterOpenerLabel(filterCount)}
+            onClick={filterDialog.handleOpen}
+          >
+            <SlidersHorizontalIcon size={18} aria-hidden="true" />
+            Filter
+            {filterCount > 0 && (
+              <span className={styles.filterCount}>{filterCount}</span>
+            )}
+          </Button>
         </div>
+        {isNarrow ? (
+          <FilterDialog
+            dialogRef={filterDialog.dialogRef}
+            username={username}
+            query={query}
+            gameCount={gameCount}
+            onClearFilters={handlers.handleClearFilters}
+            onClose={filterDialog.handleClose}
+            onClosed={filterDialog.handleClosed}
+          >
+            {controls}
+          </FilterDialog>
+        ) : (
+          <div
+            ref={filterDialog.inlineRef}
+            className={styles.filters}
+            tabIndex={-1}
+          >
+            {controls}
+          </div>
+        )}
+        {tags !== null && (
+          <TagDialog
+            dialogRef={tagDialog.dialogRef}
+            tags={tags}
+            picked={picked}
+            gameCount={gameCount ?? 0}
+            onToggle={handlers.handleTagToggle}
+            onClose={tagDialog.handleClose}
+            onClosed={tagDialog.handleClosed}
+          />
+        )}
       </div>
     </search>
   );

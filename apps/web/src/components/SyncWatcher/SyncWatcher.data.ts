@@ -14,6 +14,9 @@ import type { StartKind, StartResult } from "./SyncWatcher.types";
 
 const DEFAULT_RETRY_AFTER_SECONDS = 60;
 
+const REFRESH_LABEL = "Refresh from BGG";
+const REFRESHING_LABEL = "Refreshing from BGG";
+
 const GAMES: CountedNoun = { one: "game", other: "games" };
 const SECONDS: CountedNoun = { one: "second", other: "seconds" };
 
@@ -335,7 +338,7 @@ export function syncButtonLabel({
   isBusy: boolean;
 }): string {
   if (isBusy) {
-    return "Refreshing from BGG";
+    return REFRESHING_LABEL;
   }
   if (result?.kind === "refused") {
     if (result.refusal === "verify_failed") {
@@ -347,7 +350,12 @@ export function syncButtonLabel({
     return "Try again";
   }
 
-  return "Refresh from BGG";
+  return REFRESH_LABEL;
+}
+
+/** Whether the button's label offers a retry, which its icon alone would not say. */
+export function isRetryLabel(label: string): boolean {
+  return label !== REFRESH_LABEL && label !== REFRESHING_LABEL;
 }
 
 /**

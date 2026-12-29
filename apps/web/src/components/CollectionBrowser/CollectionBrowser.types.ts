@@ -50,6 +50,8 @@ export interface RailHandlers {
     checked: boolean;
   }) => void;
   handleSearchChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  /** The search field's own clear button. */
+  handleSearchClear: () => void;
   handleSearchKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
   handleSortChange: (event: ChangeEvent<HTMLSelectElement>) => void;
   handleDirectionClick: () => void;
@@ -72,21 +74,36 @@ export interface RailProps {
    * shown, where no game of the collection has any.
    */
   tags: readonly TagCount[] | null;
-  /** How many games show, which the tag dialog says as its picks change. */
-  gameCount: number;
+  /** How many games show, which the dialogs say as a pick changes it; null with none stored yet. */
+  gameCount: number | null;
   /** False until scripts run: the sliders, which only scripts can apply, wait for them. */
   isInteractive: boolean;
   searchRef?: RefObject<HTMLInputElement | null> | undefined;
   handlers: RailHandlers;
-  filters: FilterDisclosure;
 }
 
-/** Whether the phone's "Sort and filter" group is open, and its button's handler. */
-export interface FilterDisclosure {
-  isOpen: boolean;
-  handleToggle: () => void;
-  /** Unfolds the filters, whatever they were. */
-  open: () => void;
+/** The sort and every filter, beside the games or in the phone's dialog. */
+export interface FilterControlsProps
+  extends Pick<RailProps, "query" | "tags" | "isInteractive" | "handlers"> {
+  /** The ids of the picked tags the collection has. */
+  picked: readonly number[];
+  tagOpenerRef: RefObject<HTMLButtonElement | null>;
+  onOpenTags: () => void;
+}
+
+/** The phone's dialog of the sort and filters, which are its children. */
+export interface FilterDialogProps {
+  dialogRef: RefObject<HTMLDialogElement | null>;
+  username: string | null;
+  query: CollectionQuery;
+  /** How many games show, which its closing button says; null with none stored yet. */
+  gameCount: number | null;
+  onClearFilters: RailHandlers["handleClearFilters"];
+  /** Closes the dialog. */
+  onClose: () => void;
+  /** Runs once it closed, however it did. */
+  onClosed: () => void;
+  children: ReactNode;
 }
 
 export interface ShelfCheckProps {
@@ -99,16 +116,21 @@ export interface TagFilterProps {
   tags: readonly TagCount[];
   /** The ids of the picked tags. */
   picked: readonly number[];
-  /** How many games show with them. */
-  gameCount: number;
   onToggle: RailHandlers["handleTagToggle"];
-  /** Runs as the dialog opens. */
+  /** The button that opens the dialog, which takes the focus of a removed tag. */
+  openerRef: RefObject<HTMLButtonElement | null>;
   onOpen: () => void;
 }
 
-export interface TagDialogProps extends Omit<TagFilterProps, "onOpen"> {
+export interface TagDialogProps
+  extends Pick<TagFilterProps, "tags" | "picked" | "onToggle"> {
+  /** How many games show with the picked tags. */
+  gameCount: number;
   dialogRef: RefObject<HTMLDialogElement | null>;
+  /** Closes the dialog. */
   onClose: () => void;
+  /** Runs once it closed, however it did. */
+  onClosed: () => void;
 }
 
 export interface PickedTagProps {
@@ -136,7 +158,7 @@ export interface TagSearch {
   handleSearchChange: (event: ChangeEvent<HTMLInputElement>) => void;
   handleToggle: RailHandlers["handleTagToggle"];
   /** Empties the field, as the dialog closes. */
-  handleReset: () => void;
+  handleClosed: () => void;
 }
 
 export interface EmptyStateProps {
@@ -174,7 +196,6 @@ export interface CollectionBrowserState {
   /** Which empty state the games show, or null while there are games or nothing is stored. */
   emptyState: EmptyStateKind;
   announcement: LiveAnnouncement;
-  filters: FilterDisclosure;
   handleViewPick: ViewPickHandler;
   searchRef: RefObject<HTMLInputElement | null>;
   handlers: RailHandlers;

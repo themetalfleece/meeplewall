@@ -230,6 +230,11 @@ export async function inspectPage(page: Page): Promise<PageInspection> {
           if (!target.isSmall || isInSentence(target.control)) {
             return false;
           }
+          // One under what stays in place over the page, such as a sheet, takes no press there.
+          const isInWindow = target.y >= 0 && target.y < window.innerHeight;
+          if (isInWindow && !isReachable(target.control)) {
+            return false;
+          }
           // Spaced: a 24 px circle on its middle meets no other target, nor a small one's circle.
           return targets.some((other) => {
             if (
@@ -266,8 +271,9 @@ export async function inspectPage(page: Page): Promise<PageInspection> {
       return [...document.querySelectorAll(selector)].filter(isShown).length;
     }
 
-    // A modal dialog blocks the page behind it, so only its own controls are to be reached.
-    const modal = document.querySelector("dialog:modal");
+    // A modal dialog blocks the page behind it, so only its own controls are to be reached. Of two,
+    // the later in the page is the one opened from the other.
+    const modal = [...document.querySelectorAll("dialog:modal")].at(-1);
     const controls = [
       ...(modal ?? document).querySelectorAll(CONTROL_SELECTOR),
     ].filter(

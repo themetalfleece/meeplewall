@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { Activity, act, type ReactNode } from "react";
+import { Activity, act, createRef, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -83,7 +83,7 @@ vi.mock(
 
 const { CollectionBrowser } = await import("./CollectionBrowser.component");
 const { CopyLink } = await import("./CopyLink.component");
-const { TagFilter } = await import("./TagFilter.component");
+const { TagDialog } = await import("./TagDialog.component");
 const { useCollectionBrowser } = await import("./CollectionBrowser.hooks");
 const { navigationsNoted } = await import(
   "@/components/GameSheet/GameSheet.hooks"
@@ -1025,16 +1025,19 @@ describe("CollectionBrowser's filter by tag", () => {
   );
 
   it("closes its dialog as the router hides the page, so the next page is not left behind a modal", () => {
+    const dialogRef = createRef<HTMLDialogElement>();
     function renderPage(mode: "visible" | "hidden") {
       act(() => {
         root.render(
           <Activity mode={mode}>
-            <TagFilter
+            <TagDialog
+              dialogRef={dialogRef}
               tags={[]}
               picked={[]}
               gameCount={0}
               onToggle={vi.fn()}
-              onOpen={vi.fn()}
+              onClose={vi.fn()}
+              onClosed={vi.fn()}
             />
           </Activity>
         );
@@ -1073,6 +1076,23 @@ describe("CollectionBrowser's filter by tag", () => {
     act(() => picks.pick(2072));
 
     expect(pushState).toHaveBeenLastCalledWith(null, "", "/u/Alice?players=3");
+  });
+
+  it("shows every game again once the search is cleared by its button", () => {
+    const { pushState } = renderBrowser({
+      initialQuery: query({ search: "catan" }),
+    });
+    const before = shownIds().length;
+
+    act(() => {
+      container
+        .querySelector<HTMLElement>('[aria-label="Clear search"]')
+        ?.click();
+    });
+
+    expect(shownIds().length).toBeGreaterThan(before);
+    expect(pushState).toHaveBeenLastCalledWith(null, "", "/u/Alice");
+    expect(document.activeElement).toBe(inputLabelled("Search names and tags"));
   });
 
   it("finds games by a tag typed in the search", () => {
@@ -1583,12 +1603,19 @@ describe("CollectionBrowser's address", () => {
   });
 });
 
+/** No view is on the page the probe runs on. */
+const NO_VIEW = { current: null };
+
 /** The view each render of `ViewProbe` drew the games in, in render order. */
 const probedViews: (string | null)[] = [];
 
 /** Runs the browser's state hook on a bare address and records the view each render draws. */
 function ViewProbe() {
-  const state = useCollectionBrowser({ items: ITEMS, tags: [] });
+  const state = useCollectionBrowser({
+    items: ITEMS,
+    tags: [],
+    viewRef: NO_VIEW,
+  });
   probedViews.push(state.shownQuery.view);
 
   return null;
@@ -1907,40 +1934,111 @@ describe("CollectionBrowser's views", () => {
   });
 });
 
-describe("CollectionBrowser's phone disclosure", () => {
-  it("folds the sort and filters behind a button, closed for the defaults", () => {
+describe("CollectionBrowser on a phone", () => {
+  const PHONE_QUERY = "(max-width: 767.98px)";
+
+  beforeEach(() => {
+    vi.stubGlobal("matchMedia", (media: string) => ({
+      matches: media === PHONE_QUERY,
+      media,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    vi.unstubAllGlobals();
+  });
+
+  function opener(): HTMLElement {
+    const found = container.querySelector<HTMLElement>(
+      'button[aria-label^="Sort and filter"]'
+    );
+    if (found === null) {
+      throw new Error("No button opens the filters");
+    }
+
+    return found;
+  }
+
+  /** The dialog of the sort and filters, given the modal methods jsdom lacks. */
+  function filterDialog(): HTMLDialogElement {
+    const dialog = selectLabelled("Sort by").closest("dialog");
+    if (dialog === null) {
+      throw new Error("The sort is in no dialog");
+    }
+    dialog.showModal = vi.fn(() => dialog.setAttribute("open", ""));
+    dialog.close = vi.fn(() => dialog.removeAttribute("open"));
+
+    return dialog;
+  }
+
+  it("opens the sort and filters in a dialog, whose button says how many games they leave", () => {
     renderBrowser();
-    const toggle = button("Sort and filter");
-    const region = container.querySelector(
-      `#${toggle.getAttribute("aria-controls")}`
+    const dialog = filterDialog();
+
+    act(() => opener().click());
+    expect(dialog.open).toBe(true);
+    act(() => radio({ group: "Players", choice: "2" }).click());
+
+    expect(opener().getAttribute("aria-label")).toBe("Sort and filter, 1 set");
+    const show = [...dialog.querySelectorAll("button")].find((candidate) =>
+      candidate.textContent?.startsWith("Show ")
     );
-    expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    expect(region?.getAttribute("data-open")).toBe("false");
-
-    act(() => {
-      toggle.click();
-    });
-
-    expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    expect(region?.getAttribute("data-open")).toBe("true");
+    expect(show?.textContent).toMatch(/^Show \d+ games?$/);
+    act(() => show?.click());
+    expect(dialog.open).toBe(false);
   });
 
-  it("opens when the load takes up an address that sets a sort or a filter", () => {
-    renderBrowser({ address: "/u/Alice?players=2", initialQuery: query() });
-
-    expect(button("Sort and filter (1)").getAttribute("aria-expanded")).toBe(
-      "true"
-    );
-    expect(radio({ group: "Players", choice: "2" }).checked).toBe(true);
-  });
-
-  it("starts open when the address sets a sort or a filter", () => {
+  it("keeps the dialog closed for an address that sets a filter, whose count its button says", () => {
     renderBrowser({ initialQuery: query({ players: 2 }) });
 
-    expect(button("Sort and filter (1)").getAttribute("aria-expanded")).toBe(
-      "true"
-    );
+    expect(filterDialog().open).toBe(false);
+    expect(opener().getAttribute("aria-label")).toBe("Sort and filter, 1 set");
   });
+
+  it("clears the filters from the dialog, focus on its title, since the link hides", () => {
+    renderBrowser({ initialQuery: query({ players: 2 }) });
+    const dialog = filterDialog();
+    act(() => opener().click());
+    const clear = [...dialog.querySelectorAll("a")].find(
+      (link) => link.textContent === "Clear filters"
+    );
+
+    act(() => clear?.click());
+
+    expect(opener().getAttribute("aria-label")).toBe("Sort and filter");
+    expect(dialog.open).toBe(true);
+    expect(document.activeElement).toBe(dialog.querySelector("h2"));
+  });
+
+  it.each([
+    { where: "above the window", top: -900, isScrolled: true },
+    { where: "in sight", top: 200, isScrolled: false },
+  ])(
+    "shows a changed list from its start when that is $where: $isScrolled",
+    ({ top, isScrolled }) => {
+      const scrollIntoView = vi.fn();
+      Object.defineProperty(Element.prototype, "scrollIntoView", {
+        value: scrollIntoView,
+        configurable: true,
+      });
+      vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
+        () => new DOMRect(0, top, 300, 200)
+      );
+      renderBrowser();
+      scrollIntoView.mockClear();
+
+      enter({
+        control: inputLabelled("Search names and tags"),
+        value: "cat",
+        event: "input",
+      });
+
+      expect(scrollIntoView).toHaveBeenCalledTimes(isScrolled ? 1 : 0);
+    }
+  );
 });
 
 describe("CollectionBrowser beside an open game", () => {

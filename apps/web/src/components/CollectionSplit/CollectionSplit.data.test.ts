@@ -65,6 +65,7 @@ describe("centredScrollTop", () => {
       centredScrollTop({
         scrollY: 100,
         viewportHeight: 800,
+        coveredTop: 0,
         entryTop: 900,
         entryHeight: 200,
         splitBottom: 5000,
@@ -77,6 +78,7 @@ describe("centredScrollTop", () => {
       centredScrollTop({
         scrollY: 0,
         viewportHeight: 800,
+        coveredTop: 0,
         entryTop: 1900,
         entryHeight: 200,
         splitBottom: 2200,
@@ -89,11 +91,25 @@ describe("centredScrollTop", () => {
       centredScrollTop({
         scrollY: 0,
         viewportHeight: 800,
+        coveredTop: 0,
         entryTop: 100,
         entryHeight: 100,
         splitBottom: 600,
       })
     ).toBe(0);
+  });
+
+  it("centres it under a pinned bar, its top first where it is the taller", () => {
+    const place = {
+      scrollY: 0,
+      viewportHeight: 256,
+      coveredTop: 56,
+      entryTop: 900,
+      splitBottom: null,
+    };
+
+    expect(centredScrollTop({ ...place, entryHeight: 100 })).toBe(794);
+    expect(centredScrollTop({ ...place, entryHeight: 300 })).toBe(844);
   });
 });
 

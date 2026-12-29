@@ -1,6 +1,6 @@
 "use client";
 
-import { Surface } from "@meeplewall/ui/atoms/Surface";
+import { RefreshCwIcon } from "@meeplewall/ui/Icon";
 import { Button } from "@meeplewall/ui/molecules/Button";
 import { useIsHydrated } from "@/lib/display/hydration";
 import { isSyncActive } from "@/lib/sync/sync-status";
@@ -9,6 +9,7 @@ import {
   describeStartResult,
   describeSync,
   hasSyncStopped,
+  isRetryLabel,
   syncButtonLabel,
 } from "./SyncWatcher.data";
 import {
@@ -24,7 +25,8 @@ import type { SyncWatcherProps } from "./SyncWatcher.types";
  * progress, and offers a refresh, or a retry when a request started nothing. A start, an end, a
  * failure and a refusal are announced through one live region; the batch count sits outside it.
  * Its times turn to the reader's own clock once the page has hydrated, before the region starts to
- * announce. Sends the view beacon.
+ * announce. One line at rest, a phone's button showing its icon alone unless it offers a retry.
+ * Sends the view beacon.
  */
 export function SyncWatcher({
   username,
@@ -51,6 +53,7 @@ export function SyncWatcher({
     startKind: startRequest.variables,
   });
   const progress = describeProgress({ status, fetchedAt });
+  const label = syncButtonLabel({ status, result: startRequest.data, isBusy });
   const isStopped = hasSyncStopped({
     status,
     fetchedAt,
@@ -60,7 +63,7 @@ export function SyncWatcher({
   });
 
   return (
-    <Surface className={styles.bar}>
+    <div className={styles.bar}>
       <div
         className={styles.status}
         role="status"
@@ -88,11 +91,19 @@ export function SyncWatcher({
           onClick={handleSyncClick}
           aria-disabled={isBusy ? "true" : undefined}
         >
-          <span className={styles.buttonLabel}>
-            {syncButtonLabel({ status, result: startRequest.data, isBusy })}
+          <RefreshCwIcon
+            className={styles.buttonIcon}
+            size={16}
+            aria-hidden="true"
+          />
+          <span
+            className={styles.buttonLabel}
+            data-retry={isRetryLabel(label) ? "" : undefined}
+          >
+            {label}
           </span>
         </Button>
       )}
-    </Surface>
+    </div>
   );
 }

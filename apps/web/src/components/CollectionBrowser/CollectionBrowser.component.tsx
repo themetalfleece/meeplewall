@@ -50,6 +50,7 @@ export function CollectionBrowser({
   tags,
   children,
 }: CollectionBrowserProps) {
+  const viewRef = useRef<HTMLElement>(null);
   const {
     query,
     shownQuery,
@@ -58,16 +59,14 @@ export function CollectionBrowser({
     scale,
     emptyState,
     announcement,
-    filters,
     handleViewPick,
     searchRef,
     handlers,
-  } = useCollectionBrowser({ items, tags });
+  } = useCollectionBrowser({ items, tags, viewRef });
   const isHydrated = useIsHydrated();
   const openGameId = useOpenGameId();
   const isGameRoute = useIsGameRoute();
   const wall = useCollectionWall({ hasEntries: entries.length > 0 });
-  const viewRef = useRef<HTMLElement>(null);
   useReloadPlace({ viewRef, openGameId, items });
   useOpenEntry({ openGameId, viewRef });
   useRedrawOnResize({ elementRef: viewRef, redraw: wall.redraw });
@@ -91,11 +90,10 @@ export function CollectionBrowser({
           query={query}
           shelves={railShelvesOf({ shelves, isStored: items !== null })}
           tags={tagCounts}
-          gameCount={entries.length}
+          gameCount={items === null ? null : entries.length}
           isInteractive={isHydrated}
           searchRef={searchRef}
           handlers={handlers}
-          filters={filters}
         />
         <section
           ref={viewRef}

@@ -39,6 +39,7 @@ import {
 import { MAIN_CONTENT_ID } from "@/components/SkipLink/SkipLink.constants";
 import { followedSearch } from "@/lib/collection/collection-state";
 import { isKeyboardClick } from "@/lib/display/keyboard-click";
+import { pinnedBarHeight } from "@/lib/display/pinned-bar";
 import { gameNameOf } from "@/lib/game/game-link";
 import {
   HeldNavigations,
@@ -1369,6 +1370,7 @@ function centreInWindow({
     top: centredScrollTop({
       scrollY: window.scrollY,
       viewportHeight: collectionWindowHeight(sheetPercent),
+      coveredTop: pinnedBarHeight(),
       entryTop: entryBox.top,
       entryHeight: entryBox.height,
       splitBottom: split === null ? null : split.getBoundingClientRect().bottom,
@@ -1378,7 +1380,7 @@ function centreInWindow({
   holdInWindow({ element: entry, top: entry.getBoundingClientRect().top });
 }
 
-/** Whether any part of `element` lies outside what the collection shows in. */
+/** Whether any part of `element` lies outside what the collection shows in, or under its bar. */
 function isOffScreen({
   element,
   sheetPercent,
@@ -1388,7 +1390,10 @@ function isOffScreen({
 }): boolean {
   const rect = element.getBoundingClientRect();
 
-  return rect.top < 0 || rect.bottom > collectionWindowHeight(sheetPercent);
+  return (
+    rect.top < pinnedBarHeight() ||
+    rect.bottom > collectionWindowHeight(sheetPercent)
+  );
 }
 
 function prefersReducedMotion(): boolean {
@@ -1468,16 +1473,17 @@ function isLeaving({
 
 /**
  * Scrolls the window at once by as little as brings `entry` into it, its top first where it is
- * taller than the window. It measures against the whole window, not the page's scroll padding,
+ * taller than the window. It measures against the window under a phone's pinned bar, not the page's scroll padding,
  * which still holds the sheet's room while the sheet slides out.
  */
 function scrollJustIntoView(entry: HTMLElement): void {
   const box = entry.getBoundingClientRect();
+  const topGap = box.top - pinnedBarHeight();
   let by = 0;
-  if (box.top < 0) {
-    by = box.top;
+  if (topGap < 0) {
+    by = topGap;
   } else if (box.bottom > window.innerHeight) {
-    by = Math.min(box.bottom - window.innerHeight, box.top);
+    by = Math.min(box.bottom - window.innerHeight, topGap);
   }
   if (by !== 0) {
     window.scrollTo({ top: window.scrollY + by, behavior: "instant" });

@@ -46,6 +46,8 @@ import {
   withoutSearchOrFilter,
 } from "@/lib/collection/collection-state";
 import type { CollectionCard } from "@/lib/collection/collections";
+import { isNarrowScreen } from "@/lib/display/narrow-screen";
+import { pinnedBarHeight } from "@/lib/display/pinned-bar";
 import { isTouchFirst } from "@/lib/display/touch";
 import { warnStorageWriteFailed } from "@/lib/errors/storage-write-warning";
 import {
@@ -63,7 +65,6 @@ import {
   collectionAddress,
   describeGameCount,
   emptyStateOf,
-  hasSortOrFilter,
   isPlainClick,
   isShelfListed,
   parseStoredView,
@@ -81,12 +82,13 @@ import {
 import type {
   CollectionBrowserState,
   CopyLinkProps,
-  FilterDisclosure,
+  FilterDialogProps,
   LiveAnnouncement,
   PendingAddress,
   QueryChangeKind,
   RailHandlers,
   ShelfCheckProps,
+  TagDialogProps,
   TagFilterProps,
   TagSearch,
   ViewPickHandler,
@@ -191,18 +193,15 @@ function useAddressQuery(): { key: string; query: CollectionQuery } {
  * without a new history entry, so a link holding defaults, junk or repeats reads as the state it
  * opened, and a stored view shows in the address. It runs in a layout effect, so the hydrated
  * page's first paint draws the stored view; the server's HTML, painted before hydration, still
- * shows the column, since the server cannot read the device's storage. An address that
- * sets a sort or a filter opens the phone's "Sort and filter" group. Returns the pathname the
+ * shows the column, since the server cannot read the device's storage. Returns the pathname the
  * page loaded on, which the history handler checks.
  */
 function useAddressOnLoad({
   query,
   takeUp,
-  openFilters,
 }: {
   query: CollectionQuery;
   takeUp: (query: CollectionQuery) => void;
-  openFilters: () => void;
 }): RefObject<string | null> {
   const loadedPathname = useRef<string | null>(null);
   const { renderedSearch } = use(HeldNavigationsContext);
@@ -215,9 +214,6 @@ function useAddressOnLoad({
     });
     if (!isSameState({ first: opened, second: query })) {
       takeUp(opened);
-      if (hasSortOrFilter(opened)) {
-        openFilters();
-      }
     }
     const plain = collectionQueryString(opened);
     if (plain !== search) {
@@ -236,22 +232,17 @@ function useAddressOnLoad({
 }
 
 /**
- * Whether the phone's "Sort and filter" group is open, its button's handler, and a way to open
- * it. It starts open when the first state sets a sort, a direction or a filter, so a shared link
- * shows what narrowed it, and the load opens it for an address that does.
+ * On a phone, whose search and filters stay in reach however far the games are scrolled, puts the
+ * list's start back under them once a change makes another list, which would else show from its
+ * middle or its end. Beside the games, and with the start in sight, it moves nothing.
  */
-function useFilterDisclosure(initialQuery: CollectionQuery): FilterDisclosure {
-  const [isOpen, setIsOpen] = useState(() => hasSortOrFilter(initialQuery));
-
-  function handleToggle() {
-    setIsOpen((wasOpen) => !wasOpen);
+function showListStart(view: HTMLElement | null): void {
+  if (view === null || !isNarrowScreen()) {
+    return;
   }
-
-  function open() {
-    setIsOpen(true);
+  if (view.getBoundingClientRect().top < pinnedBarHeight()) {
+    view.scrollIntoView({ block: "start", behavior: "instant" });
   }
-
-  return { isOpen, handleToggle, open };
 }
 
 /**
@@ -269,9 +260,12 @@ function useFilterDisclosure(initialQuery: CollectionQuery): FilterDisclosure {
 export function useCollectionBrowser({
   items,
   tags,
+  viewRef,
 }: {
   items: CollectionCard[] | null;
   tags: CollectionTag[];
+  /** The view that holds the games. */
+  viewRef: RefObject<HTMLElement | null>;
 }): CollectionBrowserState {
   const address = useAddressQuery();
   const initialQuery = address.query;
@@ -371,11 +365,9 @@ export function useCollectionBrowser({
     setRestoredQuery(next);
   }
 
-  const filters = useFilterDisclosure(initialQuery);
   const loadedPathname = useAddressOnLoad({
     query,
     takeUp: takeUpAtOnce,
-    openFilters: filters.open,
   });
 
   /** Announces the count `next` shows, after the view's name where the visitor picked a view. */
@@ -561,6 +553,15 @@ export function useCollectionBrowser({
     throw new Error(`Unknown query change: ${String(unknownKind)}`);
   }
 
+  /** A change made in the rail, which the list shows from its start. */
+  function changeFromRail(change: {
+    next: CollectionQuery;
+    kind: QueryChangeKind;
+  }): void {
+    changeQuery(change);
+    showListStart(viewRef.current);
+  }
+
   const handlePopState = useEffectEvent(() => {
     // Back to another route fires here before this page goes; its address is not this page's.
     // A game open in the collection's pane is the same collection.
@@ -635,7 +636,7 @@ export function useCollectionBrowser({
     shelf: CollectionShelf;
     checked: boolean;
   }) {
-    changeQuery({
+    changeFromRail({
       next: {
         ...query,
         shelves: toggleShelf({ shelves: query.shelves, shelf, checked }),
@@ -645,7 +646,7 @@ export function useCollectionBrowser({
   }
 
   function handleSearchChange(event: ChangeEvent<HTMLInputElement>) {
-    changeQuery({
+    changeFromRail({
       next: { ...query, search: event.target.value },
       kind: "typing",
     });
@@ -656,32 +657,32 @@ export function useCollectionBrowser({
     if (sort === null) {
       return;
     }
-    changeQuery({ next: withSort({ query, sort }), kind: "picking" });
+    changeFromRail({ next: withSort({ query, sort }), kind: "picking" });
   }
 
   function handleDirectionClick() {
-    changeQuery({
+    changeFromRail({
       next: { ...query, direction: reversedDirection(query) },
       kind: "picking",
     });
   }
 
   function handlePlayersChange(event: ChangeEvent<HTMLInputElement>) {
-    changeQuery({
+    changeFromRail({
       next: { ...query, players: playersFromValue(event.target.value) },
       kind: "sliding",
     });
   }
 
   function handleOptimalPlayersChange(event: ChangeEvent<HTMLInputElement>) {
-    changeQuery({
+    changeFromRail({
       next: { ...query, optimalPlayers: playersFromValue(event.target.value) },
       kind: "sliding",
     });
   }
 
   function handlePlayTimeChange(event: ChangeEvent<HTMLSelectElement>) {
-    changeQuery({
+    changeFromRail({
       next: { ...query, playTime: playTimeFromValue(event.target.value) },
       kind: "picking",
     });
@@ -694,7 +695,7 @@ export function useCollectionBrowser({
     tagId: number;
     checked: boolean;
   }) {
-    changeQuery({
+    changeFromRail({
       next: {
         ...query,
         tags: toggleTag({
@@ -708,14 +709,14 @@ export function useCollectionBrowser({
   }
 
   function handleWeightChange(range: FilterRange) {
-    changeQuery({
+    changeFromRail({
       next: { ...query, weight: rangeFilter({ range, scale: WEIGHT_SCALE }) },
       kind: "sliding",
     });
   }
 
   function handleRatingChange(event: ChangeEvent<HTMLInputElement>) {
-    changeQuery({
+    changeFromRail({
       next: { ...query, rating: parseRatingMinimum(event.target.value) },
       kind: "sliding",
     });
@@ -743,7 +744,7 @@ export function useCollectionBrowser({
       return;
     }
     event.preventDefault();
-    changeQuery({ next: withoutSearchOrFilter(query), kind: "picking" });
+    changeFromRail({ next: withoutSearchOrFilter(query), kind: "picking" });
     searchRef.current?.focus();
   }
 
@@ -768,6 +769,10 @@ export function useCollectionBrowser({
     });
   }
 
+  function handleSearchClear() {
+    changeFromRail({ next: { ...query, search: "" }, kind: "picking" });
+  }
+
   // The list already shows the search, so Enter owes only a held address write. The Enter that
   // ends an input method's composition is part of the typing.
   function handleSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -784,12 +789,12 @@ export function useCollectionBrowser({
     scale,
     emptyState,
     announcement,
-    filters,
     handleViewPick,
     searchRef,
     handlers: {
       handleShelfToggle,
       handleSearchChange,
+      handleSearchClear,
       handleSearchKeyDown,
       handleSortChange,
       handleDirectionClick,
@@ -840,10 +845,16 @@ export function useTagCheck({
  * the focus with it, so the field takes it over, or the title on a touch screen.
  */
 export function useTagSearch({
+  dialogRef,
   tags,
   picked,
   onToggle,
-}: Pick<TagFilterProps, "tags" | "picked" | "onToggle">): TagSearch {
+  onClosed,
+}: Pick<
+  TagDialogProps,
+  "dialogRef" | "tags" | "picked" | "onToggle" | "onClosed"
+>): TagSearch {
+  useCloseWithPage(dialogRef);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const settleTimer = useRef<number | undefined>(undefined);
@@ -868,10 +879,11 @@ export function useTagSearch({
     }, SETTLE_DELAY_MS);
   }
 
-  function handleReset() {
+  function handleClosed() {
     window.clearTimeout(settleTimer.current);
     setSearch("");
     setAnnouncement(null);
+    onClosed();
   }
 
   /** The field takes focus, or on a touch screen the title, so no keyboard covers the list. */
@@ -901,23 +913,17 @@ export function useTagSearch({
     announcement,
     handleSearchChange,
     handleToggle,
-    handleReset,
+    handleClosed,
   };
 }
 
 /**
- * The tag filter's dialog, opened by its button and closed by its own, Escape or a click
- * beside it, and its tags' removal. The button takes the focus of a removed tag, which is gone.
- * It opens with focus on its search field, but on a touch screen on its title: the keyboard the
- * field brings up would cover the list.
+ * Closes a modal dialog as its page hides or it goes. The router keeps a page it leaves, hidden,
+ * and a modal left open in it still blocks the next page. Called by the component that renders it.
  */
-export function useTagFilter({
-  onToggle,
-  onOpen,
-}: Pick<TagFilterProps, "onToggle" | "onOpen">) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const openerRef = useRef<HTMLButtonElement>(null);
-  // The router keeps a page it leaves, hidden. A modal left open in it still blocks the next page.
+function useCloseWithPage(
+  dialogRef: RefObject<HTMLDialogElement | null>
+): void {
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     return () => {
@@ -925,12 +931,87 @@ export function useTagFilter({
         dialog.close();
       }
     };
-  }, []);
+  }, [dialogRef]);
+}
+
+/**
+ * The phone's dialog of the sort and filters, opened by its button and closed by its own two. A
+ * window that widens past a phone's with it open shows the filters beside the games instead, which
+ * take its focus, since its button is gone.
+ */
+export function useFilterDialog({ isNarrow }: { isNarrow: boolean }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const inlineRef = useRef<HTMLDivElement>(null);
+  const isOpenRef = useRef(false);
+
+  useLayoutEffect(() => {
+    if (!isNarrow && isOpenRef.current) {
+      isOpenRef.current = false;
+      inlineRef.current?.focus();
+    }
+  }, [isNarrow]);
 
   function handleOpen() {
-    // The dialog sits in the filters, which fold on a narrow window: unfolded, a phone turned
-    // upright keeps it on screen, not hidden with the page still blocked behind it.
-    onOpen();
+    isOpenRef.current = true;
+    dialogRef.current?.showModal();
+  }
+
+  function handleClosed() {
+    isOpenRef.current = false;
+  }
+
+  function handleClose() {
+    dialogRef.current?.close();
+  }
+
+  return {
+    dialogRef,
+    openerRef,
+    inlineRef,
+    handleOpen,
+    handleClose,
+    handleClosed,
+  };
+}
+
+/**
+ * Inside the phone's dialog: closes it as the router hides the page, and clears the filters. The
+ * title takes the focus of the link that cleared them, which hides with nothing left to clear.
+ */
+export function useFilterDialogBody({
+  dialogRef,
+  onClearFilters,
+}: Pick<FilterDialogProps, "dialogRef" | "onClearFilters">) {
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useCloseWithPage(dialogRef);
+
+  function handleClear(event: MouseEvent<HTMLAnchorElement>) {
+    onClearFilters(event);
+    if (event.defaultPrevented) {
+      titleRef.current?.focus();
+    }
+  }
+
+  return { titleRef, handleClear };
+}
+
+/**
+ * The tag filter's dialog, opened by its button and closed by its own, Escape or a click beside
+ * it. It opens with focus on its search field, but on a touch screen on its title: the keyboard
+ * the field brings up would cover the list. It stays open as a phone turns, which moves the
+ * button it was opened from into the filters' dialog or out of it; `fallbackRef`, the button that
+ * opens those, then takes its focus as it closes where the button cannot.
+ */
+export function useTagDialog({
+  fallbackRef,
+}: {
+  fallbackRef: RefObject<HTMLButtonElement | null>;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+
+  function handleOpen() {
     const dialog = dialogRef.current;
     // The dialog gives its first focus to what carries `autofocus`, else to the first element that
     // can take any, which the title can.
@@ -948,12 +1029,34 @@ export function useTagFilter({
     dialogRef.current?.close();
   }
 
-  function handleRemove(tagId: number) {
-    onToggle({ tagId, checked: false });
+  function handleClosed() {
+    const { activeElement } = document;
+    // The closing dialog still holds focus until it has faded, where nothing else took it.
+    const isFocusLost =
+      activeElement === null ||
+      activeElement === document.body ||
+      dialogRef.current?.contains(activeElement) === true;
+    if (!isFocusLost) {
+      return;
+    }
     openerRef.current?.focus();
+    if (document.activeElement !== openerRef.current) {
+      fallbackRef.current?.focus();
+    }
   }
 
-  return { dialogRef, openerRef, handleOpen, handleClose, handleRemove };
+  return { dialogRef, openerRef, handleOpen, handleClose, handleClosed };
+}
+
+/** Takes a picked tag out. The button that opens the dialog takes its focus, since it is gone. */
+export function useTagRemover({
+  onToggle,
+  openerRef,
+}: Pick<TagFilterProps, "onToggle" | "openerRef">): (tagId: number) => void {
+  return (tagId) => {
+    onToggle({ tagId, checked: false });
+    openerRef.current?.focus();
+  };
 }
 
 /** A picked tag's removal handler, which tells the filter which one goes. */

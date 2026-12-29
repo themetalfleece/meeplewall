@@ -1,0 +1,36 @@
+{
+  "name": "@meeplewall/image-processor",
+  "description": "Downloads, resizes, uploads and records covers. Also holds `seed-covers`, which draws the test covers.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "start": "node dist/main.js",
+    "dev": "node --env-file-if-exists=.env.local src/main.ts",
+    "seed-covers": "node --env-file-if-exists=.env.local scripts/seed-covers.ts"
+  },
+  "devDependencies": {
+    "@meeplewall/config": "workspace:*",
+    "@types/node": "catalog:dev",
+    "drizzle-orm": "catalog:",
+    "sharp": "catalog:",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  },
+  "dependencies": {
+    "@meeplewall/db": "workspace:*",
+    "@meeplewall/image-pipeline": "workspace:*",
+    "@meeplewall/jobs": "workspace:*",
+    "@meeplewall/storage": "workspace:*",
+    "@meeplewall/worker-runtime": "workspace:*",
+    "zod": "catalog:"
+  }
+}

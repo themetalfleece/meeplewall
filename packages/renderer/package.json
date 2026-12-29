@@ -1,0 +1,71 @@
+{
+  "name": "@meeplewall/renderer",
+  "description": "The wall that draws every box in view on one canvas, and the stage for a single game. Works without React; `GameBox` is the thin React wrapper. Its folders: model, material, scene, wall, motion, title-card and loading.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./GameBox": {
+      "types": "./dist/GameBox/GameBox.component.d.ts",
+      "default": "./dist/GameBox/GameBox.component.js"
+    },
+    "./GameBox/types": {
+      "types": "./dist/GameBox/GameBox.types.d.ts",
+      "default": "./dist/GameBox/GameBox.types.js"
+    },
+    "./color": {
+      "types": "./dist/material/color.d.ts",
+      "default": "./dist/material/color.js"
+    },
+    "./dimensions": {
+      "types": "./dist/model/dimensions.d.ts",
+      "default": "./dist/model/dimensions.js"
+    },
+    "./mountBoxWall": {
+      "types": "./dist/wall/mountBoxWall.d.ts",
+      "default": "./dist/wall/mountBoxWall.js"
+    },
+    "./mountGameBox": {
+      "types": "./dist/scene/mountGameBox.d.ts",
+      "default": "./dist/scene/mountGameBox.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "catalog:peers"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "three": "catalog:"
+  },
+  "devDependencies": {
+    "@fontsource/comfortaa": "catalog:",
+    "@meeplewall/config": "workspace:*",
+    "@types/react": "catalog:dev",
+    "@types/react-dom": "catalog:dev",
+    "@types/three": "catalog:dev",
+    "jsdom": "catalog:dev",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  }
+}

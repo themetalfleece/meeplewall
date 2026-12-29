@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"]
+  },
+  "extends": "@meeplewall/config/tsconfig.base.json",
+  "include": ["src", "vite.config.ts"]
+}

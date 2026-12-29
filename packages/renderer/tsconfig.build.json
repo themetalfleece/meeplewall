@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/dev",
+    "src/testing"
+  ],
+  "extends": "./tsconfig.json",
+  "include": ["src"]
+}

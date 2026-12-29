@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Renderer samples</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: dark;
+        --pane-width: 760px;
+        --pane-height: 620px;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #050506;
+        color: #b7b2a8;
+        font:
+          12px/1.4 system-ui,
+          sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      nav {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      nav a {
+        color: inherit;
+      }
+      nav a[aria-current='page'] {
+        color: #f2ede3;
+      }
+      .pane {
+        width: var(--pane-width);
+        height: var(--pane-height);
+        overflow: hidden;
+        outline: 1px solid #1c1c1e;
+      }
+      .box-canvas:focus-visible {
+        outline: 3px solid #c4473d;
+        outline-offset: -3px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Package shape">
+      <a data-shape="box" href="?shape=box">Box</a>
+      <a data-shape="hang-tab" href="?shape=hang-tab">Hang tab</a>
+      <a data-shape="rect-tin" href="?shape=rect-tin">Rect tin</a>
+      <a data-shape="round-tin" href="?shape=round-tin">Round tin</a>
+      <a data-shape="tube" href="?shape=tube">Tube</a>
+      <a data-shape="foil-bag" href="?shape=foil-bag">Foil bag</a>
+      <a data-shape="pouch" href="?shape=pouch">Pouch</a>
+      <a data-shape="title-card" href="?shape=title-card">Title card</a>
+      <a data-shape="title-card-greek" href="?shape=title-card-greek">Greek card</a>
+    </nav>
+    <main>
+      <div class="pane" id="renderer"></div>
+    </main>
+    <script type="module" src="/src/dev/harness.ts"></script>
+  </body>
+</html>

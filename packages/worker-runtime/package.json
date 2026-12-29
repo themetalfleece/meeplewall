@@ -1,0 +1,50 @@
+{
+  "name": "@meeplewall/worker-runtime",
+  "description": "What both workers share: JSON logs, health checks, clean stopping, error reports, and telling the site that a game changed.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./error-reporting": {
+      "types": "./dist/error-reporting.d.ts",
+      "default": "./dist/error-reporting.js"
+    },
+    "./health-server": {
+      "types": "./dist/health-server.d.ts",
+      "default": "./dist/health-server.js"
+    },
+    "./logger": {
+      "types": "./dist/logger.d.ts",
+      "default": "./dist/logger.js"
+    },
+    "./revalidate": {
+      "types": "./dist/revalidate.d.ts",
+      "default": "./dist/revalidate.js"
+    },
+    "./worker-process": {
+      "types": "./dist/worker-process.d.ts",
+      "default": "./dist/worker-process.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@meeplewall/error-report": "workspace:*",
+    "@sentry/core": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@meeplewall/config": "workspace:*",
+    "@types/node": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "@meeplewall/error-report",
+  "description": "Removes personal details from error reports, in the browser, the server and the workers alike.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./dsn": {
+      "types": "./dist/dsn.d.ts",
+      "default": "./dist/dsn.js"
+    },
+    "./options": {
+      "types": "./dist/options.d.ts",
+      "default": "./dist/options.js"
+    },
+    "./scrub": {
+      "types": "./dist/scrub.d.ts",
+      "default": "./dist/scrub.js"
+    },
+    "./testing/ingest-stub": {
+      "types": "./dist/testing/ingest-stub.d.ts",
+      "default": "./dist/testing/ingest-stub.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@meeplewall/config": "workspace:*",
+    "@types/node": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  }
+}

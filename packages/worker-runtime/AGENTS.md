@@ -1,0 +1,11 @@
+# packages/worker-runtime
+
+`@meeplewall/worker-runtime`: what every long-running worker under `apps/` shares. `JsonLogger` writes one JSON object per line to stdout, and `HealthServer` serves `GET /healthz`. `runWorkerProcess` is each worker's `main`: it loads the config, starts error reporting (`startErrorReporting` in `./error-reporting`, Sentry when `config.errorReporting.dsn` is set), calls the worker's `start` with a `reportError`, serves `/healthz` beside it, and on SIGTERM or SIGINT waits for the worker, then closes the health server, then what `start` opened. A worker whose `run` rejects has both closed too before the crash is logged, and the crash is reported, waiting up to 2 seconds for it to be sent. It logs `<name> started` (with `sentry: "on"` or `"off"`), `stopped` and `crashed`, and returns the exit code. `logIdleConnectionErrors` logs and reports a dropped idle connection. This is the one package of the workers that imports Sentry, `@sentry/core` alone (`.agents/skills/vendor-sentry/SKILL.md`). `createRevalidate` is the client both workers use for apps/web's revalidate route; it rejects a request with no answer in 10 seconds with `RevalidateTimeoutError`, whose `reason` is `"timeout"`. A `fetch failed` whose cause has code `UND_ERR_CONNECT_TIMEOUT` rejects the same way, since undici's own 10 second connect deadline can fire first on an address that never answers.
+
+## Rules
+
+- **No domain code.** Anything that knows about games, images or BGG belongs in the worker or its package. The one exception is the revalidate client, which carries only a game id and is shared by both workers.
+- **Never read `process.env`.** Each worker's `src/env.ts` does that and passes values in.
+- **No dependency on `@meeplewall/db`.** A worker passes its pool to `logIdleConnectionErrors` and its `select 1` as `ping`, so the package stays free of domain code.
+- **Library packages do not depend on this one.** `packages/collection-sync` is also imported by apps/web, which is not a worker, so it describes errors with `describeJobError` from `@meeplewall/jobs/runner`.
+- **A worker's `run` rejects only when the process should exit.** The job runner (`JobWorker` in `@meeplewall/jobs`) retries failed jobs itself; a rejection means the runner or the sync worker's lock is gone, and the deploy restarts the process.

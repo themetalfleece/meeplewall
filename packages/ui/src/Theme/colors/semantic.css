@@ -1,0 +1,257 @@
+/*
+ * Aliases of the palette by role, which is all a component reads. Light is
+ * the default; dark follows the system until a theme control sets
+ * `data-theme` on the root. Both dark blocks hold the same values, which a
+ * unit test checks.
+ */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --ds-page: var(--ds-sand-025);
+  --ds-header: var(--ds-blush-100);
+  --ds-surface: var(--ds-white);
+  --ds-surface-raised: var(--ds-blush-100);
+  /* A row under the pointer or picked, on the raised surface. */
+  --ds-surface-hover: var(--ds-sand-100);
+  --ds-border: var(--ds-sand-100);
+  --ds-border-strong: var(--ds-sand-200);
+  /* The edge that identifies a control with no fill, such as a secondary
+     button: 3:1 against every background, as the field edges are. */
+  --ds-control-edge: var(--ds-plum-500);
+  --ds-text: var(--ds-plum-850);
+  --ds-text-muted: var(--ds-plum-500);
+  --ds-accent: var(--ds-coral-600);
+  --ds-accent-hover: var(--ds-coral-700);
+  --ds-on-accent: var(--ds-white);
+  --ds-focus-ring: var(--ds-coral-600);
+  --ds-disabled-surface: var(--ds-sand-100);
+  --ds-disabled-text: var(--ds-plum-500);
+  --ds-success-surface: var(--ds-green-100);
+  --ds-success-text: var(--ds-green-700);
+  /* The entry of the game open beside a collection: its ground and its edge. */
+  --ds-entry-open: var(--ds-coral-500-012);
+  --ds-entry-open-edge: var(--ds-coral-500);
+  /* The entry under the pointer: cooler and fainter than the open one. */
+  --ds-entry-hover: var(--ds-periwinkle-600-010);
+  --ds-entry-hover-edge: var(--ds-periwinkle-600-044);
+  /* The ground of a control set to something other than its default. */
+  --ds-control-set: var(--ds-coral-500-012);
+  --ds-tag-surface: var(--ds-indigo-050);
+  --ds-tag-text: var(--ds-indigo-600);
+  /* The duotone icons: the stroke follows the text around it, the fill is a
+     soft accent tint. */
+  --ds-icon-stroke: currentColor;
+  --ds-icon-fill: var(--ds-coral-500-024);
+  /* The logo's line: the brand's coral, 3:1 on the page and the header. */
+  --ds-logo-mark: var(--ds-coral-500);
+  /* What dims the page behind a modal. Like a shadow layer it mixes to
+     transparent, since the page must show through. */
+  --ds-scrim: color-mix(in srgb, var(--ds-plum-850) 50%, transparent);
+  /* A raised surface's soft coral shadow; none in dark. */
+  --ds-shadow-surface: 0 10px 24px
+    color-mix(in srgb, var(--ds-coral-500) 10%, transparent);
+  /* What lifts a layer drawn over the page, such as a combobox's list,
+     off the content under it. */
+  --ds-shadow-overlay: 0 8px 24px
+    color-mix(in srgb, var(--ds-plum-850) 18%, transparent);
+  /* The confetti-dot band at the top of an entity page. */
+  --ds-band:
+    radial-gradient(
+      circle at 15% 50%,
+      var(--ds-butter-300) 0 28px,
+      transparent 29px
+    ),
+    radial-gradient(
+      circle at 45% 40%,
+      var(--ds-periwinkle-300) 0 22px,
+      transparent 23px
+    ),
+    radial-gradient(
+      circle at 78% 60%,
+      var(--ds-salmon-300) 0 32px,
+      transparent 33px
+    ),
+    var(--ds-header);
+
+  /*
+   * Meeplewall's own roles, beyond C1. Each shelf of a collection has a
+   * colour from C1's palette, with the text drawn on it, named after the
+   * shelves in `COLLECTION_SHELVES` (`@meeplewall/db/shelves`). Shelves that
+   * mean much the same share a colour: the wishlist and want to buy, want in
+   * trade and for trade.
+   */
+  --ds-shelf-owned: var(--ds-coral-600);
+  --ds-on-shelf-owned: var(--ds-white);
+  --ds-shelf-preordered: var(--ds-salmon-300);
+  --ds-on-shelf-preordered: var(--ds-plum-850);
+  --ds-shelf-wishlist: var(--ds-butter-300);
+  --ds-on-shelf-wishlist: var(--ds-plum-850);
+  --ds-shelf-want-to-buy: var(--ds-butter-300);
+  --ds-on-shelf-want-to-buy: var(--ds-plum-850);
+  --ds-shelf-want-to-play: var(--ds-periwinkle-300);
+  --ds-on-shelf-want-to-play: var(--ds-plum-850);
+  --ds-shelf-want-in-trade: var(--ds-green-300);
+  --ds-on-shelf-want-in-trade: var(--ds-green-900);
+  --ds-shelf-for-trade: var(--ds-green-300);
+  --ds-on-shelf-for-trade: var(--ds-green-900);
+  --ds-shelf-previously-owned: var(--ds-indigo-600);
+  --ds-on-shelf-previously-owned: var(--ds-white);
+  /* The ground the 3D box stands on, the raised surface's colour. The
+     renderer reads it from the root's computed style. */
+  --ds-box-scene: var(--ds-blush-100);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --ds-page: var(--ds-plum-950);
+    --ds-header: var(--ds-blush-900);
+    --ds-surface: var(--ds-plum-900);
+    --ds-surface-raised: var(--ds-blush-900);
+    --ds-surface-hover: var(--ds-plum-800);
+    --ds-border: var(--ds-plum-800);
+    --ds-border-strong: var(--ds-plum-700);
+    --ds-control-edge: var(--ds-plum-300);
+    --ds-text: var(--ds-plum-050);
+    --ds-text-muted: var(--ds-plum-300);
+    --ds-accent: var(--ds-coral-300);
+    --ds-accent-hover: var(--ds-salmon-300);
+    --ds-on-accent: var(--ds-coral-950);
+    --ds-focus-ring: var(--ds-coral-300);
+    --ds-disabled-surface: var(--ds-plum-800);
+    --ds-disabled-text: var(--ds-plum-300);
+    --ds-success-surface: var(--ds-green-900);
+    --ds-success-text: var(--ds-green-300);
+    /* The entry of the game open beside a collection: its ground and its edge. */
+    --ds-entry-open: var(--ds-coral-300-020);
+    --ds-entry-open-edge: var(--ds-coral-300);
+    /* The entry under the pointer: cooler and fainter than the open one. */
+    --ds-entry-hover: var(--ds-periwinkle-300-012);
+    --ds-entry-hover-edge: var(--ds-periwinkle-300-044);
+    /* The ground of a control set to something other than its default. */
+    --ds-control-set: var(--ds-coral-300-020);
+    --ds-tag-surface: var(--ds-indigo-900);
+    --ds-tag-text: var(--ds-indigo-200);
+    --ds-icon-stroke: currentColor;
+    --ds-icon-fill: var(--ds-coral-300-032);
+    --ds-logo-mark: var(--ds-coral-300);
+    --ds-scrim: color-mix(in srgb, var(--ds-black) 60%, transparent);
+    --ds-shadow-surface: none;
+    --ds-shadow-overlay: 0 8px 24px
+      color-mix(in srgb, var(--ds-black) 60%, transparent);
+    --ds-band:
+      radial-gradient(
+        circle at 15% 50%,
+        var(--ds-butter-600) 0 28px,
+        transparent 29px
+      ),
+      radial-gradient(
+        circle at 45% 40%,
+        var(--ds-periwinkle-600) 0 22px,
+        transparent 23px
+      ),
+      radial-gradient(
+        circle at 78% 60%,
+        var(--ds-salmon-600) 0 32px,
+        transparent 33px
+      ),
+      var(--ds-header);
+
+    /* Meeplewall's own roles, beyond C1: as in light. */
+    --ds-shelf-owned: var(--ds-coral-300);
+    --ds-on-shelf-owned: var(--ds-coral-950);
+    --ds-shelf-preordered: var(--ds-salmon-300);
+    --ds-on-shelf-preordered: var(--ds-plum-950);
+    --ds-shelf-wishlist: var(--ds-butter-300);
+    --ds-on-shelf-wishlist: var(--ds-plum-950);
+    --ds-shelf-want-to-buy: var(--ds-butter-300);
+    --ds-on-shelf-want-to-buy: var(--ds-plum-950);
+    --ds-shelf-want-to-play: var(--ds-periwinkle-300);
+    --ds-on-shelf-want-to-play: var(--ds-plum-950);
+    --ds-shelf-want-in-trade: var(--ds-green-300);
+    --ds-on-shelf-want-in-trade: var(--ds-green-900);
+    --ds-shelf-for-trade: var(--ds-green-300);
+    --ds-on-shelf-for-trade: var(--ds-green-900);
+    --ds-shelf-previously-owned: var(--ds-indigo-200);
+    --ds-on-shelf-previously-owned: var(--ds-plum-950);
+    --ds-box-scene: var(--ds-blush-900);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ds-page: var(--ds-plum-950);
+  --ds-header: var(--ds-blush-900);
+  --ds-surface: var(--ds-plum-900);
+  --ds-surface-raised: var(--ds-blush-900);
+  --ds-surface-hover: var(--ds-plum-800);
+  --ds-border: var(--ds-plum-800);
+  --ds-border-strong: var(--ds-plum-700);
+  --ds-control-edge: var(--ds-plum-300);
+  --ds-text: var(--ds-plum-050);
+  --ds-text-muted: var(--ds-plum-300);
+  --ds-accent: var(--ds-coral-300);
+  --ds-accent-hover: var(--ds-salmon-300);
+  --ds-on-accent: var(--ds-coral-950);
+  --ds-focus-ring: var(--ds-coral-300);
+  --ds-disabled-surface: var(--ds-plum-800);
+  --ds-disabled-text: var(--ds-plum-300);
+  --ds-success-surface: var(--ds-green-900);
+  --ds-success-text: var(--ds-green-300);
+  /* The entry of the game open beside a collection: its ground and its edge. */
+  --ds-entry-open: var(--ds-coral-300-020);
+  --ds-entry-open-edge: var(--ds-coral-300);
+  /* The entry under the pointer: cooler and fainter than the open one. */
+  --ds-entry-hover: var(--ds-periwinkle-300-012);
+  --ds-entry-hover-edge: var(--ds-periwinkle-300-044);
+  /* The ground of a control set to something other than its default. */
+  --ds-control-set: var(--ds-coral-300-020);
+  --ds-tag-surface: var(--ds-indigo-900);
+  --ds-tag-text: var(--ds-indigo-200);
+  --ds-icon-stroke: currentColor;
+  --ds-icon-fill: var(--ds-coral-300-032);
+  --ds-logo-mark: var(--ds-coral-300);
+  --ds-scrim: color-mix(in srgb, var(--ds-black) 60%, transparent);
+  --ds-shadow-surface: none;
+  --ds-shadow-overlay: 0 8px 24px
+    color-mix(in srgb, var(--ds-black) 60%, transparent);
+  --ds-band:
+    radial-gradient(
+      circle at 15% 50%,
+      var(--ds-butter-600) 0 28px,
+      transparent 29px
+    ),
+    radial-gradient(
+      circle at 45% 40%,
+      var(--ds-periwinkle-600) 0 22px,
+      transparent 23px
+    ),
+    radial-gradient(
+      circle at 78% 60%,
+      var(--ds-salmon-600) 0 32px,
+      transparent 33px
+    ),
+    var(--ds-header);
+
+  /* Meeplewall's own roles, beyond C1: as in light. */
+  --ds-shelf-owned: var(--ds-coral-300);
+  --ds-on-shelf-owned: var(--ds-coral-950);
+  --ds-shelf-preordered: var(--ds-salmon-300);
+  --ds-on-shelf-preordered: var(--ds-plum-950);
+  --ds-shelf-wishlist: var(--ds-butter-300);
+  --ds-on-shelf-wishlist: var(--ds-plum-950);
+  --ds-shelf-want-to-buy: var(--ds-butter-300);
+  --ds-on-shelf-want-to-buy: var(--ds-plum-950);
+  --ds-shelf-want-to-play: var(--ds-periwinkle-300);
+  --ds-on-shelf-want-to-play: var(--ds-plum-950);
+  --ds-shelf-want-in-trade: var(--ds-green-300);
+  --ds-on-shelf-want-in-trade: var(--ds-green-900);
+  --ds-shelf-for-trade: var(--ds-green-300);
+  --ds-on-shelf-for-trade: var(--ds-green-900);
+  --ds-shelf-previously-owned: var(--ds-indigo-200);
+  --ds-on-shelf-previously-owned: var(--ds-plum-950);
+  --ds-box-scene: var(--ds-blush-900);
+}

@@ -1,0 +1,141 @@
+/* Component sizes and the type roles, as aliases of the scales. */
+
+/* Registered as a length, so a script that reads it gets pixels and not the sum behind them. */
+@property --ds-page-padding-inline {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 16px;
+}
+
+:root {
+  /* A page or section title, in the display face. */
+  --ds-text-heading:
+    var(--ds-font-weight-display) var(--ds-font-size-xl) /
+    var(--ds-line-height-tight) var(--ds-font-display);
+  /* The brand's tracking for titles and the wordmark, in em so it scales
+     with the text it is set on. */
+  --ds-tracking-title: -0.01em;
+  --ds-tracking-logo: -0.02em;
+  /* A heading inside a page, such as a card's, one step under the title,
+     with the title's tracking. */
+  --ds-text-section:
+    var(--ds-font-weight-display) var(--ds-font-size-lg) /
+    var(--ds-line-height-tight) var(--ds-font-display);
+  --ds-tracking-section: -0.01em;
+  /* The wordmark beside the logo's mark. */
+  --ds-text-logo:
+    var(--ds-font-weight-display) var(--ds-font-size-lg) /
+    var(--ds-line-height-tight) var(--ds-font-display);
+  --ds-text-content:
+    var(--ds-font-weight-regular) var(--ds-font-size-md) /
+    var(--ds-line-height-body) var(--ds-font-body);
+  --ds-text-label:
+    var(--ds-font-weight-medium) var(--ds-font-size-md) /
+    var(--ds-line-height-tight) var(--ds-font-body);
+  --ds-text-label-sm:
+    var(--ds-font-weight-medium) var(--ds-font-size-sm) /
+    var(--ds-line-height-tight) var(--ds-font-body);
+
+  /* The brand's shapes: pill controls, soft surfaces, and boxes inside a
+     surface (notices, lists, a multi-line field) between the two. */
+  --ds-radius-control: var(--ds-radius-full);
+  --ds-radius-surface: var(--ds-radius-lg);
+  --ds-radius-inner: var(--ds-radius-md);
+
+  --ds-button-md-height: 40px;
+  --ds-button-sm-height: 32px;
+  --ds-button-md-padding-inline: var(--ds-space-4);
+  --ds-button-sm-padding-inline: var(--ds-space-3);
+  --ds-button-radius: var(--ds-radius-control);
+  /* The room a select's drop-down arrow takes at its end, in every engine. */
+  --ds-select-indicator-inline-size: var(--ds-space-6);
+  /* A short fact drawn as a pill, such as a price. */
+  --ds-badge-padding-block: var(--ds-space-1);
+  --ds-badge-padding-inline: var(--ds-space-3);
+  --ds-badge-radius: var(--ds-radius-control);
+  /* A badge whose text may wrap, such as a chip, which a pill would oval. */
+  --ds-badge-rounded-radius: var(--ds-radius-inner);
+  /* A person's or team's avatar. */
+  --ds-avatar-size: var(--ds-space-12);
+  --ds-avatar-radius: var(--ds-radius-full);
+  /* The page frame: the readable width the header, the content and the
+     footer share, centred, and the gutter beside it on narrower screens. */
+  --ds-frame-max-inline-size: var(--ds-container-md);
+  /* Wider beside a phone's camera, turned sideways, where the page runs under it. */
+  --ds-page-padding-inline: max(
+    var(--ds-space-4),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+  /* The main area is at least as tall as the screen, so the footer starts
+     below the fold and never jumps when content streams in. A viewport unit
+     has no px form; the small viewport keeps it still as a phone's toolbar
+     shows and hides. */
+  --ds-frame-main-min-block-size: 100svh;
+  /* A centred narrow column, such as a form's. */
+  --ds-column-narrow-max-inline-size: var(--ds-container-sm);
+  /* The two-column detail layout: the aside's width, and the narrowest the
+     main column may be beside it. Below their sum and the gap (832px of
+     content), it stacks, main first. */
+  --ds-detail-aside-inline-size: 320px;
+  --ds-detail-main-min-inline-size: var(--ds-container-sm);
+  --ds-detail-gap: var(--ds-space-8);
+  /* A number stepper's field: room for two digits with doubled text
+     between its two buttons. */
+  --ds-stepper-value-inline-size: var(--ds-space-12);
+  /* A list of facts, each term beside its value: the width every term
+     is, a longer one wrapping inside it, so the values line up, and the
+     narrowest a value may be beside it, below which the pair stacks (as
+     at 320px). */
+  --ds-facts-term-inline-size: 120px;
+  --ds-facts-value-min-inline-size: 200px;
+  /* The widest running text runs, such as a game's description, in
+     characters of its own font, near 65 a line. A measure follows the
+     face and size it is set in, so it has no px form. */
+  --ds-measure-content: 65ch;
+  /* A surface's inner padding. */
+  --ds-surface-padding: var(--ds-space-6);
+  /* A tag, such as a game's category. */
+  --ds-tag-padding-block: var(--ds-space-1);
+  --ds-tag-padding-inline: var(--ds-space-3);
+  --ds-tag-radius: var(--ds-radius-control);
+  /* The band a hero image or its stand-in confetti fills on an entity page. */
+  --ds-hero-block-size: 160px;
+  /* The logo's mark, beside the wordmark. */
+  --ds-logo-mark-size: var(--ds-space-8);
+  /* The largest the wordmark may grow, as a share of the header's row, so
+     enlarged text shrinks it to fit rather than break the name, a
+     trade-off at phone width only. Container units have no px form;
+     10cqi keeps the name and the mark on a 320px row with room to spare. */
+  --ds-logo-wordmark-max-font-size: 10cqi;
+  /* A duotone icon, unless its parent sets `--ds-icon-size`. */
+  --ds-icon-size-default: 20px;
+  /* An icon beside small text, such as an inline status's tick. */
+  --ds-icon-size-small: var(--ds-space-4);
+  /* A list drawn over the page, such as a combobox's suggestions: the
+     tallest it grows before it scrolls, about six one-line options, and
+     the layer it is drawn on, above the content that follows it. Capped
+     by the small viewport too, a viewport unit since it has no px form,
+     so the list fits on a short screen under a field scrolled to the top. */
+  --ds-overlay-list-max-block-size: min(280px, 60svh);
+  --ds-layer-overlay: 10;
+  /* Something lifted over the content around it but under any overlay,
+     such as the page frame's skip link as it shows. */
+  --ds-layer-raised: 1;
+
+  /* Meeplewall's own sizes, beyond C1. */
+  /* The collection's rail of shelves, search, sort and filters, beside its
+     view on a wide screen. */
+  --ds-rail-inline-size: 256px;
+  /* The collection's column view: the slot the widest box of a collection
+     fills, on a phone and from 768 px. */
+  --ds-collection-column-box-inline-size: 128px;
+  --ds-collection-column-box-wide-inline-size: 200px;
+  /* The collection's grid view: the narrowest a cell may be. */
+  --ds-collection-grid-cell-min-inline-size: 160px;
+  /* The spine view's list of a box's expansions, drawn over the shelf. */
+  --ds-collection-spine-panel-max-inline-size: 280px;
+  /* A range slider: its thumb, and the track the thumbs run along. */
+  --ds-slider-thumb-size: 24px;
+  --ds-slider-track-block-size: 4px;
+}

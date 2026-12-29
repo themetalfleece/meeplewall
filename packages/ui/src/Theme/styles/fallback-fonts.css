@@ -1,0 +1,74 @@
+/*
+ * What stands in for the brand's fonts until they load, or where they never do: a font the
+ * device has, scaled so its lines are as long and as high, and few wrap anew at the swap. Arial is
+ * on Windows, macOS and iOS, Liberation Sans, of the same widths, on Linux, and Roboto on Android.
+ * Each scale is the brand font's width over the device font's, measured in Chromium over some
+ * twenty of the site's titles or fourteen of its lines. A device with neither uses the system stack.
+ */
+@font-face {
+  font-family: "Comfortaa over Arial";
+  font-weight: 700;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  size-adjust: 106.31%;
+  ascent-override: 82.87%;
+  descent-override: 22.01%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Comfortaa over Roboto";
+  font-weight: 700;
+  src:
+    local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"),
+    local("Roboto Regular"), local("Roboto-Regular");
+  size-adjust: 112.99%;
+  ascent-override: 77.97%;
+  descent-override: 20.71%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Ubuntu over Arial";
+  font-weight: 400;
+  src:
+    local("Arial"), local("ArialMT"), local("Liberation Sans"),
+    local("LiberationSans");
+  size-adjust: 100.72%;
+  ascent-override: 92.53%;
+  descent-override: 18.76%;
+  line-gap-override: 2.78%;
+}
+
+@font-face {
+  font-family: "Ubuntu over Arial";
+  font-weight: 500;
+  src:
+    local("Arial"), local("ArialMT"), local("Liberation Sans"),
+    local("LiberationSans");
+  size-adjust: 103.33%;
+  ascent-override: 90.19%;
+  descent-override: 18.29%;
+  line-gap-override: 2.71%;
+}
+
+@font-face {
+  font-family: "Ubuntu over Roboto";
+  font-weight: 400;
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  size-adjust: 102.07%;
+  ascent-override: 91.31%;
+  descent-override: 18.51%;
+  line-gap-override: 2.75%;
+}
+
+@font-face {
+  font-family: "Ubuntu over Roboto";
+  font-weight: 500;
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  size-adjust: 104.72%;
+  ascent-override: 89.00%;
+  descent-override: 18.05%;
+  line-gap-override: 2.68%;
+}

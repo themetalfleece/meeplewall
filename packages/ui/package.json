@@ -1,0 +1,48 @@
+{
+  "name": "@meeplewall/ui",
+  "description": "Buttons, checkboxes, sliders, selects, icons, fonts and colours.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./Icon": "./src/Icon/Icon.ts",
+    "./atoms/Surface": "./src/atoms/Surface/Surface.component.tsx",
+    "./molecules/Button": "./src/molecules/Button/Button.component.tsx",
+    "./molecules/Checkbox": "./src/molecules/Checkbox/Checkbox.component.tsx",
+    "./molecules/ChoiceGroup": "./src/molecules/ChoiceGroup/ChoiceGroup.component.tsx",
+    "./molecules/RangeSlider": "./src/molecules/RangeSlider/RangeSlider.component.tsx",
+    "./molecules/Select": "./src/molecules/Select/Select.component.tsx",
+    "./molecules/TextInput": "./src/molecules/TextInput/TextInput.component.tsx",
+    "./Theme/fonts": "./src/Theme/fonts/fonts.ts",
+    "./Theme/social-image-fonts": "./src/Theme/fonts/socialImageFonts.ts",
+    "./Theme/registry.css": "./src/Theme/registry.css"
+  },
+  "scripts": {
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "next": "catalog:peers",
+    "react": "catalog:peers"
+  },
+  "dependencies": {
+    "@fontsource/comfortaa": "catalog:",
+    "@fontsource/ubuntu": "catalog:",
+    "clsx": "catalog:",
+    "lucide-react": "catalog:"
+  },
+  "devDependencies": {
+    "@meeplewall/config": "workspace:*",
+    "@types/node": "catalog:dev",
+    "@types/react": "catalog:dev",
+    "@types/react-dom": "catalog:dev",
+    "jsdom": "catalog:dev",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  }
+}

@@ -1,0 +1,102 @@
+/*
+ * The raw palette of the C1 Meeple Soft brand. Semantic tokens alias these;
+ * components never read them. Ramps run light (050) to dark (950).
+ */
+:root {
+  --ds-white: #ffffff;
+  --ds-black: #000000;
+
+  /* The ink and the dark scheme's grounds: a cool plum grey. */
+  --ds-plum-050: #f5f0f7;
+  --ds-plum-300: #b8afc2;
+  --ds-plum-500: #6d6778;
+  --ds-plum-700: #4a4152;
+  --ds-plum-800: #322b38;
+  --ds-plum-850: #2a2633;
+  --ds-plum-900: #211d29;
+  --ds-plum-950: #19161f;
+
+  /* The light scheme's warm white and lines. */
+  --ds-sand-025: #fffdf8;
+  --ds-sand-100: #f0e9e4;
+  --ds-sand-200: #ddd2cb;
+
+  /* The header. */
+  --ds-blush-100: #fff1ec;
+  --ds-blush-900: #241c22;
+
+  /* The accent. 500 is the brand's coral; 600 and 700 darken it until white
+     text on it meets AA, which the brand's coral (3.6:1) does not. */
+  --ds-coral-300: #ff7d71;
+  --ds-coral-500: #e8574c;
+  --ds-coral-600: #c4473d;
+  --ds-coral-700: #a83a31;
+  --ds-coral-950: #1d0d0b;
+
+  /* The confetti dots. */
+  --ds-butter-300: #ffd36b;
+  --ds-butter-600: #c9a24a;
+  --ds-periwinkle-300: #8fb3ff;
+  --ds-periwinkle-600: #5f7fd0;
+  --ds-salmon-300: #ff9c8f;
+  --ds-salmon-600: #c8665c;
+
+  /* Success on mint. */
+  --ds-green-100: #e5f7ec;
+  --ds-green-300: #8fe0b0;
+  --ds-green-700: #26734a;
+  --ds-green-900: #173726;
+
+  /* Tags in a periwinkle tint. */
+  --ds-indigo-050: #eef2ff;
+  --ds-indigo-200: #b9c6ff;
+  --ds-indigo-600: #3c55b0;
+  --ds-indigo-900: #232a45;
+}
+
+/*
+ * Alpha tokens: the base at that opacity over the page, mixed opaque so it
+ * follows the base (`--ds-<hue>-<step>-<alpha>`).
+ */
+:root {
+  --ds-coral-500-024: color-mix(
+    in srgb,
+    var(--ds-coral-500) 24%,
+    var(--ds-sand-025)
+  );
+  --ds-coral-500-012: color-mix(
+    in srgb,
+    var(--ds-coral-500) 12%,
+    var(--ds-sand-025)
+  );
+  --ds-periwinkle-600-010: color-mix(
+    in srgb,
+    var(--ds-periwinkle-600) 10%,
+    var(--ds-sand-025)
+  );
+  --ds-periwinkle-600-044: color-mix(
+    in srgb,
+    var(--ds-periwinkle-600) 44%,
+    var(--ds-sand-025)
+  );
+  --ds-periwinkle-300-012: color-mix(
+    in srgb,
+    var(--ds-periwinkle-300) 12%,
+    var(--ds-plum-950)
+  );
+  --ds-periwinkle-300-044: color-mix(
+    in srgb,
+    var(--ds-periwinkle-300) 44%,
+    var(--ds-plum-950)
+  );
+  --ds-coral-300-020: color-mix(
+    in srgb,
+    var(--ds-coral-300) 20%,
+    var(--ds-plum-950)
+  );
+  --ds-coral-300-032: color-mix(
+    in srgb,
+    var(--ds-coral-300) 32%,
+    var(--ds-plum-950)
+  );
+}

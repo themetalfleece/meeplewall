@@ -1,0 +1,36 @@
+:where(.field) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.label {
+  font: var(--ds-text-label);
+}
+
+/* The row's width, never its text's, so a long value cannot push it past its container. */
+.input {
+  inline-size: 100%;
+  min-height: var(--ds-button-md-height);
+  padding-inline: calc(var(--ds-space-4) - var(--ds-border-width));
+  /* A border, not a shadow, so forced colours keep the field's edge. */
+  border: var(--ds-border-width) solid var(--ds-text-muted);
+  border-radius: var(--ds-radius-control);
+  background-color: var(--ds-surface);
+  color: var(--ds-text);
+  font: var(--ds-text-content);
+
+  &::placeholder {
+    color: var(--ds-text-muted);
+  }
+
+  /* The message beside it says what is wrong; the edge only points at the field. */
+  &[aria-invalid="true"] {
+    border-color: var(--ds-accent);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+    outline-offset: var(--ds-focus-ring-offset);
+  }
+}

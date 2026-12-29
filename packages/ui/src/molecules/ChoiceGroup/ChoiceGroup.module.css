@@ -1,0 +1,124 @@
+/* The browser's fieldset border, padding and least width taken off. */
+.group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label {
+  padding: 0;
+  margin-block-end: var(--ds-space-1);
+  font: var(--ds-text-label);
+}
+
+/* Even columns, each wide enough for four characters at the reader's text size. */
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(4ch + 4px), 1fr));
+  gap: var(--ds-space-1);
+  font: var(--ds-text-label-sm);
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 36px;
+  cursor: pointer;
+}
+
+/* The radio itself is the button's face, so a press, the focus ring and its edge are its own. */
+.radio {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border: var(--ds-border-width) solid var(--ds-text-muted);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface);
+  appearance: none;
+  cursor: pointer;
+
+  /* The second line of the edge is a shadow, so picking moves nothing. */
+  &:checked {
+    border-color: var(--ds-text);
+    box-shadow: inset 0 0 0 1px var(--ds-text);
+  }
+
+  &:focus-visible {
+    z-index: var(--ds-layer-raised);
+    outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+    outline-offset: var(--ds-focus-ring-offset);
+  }
+}
+
+/*
+ * The shelves' six colours in turn, each with the ink that reads on it, from the first choice
+ * after the default. The edge stays the text's, as the light ones are faint against the page.
+ */
+.choice:nth-child(6n + 2) {
+  --choice-colour: var(--ds-shelf-owned);
+  --choice-ink: var(--ds-on-shelf-owned);
+}
+
+.choice:nth-child(6n + 3) {
+  --choice-colour: var(--ds-shelf-preordered);
+  --choice-ink: var(--ds-on-shelf-preordered);
+}
+
+.choice:nth-child(6n + 4) {
+  --choice-colour: var(--ds-shelf-wishlist);
+  --choice-ink: var(--ds-on-shelf-wishlist);
+}
+
+.choice:nth-child(6n + 5) {
+  --choice-colour: var(--ds-shelf-want-to-play);
+  --choice-ink: var(--ds-on-shelf-want-to-play);
+}
+
+.choice:nth-child(6n + 6) {
+  --choice-colour: var(--ds-shelf-for-trade);
+  --choice-ink: var(--ds-on-shelf-for-trade);
+}
+
+.choice:nth-child(6n + 7) {
+  --choice-colour: var(--ds-shelf-previously-owned);
+  --choice-ink: var(--ds-on-shelf-previously-owned);
+}
+
+.group[data-set] .choice:has(:checked) {
+  color: var(--choice-ink);
+}
+
+.group[data-set] .radio:checked {
+  background-color: var(--choice-colour);
+}
+
+@media (hover: hover) {
+  .radio:not(:checked):hover {
+    background-color: var(--ds-surface-hover);
+  }
+}
+
+/* Over the radio's face, letting presses through to it. */
+.text {
+  position: relative;
+  z-index: var(--ds-layer-raised);
+  font-variant-numeric: lining-nums tabular-nums;
+  pointer-events: none;
+}
+
+/* Forced colours drop the shadow and even out the edges, so the pick is filled instead. */
+@media (forced-colors: active) {
+  .group .choices .choice:has(:checked) {
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .group .choice .radio:checked {
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+}

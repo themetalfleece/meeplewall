@@ -1,0 +1,7 @@
+/* The design tokens and global styles, imported once in an app's root layout. */
+@import "./colors/primitive.css";
+@import "./colors/semantic.css";
+@import "./sizes/primitive.css";
+@import "./sizes/semantic.css";
+@import "./styles/fallback-fonts.css";
+@import "./styles/global.css";

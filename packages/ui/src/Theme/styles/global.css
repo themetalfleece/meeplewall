@@ -1,0 +1,157 @@
+/* The font families, the motion tokens and the reset every page starts from. */
+
+:root {
+  /*
+   * The brand's families, Comfortaa and Ubuntu. Each is self-hosted per
+   * subset by `Theme/fonts` (`fontVariables` on the root element), Latin
+   * Extended first: each subset is limited to its own characters, so a basic
+   * Latin letter falls through to the Latin face. Where those variables are
+   * unset the family's own name is used.
+   */
+  --ds-font-comfortaa:
+    var(--ds-font-file-comfortaa-latin-ext, "Comfortaa"),
+    var(--ds-font-file-comfortaa-latin, "Comfortaa"), "Comfortaa over Arial",
+    "Comfortaa over Roboto";
+  --ds-font-ubuntu:
+    var(--ds-font-file-ubuntu-latin-ext, "Ubuntu"),
+    var(--ds-font-file-ubuntu-latin, "Ubuntu"), "Ubuntu over Arial",
+    "Ubuntu over Roboto";
+  --ds-font-system:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+
+  /* The font roles the type tokens read: titles and the logo, and the rest. */
+  --ds-font-display: var(--ds-font-comfortaa), var(--ds-font-system);
+  --ds-font-body: var(--ds-font-ubuntu), var(--ds-font-system);
+  /*
+   * The title card's face: Comfortaa's Greek subset, which only a card names,
+   * so only a card with a Greek name fetches it, then the display face. Greek
+   * comes first because the stand-in faces after the Latin subset cover every
+   * character and would otherwise draw Greek in Arial or Roboto.
+   */
+  --ds-font-title-card:
+    var(--ds-font-file-comfortaa-greek, "Comfortaa"), var(--ds-font-comfortaa),
+    var(--ds-font-system);
+
+  --ds-duration-fast: 120ms;
+  --ds-duration-press: 80ms;
+  /* A dialog's open. It goes on the fast token, since the visitor already chose to leave. */
+  --ds-duration-dialog: 200ms;
+  /* A sheet's open and its moves between heights: the low end of the sheet band. */
+  --ds-duration-sheet: 320ms;
+  /* A sheet's slide out, faster than its open since the visitor already chose to leave. */
+  --ds-duration-sheet-exit: 200ms;
+  /* A box's travel from a collection's entry to the game's stage: past the sheet band, slow enough to follow. */
+  --ds-duration-travel: 650ms;
+  --ds-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 0ms;
+    --ds-duration-press: 0ms;
+    --ds-duration-dialog: 0ms;
+    --ds-duration-sheet: 0ms;
+    --ds-duration-sheet-exit: 0ms;
+    --ds-duration-travel: 0ms;
+  }
+}
+
+/*
+ * The element resets sit in the lowest cascade layer, so every component
+ * rule, unlayered, beats them whatever its specificity or load order: a
+ * primitive's zero-specificity `:where()` rule (`margin-inline: auto`,
+ * a heading's `font`) would otherwise tie with `*` or lose to `h1` and
+ * fall to bundle order.
+ */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  /*
+   * A heading's word longer than its line breaks instead of widening the
+   * page, cut where the line ends. No automatic hyphenation: with it the
+   * browser split words that would fit whole on the next line.
+   */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font: inherit;
+    overflow-wrap: anywhere;
+    hyphens: manual;
+  }
+
+  /*
+   * A heading focused by script, as when a message replaces the control
+   * that was pressed, is a reading position, not a control, so it draws no
+   * ring, as the main area does as the skip link's target.
+   */
+  :is(h1, h2, h3, h4, h5, h6)[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  /*
+   * An iPhone turned sideways enlarges some blocks of text and not others without the size
+   * adjustment. It reads only the prefixed line, and the build drops that line where the plain one
+   * stands beside it. macOS draws light text on dark, and small text in either scheme, heavier than
+   * the faces are cut without the smoothing; no other system reads it.
+   */
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--ds-page);
+    color: var(--ds-text);
+    font: var(--ds-text-content);
+  }
+}
+
+/*
+ * Read by assistive technology, not drawn: the standard clipped box, which
+ * needs a size above zero for every screen reader to keep it. A module
+ * takes it with `composes: ds-visually-hidden from global`.
+ */
+.ds-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * The press of the `Button`, for a control drawn by hand: a slight scale, and past its edge the
+ * room the scale gives up, so a release at the very edge is still a click. A module takes it with
+ * `composes: ds-pressable from global`.
+ */
+.ds-pressable {
+  position: relative;
+  touch-action: manipulation;
+  transition: transform var(--ds-duration-press) var(--ds-ease);
+}
+
+.ds-pressable:active {
+  transform: scale(0.98);
+}
+
+.ds-pressable:active::after {
+  content: "";
+  position: absolute;
+  inset: calc(-2% - 2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-pressable:active {
+    transform: none;
+  }
+}

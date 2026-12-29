@@ -1,0 +1,39 @@
+:where(.choice) {
+  display: flex;
+  align-items: flex-start;
+}
+
+/*
+ * The box keeps its size while the label's text grows, so it is centred on the label's first
+ * line: the label's type role here makes `1lh` the label's line height, below the label's own
+ * padding.
+ */
+.box {
+  flex-shrink: 0;
+  inline-size: var(--ds-space-6);
+  block-size: var(--ds-space-6);
+  margin: 0;
+  margin-block-start: calc(var(--ds-space-1) + (1lh - var(--ds-space-6)) / 2);
+  font: var(--ds-text-label);
+  accent-color: var(--checkbox-accent, var(--ds-accent));
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+    outline-offset: var(--ds-focus-ring-offset);
+  }
+}
+
+/*
+ * A long label breaks inside a word rather than push the row past a narrow screen's edge. The room
+ * between the box and the words is the label's own padding, so a press there ticks the box too.
+ */
+.label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  padding-block: var(--ds-space-1);
+  padding-inline-start: var(--ds-space-2);
+  font: var(--ds-text-label);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}

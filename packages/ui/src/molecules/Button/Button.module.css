@@ -1,0 +1,150 @@
+:where(.button) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  /* Transparent until a variant colours it; forced colours paint it. */
+  border: var(--ds-border-width) solid transparent;
+  border-radius: var(--ds-button-radius);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  /* No double-tap zoom, so quick taps each press the button. */
+  touch-action: manipulation;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease),
+    color var(--ds-duration-fast) var(--ds-ease),
+    border-color var(--ds-duration-fast) var(--ds-ease),
+    transform var(--ds-duration-press) var(--ds-ease);
+}
+
+:where(.button:not([data-size]), .button[data-size="md"]) {
+  min-height: var(--ds-button-md-height);
+  padding-block: calc(var(--ds-space-2) - var(--ds-border-width));
+  padding-inline: calc(
+    var(--ds-button-md-padding-inline) -
+    var(--ds-border-width)
+  );
+  font: var(--ds-text-label);
+}
+
+:where(.button[data-size="sm"]) {
+  min-height: var(--ds-button-sm-height);
+  padding-block: max(
+    var(--ds-space-1),
+    calc((var(--ds-button-sm-height) - 1lh) / 2 - var(--ds-border-width))
+  );
+  padding-inline: calc(
+    var(--ds-button-sm-padding-inline) -
+    var(--ds-border-width)
+  );
+  font: var(--ds-text-label-sm);
+}
+
+:where(.button:not([data-appearance]), .button[data-appearance="primary"]) {
+  background-color: var(--ds-accent);
+  color: var(--ds-on-accent);
+}
+
+:where(.button[data-appearance="secondary"]) {
+  background-color: transparent;
+  color: var(--ds-text);
+  /* With no fill, the edge is what draws the button's shape. */
+  border-color: var(--ds-control-edge);
+}
+
+@media (hover: hover) {
+  :where(
+    .button:not([data-appearance]):hover,
+    .button[data-appearance="primary"]:hover
+  ) {
+    background-color: var(--ds-accent-hover);
+  }
+
+  :where(.button[data-appearance="secondary"]:hover) {
+    background-color: var(--ds-surface-raised);
+  }
+}
+
+/*
+ * A pressed toggle, or the link to the state shown, fills with the text colour and its label
+ * turns to the page's, so its state shows by more than its label: the fill against the resting
+ * button's page behind it is the text's own contrast, over 3:1 in both schemes. Its weight stays,
+ * so picking never widens it. After the hover rule, so hovering it keeps the fill.
+ */
+:where(
+  .button[data-appearance="secondary"][aria-pressed="true"],
+  .button[data-appearance="secondary"][aria-current="true"]
+) {
+  background-color: var(--ds-text);
+  border-color: var(--ds-text);
+}
+
+/* The labels' colours outside `:where`, so an app's `a { color: inherit }` cannot undo them. */
+.button:not([data-appearance], :disabled, [aria-disabled="true"]),
+.button[data-appearance="primary"]:not(:disabled, [aria-disabled="true"]) {
+  color: var(--ds-on-accent);
+}
+
+.button[data-appearance="secondary"][aria-pressed="true"],
+.button[data-appearance="secondary"][aria-current="true"] {
+  color: var(--ds-page);
+}
+
+:where(.button:active) {
+  transform: scale(0.98);
+}
+
+/*
+ * The room the press gives up, past the border too, so a pointer at the button's very edge is
+ * still on it when it lets go: a release off the button is no click.
+ */
+:where(.button:active)::after {
+  content: "";
+  position: absolute;
+  inset: calc(-2% - 2px);
+}
+
+:where(.button:focus-visible) {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+/* `aria-disabled` keeps a busy button focusable, drawn as disabled. */
+:where(.button:disabled, .button[aria-disabled="true"]) {
+  background-color: var(--ds-disabled-surface);
+  color: var(--ds-disabled-text);
+  border-color: transparent;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (forced-colors: active) {
+  /* Forced colours grey a native disabled button alone; a busy one matches. */
+  :where(.button[aria-disabled="true"]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  /*
+   * A pressed toggle or the current link takes the system highlight, since its fill is flattened.
+   * Outside `:where`, so an app's `a { color: inherit }` cannot turn its text back to the page's,
+   * and as specific as the label colour rule above, which it follows, so the system colours win.
+   */
+  .button[data-appearance][aria-pressed="true"],
+  .button[data-appearance][aria-current="true"],
+  .button:not([data-appearance])[aria-pressed="true"],
+  .button:not([data-appearance])[aria-current="true"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.button:active) {
+    transform: none;
+  }
+}

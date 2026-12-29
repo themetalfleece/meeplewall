@@ -1,0 +1,12 @@
+/*
+ * The edge draws the card's shape where the shadow does not, as in dark and in forced colours, so
+ * it takes the stronger line. Under `:where()`, so a caller's class may change its padding or its
+ * layout.
+ */
+:where(.surface) {
+  padding: calc(var(--ds-surface-padding) - var(--ds-border-width));
+  border: var(--ds-border-width) solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-surface);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-surface);
+}

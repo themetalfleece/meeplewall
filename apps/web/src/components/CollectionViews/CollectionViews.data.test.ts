@@ -7,6 +7,7 @@ import {
   contextLineOf,
   entryBadgesOf,
   entryTokensOf,
+  expansionBadgesOf,
   expansionCountLabel,
   frontImageOf,
   gridFrontSize,
@@ -183,6 +184,44 @@ describe("entryBadgesOf", () => {
     expect(
       entryBadgesOf({ record: card({ badges }), isContext: true })
     ).toEqual([{ kind: "rating", label: "Rated 7" }]);
+  });
+});
+
+describe("expansionBadgesOf", () => {
+  const owned = { kind: "owned", label: "Owned" } as const;
+  const wanted = { kind: "wishlist", label: "Wishlist: Must have" } as const;
+  const liked = { kind: "wishlist", label: "Wishlist: Like to have" } as const;
+  const rating = { kind: "rating", label: "Rated 8" } as const;
+
+  it("shows none where they read the same as the base game's, whatever its rating", () => {
+    expect(
+      expansionBadgesOf({
+        expansion: { badges: [owned] },
+        entry: { record: card({ badges: [owned, rating] }), isContext: false },
+      })
+    ).toEqual([]);
+  });
+
+  it.each([
+    ["another shelf", [owned], [wanted]],
+    ["another wishlist priority", [wanted], [liked]],
+    ["one shelf fewer", [owned, wanted], [owned]],
+  ])("shows them all for %s", (_, base, own) => {
+    expect(
+      expansionBadgesOf({
+        expansion: { badges: own },
+        entry: { record: card({ badges: base }), isContext: false },
+      })
+    ).toEqual(own);
+  });
+
+  it("shows them under a context entry, which shows none of its own", () => {
+    expect(
+      expansionBadgesOf({
+        expansion: { badges: [owned] },
+        entry: { record: card({ badges: [owned] }), isContext: true },
+      })
+    ).toEqual([owned]);
   });
 });
 

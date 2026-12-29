@@ -81,6 +81,28 @@ export function shelfBadgesOf(
 }
 
 /**
+ * The shelf badges an expansion shows on its line: none where they read the same as its base
+ * game's own, a wishlist's priority included, since a pill repeated down the list says nothing new. Under a context
+ * entry, which shows no shelf badges, it always shows its own.
+ */
+export function expansionBadgesOf({
+  expansion,
+  entry,
+}: {
+  expansion: Pick<CollectionCard, "badges">;
+  entry: Pick<CollectionEntry<CollectionCard>, "record" | "isContext">;
+}): CollectionBadge[] {
+  const own = shelfBadgesOf(expansion.badges);
+  const shown = new Set(
+    shelfBadgesOf(entryBadgesOf(entry)).map((badge) => badge.label)
+  );
+  const isSame =
+    own.length === shown.size && own.every((badge) => shown.has(badge.label));
+
+  return isSame ? [] : own;
+}
+
+/**
  * The badges an entry shows: all of them for a game on a chosen shelf; for a context entry only
  * the rating, since its line says which shelves it is not on in place of its shelf badges.
  */

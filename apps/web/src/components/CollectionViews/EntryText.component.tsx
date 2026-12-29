@@ -49,8 +49,7 @@ export function EntryText({
         <ExpansionList
           username={username}
           query={query}
-          baseGameName={record.name}
-          expansions={expansions}
+          entry={entry}
           openGameId={openGameId}
           isLinked={false}
         />

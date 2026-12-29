@@ -1,0 +1,122 @@
+/* The boxes stand on the shelf's line, seen a little from the right and above, so those sides show. */
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 13px;
+  max-inline-size: 400px;
+  padding-inline: var(--ds-space-2) var(--ds-space-6);
+  border-block-end: 6px solid var(--ds-border-strong);
+  border-radius: 3px;
+}
+
+/* The front, which keeps its shape as a narrow window shrinks it. Its depth is the width of the side drawn beside it. */
+.box {
+  --box-depth: 12px;
+  --box-side: color-mix(in srgb, var(--box-colour) 72%, var(--ds-black));
+  --box-top: color-mix(in srgb, var(--box-colour) 70%, var(--ds-white));
+
+  position: relative;
+  flex: 0 1 var(--box-inline-size);
+  min-inline-size: 0;
+  aspect-ratio: var(--box-aspect);
+  background: var(--box-cover, none) var(--box-colour);
+}
+
+/* The side and the lid, each the front's edge slanted back by the depth. */
+.box::before,
+.box::after {
+  content: "";
+  position: absolute;
+}
+
+.box::before {
+  inset-block: 0;
+  inset-inline-start: 100%;
+  inline-size: var(--box-depth);
+  background: var(--box-side);
+  transform: skewY(-45deg);
+  transform-origin: 0 0;
+}
+
+.box::after {
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: var(--box-depth);
+  background: var(--box-top);
+  transform: skewX(-45deg);
+  transform-origin: 0 100%;
+}
+
+/* Two square boxes, three standing on their ends, and a tall one, each with a plain cover. */
+.box:nth-child(1) {
+  --box-colour: var(--ds-shelf-owned);
+  --box-inline-size: 92px;
+  --box-aspect: 92 / 92;
+  --box-cover:
+    linear-gradient(to top, var(--box-top), var(--box-top)) 50% 84% / 56% 6%
+    no-repeat,
+    radial-gradient(circle at 50% 42%, var(--box-top) 0 26%, transparent 27%);
+}
+
+.box:nth-child(2) {
+  --box-colour: var(--ds-shelf-previously-owned);
+  --box-inline-size: 22px;
+  --box-aspect: 22 / 118;
+  --box-cover:
+    linear-gradient(to top, var(--box-top), var(--box-top)) 50% 16% / 40% 40%
+    no-repeat;
+}
+
+.box:nth-child(3) {
+  --box-colour: var(--ds-shelf-wishlist);
+  --box-inline-size: 26px;
+  --box-aspect: 26 / 110;
+  --box-cover:
+    linear-gradient(to top, var(--box-top), var(--box-top)) 50% 16% / 40% 40%
+    no-repeat;
+}
+
+.box:nth-child(4) {
+  --box-colour: var(--ds-shelf-want-to-play);
+  --box-inline-size: 74px;
+  --box-aspect: 74 / 100;
+  --box-cover:
+    linear-gradient(to top, var(--box-top), var(--box-top)) 50% 12% / 56% 6%
+    no-repeat,
+    radial-gradient(circle at 20% 108%, var(--box-side) 0 38%, transparent 39%),
+    radial-gradient(circle at 84% 112%, var(--box-top) 0 46%, transparent 47%);
+}
+
+.box:nth-child(5) {
+  --box-colour: var(--ds-shelf-preordered);
+  --box-inline-size: 22px;
+  --box-aspect: 22 / 90;
+  --box-cover:
+    linear-gradient(to top, var(--box-top), var(--box-top)) 50% 16% / 40% 40%
+    no-repeat;
+}
+
+.box:nth-child(6) {
+  --box-colour: var(--ds-shelf-for-trade);
+  --box-inline-size: 67px;
+  --box-aspect: 67 / 67;
+  --box-cover:
+    linear-gradient(to top, var(--box-top), var(--box-top)) 50% 84% / 56% 6%
+    no-repeat,
+    radial-gradient(circle at 50% 42%, var(--box-top) 0 26%, transparent 27%);
+}
+
+/* A window too short for the shelf and the collections under it keeps those on its first screen. */
+@media (max-width: 899.98px) and (max-height: 699.98px) {
+  .shelf {
+    display: none;
+  }
+}
+
+/* Forced colours would leave the boxes unseen on a bare line. */
+@media (forced-colors: active) {
+  .shelf {
+    display: none;
+  }
+}

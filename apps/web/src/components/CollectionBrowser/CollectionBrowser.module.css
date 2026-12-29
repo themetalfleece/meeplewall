@@ -1,17 +1,12 @@
 .header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: var(--ds-space-1) var(--ds-space-4);
 }
 
 .title {
   font-size: clamp(1.75rem, 4vw, 2.5rem);
-}
-
-/* Off the text's baseline, so the taller button does not make the title's line taller. */
-.copyLink {
-  align-self: center;
 }
 
 /* Both labels in one place, the resting one's room held, so nothing beside the button moves. */
@@ -115,7 +110,13 @@
     inset-block-start: var(--ds-space-4);
     max-block-size: calc(100svh - 2 * var(--ds-space-4));
     overflow-y: auto;
-    /* Room for the focus rings the scroll box would otherwise clip. */
+    /* A slim bar in room of its own, so the fields keep their width as the rail grows past it. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--ds-border-strong) transparent;
+    scrollbar-gutter: stable;
+    /* Room for the focus rings the scroll box would otherwise clip, outside the page's edge. */
+    margin: calc(-1 * var(--ds-space-1));
+    margin-inline-end: 0;
     padding: var(--ds-space-1);
     /*
      * A field reached by keyboard stops below the pinned "Filters" line, not under it. The line
@@ -676,6 +677,8 @@
     inset-block-start: calc(-1 * var(--ds-space-1));
     z-index: calc(var(--ds-layer-raised) + 1);
     margin-inline: calc(-1 * var(--ds-space-1));
+    /* Nearer the fields it heads than they are to each other. */
+    margin-block-end: calc(-1 * var(--ds-space-3));
     padding: var(--ds-space-1);
     background: var(--ds-page);
   }

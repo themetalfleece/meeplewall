@@ -17,6 +17,7 @@ A first-time visitor learns what Meeplewall does and reaches a collection in one
 
 - A username is checked for shape only here; whether BGG knows it is decided on the collection page (`collection.md`).
 - The bot check loads on a page only when the page asks for a token, and is invisible unless it asks the visitor to act. Its token is required for every request that queues a sync, including the one a submitted username leads to.
+- The home page draws a shelf of blank boxes in the shelves' colours. It is decoration: assistive technology skips it, it shows no real game, and it loads no image or script.
 
 ## Out of scope
 

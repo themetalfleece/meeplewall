@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { waitForMotionEnd } from "./browser";
 
 // What the coverage suites read off a laid-out page that axe does not: text cut off or run past
 // the window, controls covered by something else, targets too small, and the page's outline.
@@ -19,8 +20,13 @@ export interface PageInspection {
   landmarks: { banner: number; main: number; contentinfo: number };
 }
 
-/** Reads `PageInspection` off the page. It scrolls the page, and leaves it at the top. */
+/**
+ * Reads `PageInspection` off the page once nothing on it moves, since a sheet still sliding stands
+ * nowhere it stays. It scrolls the page, and leaves it at the top.
+ */
 export async function inspectPage(page: Page): Promise<PageInspection> {
+  await waitForMotionEnd(page);
+
   return page.evaluate(() => {
     const TARGET_PX = 24;
     // A glyph's own box may stand a pixel past the line box that holds it.

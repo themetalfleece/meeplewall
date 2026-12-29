@@ -117,6 +117,13 @@
   min-inline-size: 0;
 }
 
+/* Beside the switch from a tablet's width, so the bar stays level with the rail's top. */
+@media (min-width: 768px) {
+  .lineRoom {
+    flex-basis: 240px;
+  }
+}
+
 .line,
 .lineSizer {
   grid-area: 1 / 1;

@@ -5,6 +5,7 @@ import {
   eq,
   getTableColumns,
   inArray,
+  isNull,
   lt,
   ne,
   sql,
@@ -191,6 +192,22 @@ export async function markCollectionSyncStarted(
       startedAt: sql`coalesce(${collectionSyncs.startedAt}, now())`,
     })
     .where(runningSync(syncId))
+    .returning({ userId: collectionSyncs.userId });
+  await announce(database, updated);
+}
+
+/**
+ * Records that BGG is still building a running sync's collection, as of the first request `since`,
+ * the first time only, so its page is told once and not at each ask.
+ */
+export async function markCollectionSyncBuilding(
+  database: DatabaseExecutor,
+  { syncId, since }: { syncId: string; since: Date }
+): Promise<void> {
+  const updated = await database
+    .update(collectionSyncs)
+    .set({ bggBuildingSince: since })
+    .where(and(runningSync(syncId), isNull(collectionSyncs.bggBuildingSince)))
     .returning({ userId: collectionSyncs.userId });
   await announce(database, updated);
 }

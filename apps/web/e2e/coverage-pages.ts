@@ -58,6 +58,7 @@ const RUNNING_SYNC: CollectionStatus = {
   finishedAt: null,
   stored: 40,
   expected: 1234,
+  isBggBuilding: false,
   reason: null,
   coversPending: 0,
 };

@@ -225,6 +225,7 @@ function sync(
     queuedAt: new Date(NOW - 2_000),
     startedAt: new Date(NOW - 1_000),
     finishedAt: status === "running" ? null : new Date(NOW),
+    bggBuildingSince: null,
     fetchedItems: null,
     awaitedBatchKeys: [],
     expectedCount: null,

@@ -285,8 +285,9 @@ describe("fetchCollection", () => {
     ).rejects.toThrow(/Rate limit exceeded/);
   });
 
-  it("throws BggStillBuildingError at once while BGG is still building the collection", async () => {
+  it("asks for the expansions too while BGG is still building the base games, then throws BggStillBuildingError", async () => {
     const fetchSpy = stubResponses(
+      xml("<message>Your request has been accepted</message>", 202),
       xml("<message>Your request has been accepted</message>", 202)
     );
 
@@ -294,7 +295,32 @@ describe("fetchCollection", () => {
 
     await expect(failure).rejects.toThrow(BggStillBuildingError);
     await expect(failure).rejects.toMatchObject({ status: 202 });
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(fetchSpy.mock.calls[0]?.[0]).toContain("subtype=boardgame&");
+    expect(fetchSpy.mock.calls[1]?.[0]).toContain("subtype=boardgameexpansion");
+  });
+
+  it("still throws BggStillBuildingError, without a retry, when asking for the expansions early fails", async () => {
+    const fetchSpy = stubResponses(
+      xml("<message>Your request has been accepted</message>", 202),
+      xml("", 503)
+    );
+
+    await expect(
+      createClient().fetchCollection({ username: "alice" })
+    ).rejects.toThrow(BggStillBuildingError);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+
+    fetchSpy.mockReset();
+    fetchSpy
+      .mockResolvedValueOnce(
+        xml("<message>Your request has been accepted</message>", 202)
+      )
+      .mockRejectedValueOnce(new TypeError("fetch failed"));
+
+    await expect(
+      createClient().fetchCollection({ username: "alice" })
+    ).rejects.toThrow(BggStillBuildingError);
   });
 
   it("throws BggStillBuildingError when the expansion request is still being built", async () => {

@@ -24,7 +24,7 @@ const LIVE_BGG_TOKEN = process.env.BGG_API_TOKEN ?? "";
 const PAUSE_BEFORE_SUITE_MILLISECONDS = 30_000;
 
 // The client throws on BGG's 202 and the sync's job asks again later; this suite asks again
-// itself, every 30 seconds for about two minutes, like the job does.
+// itself, every 30 seconds, a few times.
 const BUILDING_RETRY_MILLISECONDS = 30_000;
 const MAX_BUILDING_ATTEMPTS = 5;
 
@@ -68,9 +68,9 @@ describe.skipIf(LIVE_BGG_TOKEN === "")(
       });
     }, 40_000);
 
-    // Two requests, each of which may wait about two minutes while BGG builds its half.
+    // Each attempt sends two requests 30 seconds apart, with 30 seconds between attempts.
     it("lists the games themetalfleece owns", {
-      timeout: 400_000,
+      timeout: 600_000,
     }, async () => {
       const items = await fetchWhenBuilt(client, "themetalfleece");
 

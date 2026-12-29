@@ -27,6 +27,12 @@ const RUNNING: SyncStatus = {
   stored: 40,
   expected: 120,
 };
+const BUILDING: SyncStatus = {
+  ...RUNNING,
+  stored: 0,
+  expected: null,
+  isBggBuilding: true,
+};
 const SUCCEEDED: SyncStatus = {
   ...CHECKING,
   state: "succeeded",
@@ -219,6 +225,21 @@ describe("describeSync", () => {
     ).toBe("Syncing from BoardGameGeek.");
   });
 
+  it("says BGG is preparing the collection while nothing is stored, and stays short over a stored copy", () => {
+    expect(
+      describeSync({ status: BUILDING, fetchedAt: null, isReaderClock: false })
+    ).toBe(
+      "BoardGameGeek is preparing this collection. A large one can take several minutes."
+    );
+    expect(
+      describeSync({
+        status: BUILDING,
+        fetchedAt: FETCHED_AT,
+        isReaderClock: false,
+      })
+    ).toBe("Syncing. Updated 18 Oct 2026, 10:02 UTC.");
+  });
+
   it("says BGG is unavailable over a stored copy, with when it was updated", () => {
     expect(
       describeSync({
@@ -324,19 +345,38 @@ describe("hasSyncStopped", () => {
 
 describe("describeProgress", () => {
   it("counts the games a running sync has stored", () => {
-    expect(describeProgress(RUNNING)).toBe("40 of 120 games.");
-    expect(describeProgress({ ...RUNNING, stored: 0, expected: 1 })).toBe(
-      "0 of 1 game."
+    expect(describeProgress({ status: RUNNING, fetchedAt: null })).toBe(
+      "40 of 120 games."
     );
-    expect(describeProgress({ ...RUNNING, stored: 1040, expected: 1284 })).toBe(
-      "1,040 of 1,284 games."
-    );
+    expect(
+      describeProgress({
+        status: { ...RUNNING, stored: 0, expected: 1 },
+        fetchedAt: null,
+      })
+    ).toBe("0 of 1 game.");
+    expect(
+      describeProgress({
+        status: { ...RUNNING, stored: 1040, expected: 1284 },
+        fetchedAt: FETCHED_AT,
+      })
+    ).toBe("1,040 of 1,284 games.");
   });
 
   it("is null before the size is known and when no sync runs", () => {
-    expect(describeProgress({ ...RUNNING, expected: null })).toBeNull();
-    expect(describeProgress(SUCCEEDED)).toBeNull();
-    expect(describeProgress(CHECKING)).toBeNull();
+    for (const status of [
+      { ...RUNNING, expected: null },
+      SUCCEEDED,
+      CHECKING,
+    ]) {
+      expect(describeProgress({ status, fetchedAt: FETCHED_AT })).toBeNull();
+    }
+  });
+
+  it("says BGG is preparing the list over a stored copy, and leaves it to the status line without one", () => {
+    expect(describeProgress({ status: BUILDING, fetchedAt: FETCHED_AT })).toBe(
+      "BoardGameGeek is preparing the list."
+    );
+    expect(describeProgress({ status: BUILDING, fetchedAt: null })).toBeNull();
   });
 });
 

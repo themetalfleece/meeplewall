@@ -21,7 +21,7 @@ export const TOUR: TourStep[] = [
   },
   {
     title: "The sync worker fetches the games",
-    text: "BoardGameGeek can take a minute or two to put a list together. The website doesn't wait for that. It adds a job to a queue, a list of work to do. A separate program, the sync worker, takes the job from there and asks BoardGameGeek for the user's games.",
+    text: "BoardGameGeek can take several minutes to put a big list together. The website doesn't wait for that. It adds a job to a queue, a list of work to do. A separate program, the sync worker, takes the job from there and asks BoardGameGeek for the user's games.",
     adds: ["queue", "syncWorker", "bgg"],
     flow: "first-visit",
   },

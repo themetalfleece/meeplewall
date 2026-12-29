@@ -39,6 +39,17 @@ export const LIMITS: FactsSection = {
       ],
     },
     {
+      value: "30 minutes",
+      description:
+        "How long BoardGameGeek may take to put a list together before the fetch gives up.",
+      proof: [
+        {
+          file: "packages/collection-sync/src/requests/freshness.ts",
+          from: "export const COLLECTION_BUILDING_LIMIT_SECONDS",
+        },
+      ],
+    },
+    {
       value: "30 days",
       description:
         "How old a game's saved details may be before the next fetch of a collection renews them.",

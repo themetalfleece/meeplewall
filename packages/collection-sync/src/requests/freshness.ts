@@ -15,7 +15,7 @@ export const SYNC_THROTTLE_SECONDS = 60;
  * How long a sync keeps asking while BGG answers that it is still building the collection,
  * counted from the first request, before it fails.
  */
-export const COLLECTION_BUILDING_LIMIT_SECONDS = 2 * 60;
+export const COLLECTION_BUILDING_LIMIT_SECONDS = 30 * 60;
 
 /**
  * How long a username BGG did not know stays answered as unknown, with no new lookup, before a
@@ -35,8 +35,30 @@ export const GAME_MARK_MAX_AGE_SECONDS: GameMarkLifetimes = {
   unavailable: 60 * 60,
 };
 
-/** How long a sync waits before asking again for a collection BGG is still building. */
-export const COLLECTION_BUILDING_RETRY_SECONDS = 5;
+/** The shortest and longest waits between two asks for a collection BGG is still building. */
+const COLLECTION_BUILDING_RETRY_SECONDS = { shortest: 5, longest: 60 };
+
+/** Each wait is this share of the time already waited, between those two. */
+const COLLECTION_BUILDING_RETRY_SHARE = 1 / 6;
+
+/**
+ * How long a sync waits before asking again for a collection BGG has been building for
+ * `buildingSeconds`: 5 seconds at first, so a small collection shows soon, rising to 60 after
+ * six minutes, since each ask can download the ready half again and takes the other syncs' turn.
+ */
+export function collectionBuildingRetrySeconds({
+  buildingSeconds,
+}: {
+  buildingSeconds: number;
+}): number {
+  return Math.min(
+    Math.max(
+      buildingSeconds * COLLECTION_BUILDING_RETRY_SHARE,
+      COLLECTION_BUILDING_RETRY_SECONDS.shortest
+    ),
+    COLLECTION_BUILDING_RETRY_SECONDS.longest
+  );
+}
 
 /** True when `timestamp` is more than `maxAgeSeconds` before `now`. */
 export function isOlderThan({

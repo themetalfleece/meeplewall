@@ -14,6 +14,7 @@ describe("syncStatusSchema", () => {
         finishedAt: "2026-10-18T10:01:00.000Z",
         stored: null,
         expected: null,
+        isBggBuilding: false,
         reason: null,
       })
     ).toMatchObject({ state: "succeeded" });
@@ -33,6 +34,7 @@ describe("syncStatusSchema", () => {
         state: "running",
         stored: 3,
         expected: 10,
+        isBggBuilding: false,
       })
     ).toMatchObject({ stored: 3, expected: 10 });
     expect(

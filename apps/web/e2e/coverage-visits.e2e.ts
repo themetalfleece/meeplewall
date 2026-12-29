@@ -163,6 +163,7 @@ test("starts a sync once for a collection never synced, after the bot check", as
           finishedAt: null,
           stored: null,
           expected: null,
+          isBggBuilding: false,
           reason: null,
         },
       })

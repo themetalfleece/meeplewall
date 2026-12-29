@@ -140,7 +140,7 @@ class SlowProvider extends FakeCollectionProvider {
   override fetchCollection(options: {
     username: string;
   }): Promise<CollectedGame[] | null> {
-    this.#clock.time += 61_000;
+    this.#clock.time += (COLLECTION_BUILDING_LIMIT_SECONDS / 2 + 1) * 1_000;
     return super.fetchCollection(options);
   }
 }
@@ -600,6 +600,29 @@ describe.skipIf(serverUrl === undefined)("CollectionSyncService", () => {
       ).toEqual([AZUL.bggId]);
     });
 
+    it("moves the time the collection was updated when BGG has nothing new", async () => {
+      const first = new Date("2026-01-01T12:00:00Z");
+      const second = new Date("2026-01-01T14:00:00Z");
+      const clock = { now: first };
+      const service = createService({
+        collections: { alice: [collected(AZUL.bggId)] },
+        now: () => clock.now,
+      });
+      await startAndRun(service, "alice");
+      const before = await storedItems("alice");
+      await passThrottle("alice");
+      clock.now = second;
+
+      const { outcome } = await startAndRun(service, "alice");
+
+      expect(outcome).toEqual({ status: "succeeded" });
+      expect(await storedItems("alice")).toEqual(before);
+      const stored = await getCollectionByUsername(database(), {
+        username: "alice",
+      });
+      expect(stored?.collection.fetchedAt).toEqual(second);
+    });
+
     it("runs its collection job once, however often the job is delivered", async () => {
       const provider = new FakeCollectionProvider({
         collections: { alice: [collected(AZUL.bggId)] },
@@ -846,7 +869,35 @@ describe.skipIf(serverUrl === undefined)("CollectionSyncService", () => {
       ).toBe("succeeded");
     });
 
-    it("counts the two minutes from the first request sent, not from BGG's first answer", async () => {
+    it("asks less often the longer BGG has been building it", async () => {
+      const provider = new FakeCollectionProvider({
+        collections: { alice: [collected(AZUL.bggId)] },
+      });
+      provider.stillBuildingFor(100);
+      const startedAt = new Date();
+      const clock = { time: startedAt.getTime() };
+      const service = createService({
+        provider,
+        now: () => new Date(clock.time),
+      });
+      await request("alice");
+      await runQueue(tasksOf(service));
+
+      clock.time += 5 * 60 * 1_000;
+      await makeDue();
+      await runQueue(tasksOf(service));
+
+      const { rows } = await database().execute(sql`
+        select run_at = ${new Date(clock.time + 50_000).toISOString()}::timestamptz as later
+        from graphile_worker.jobs where key = ${collectionJobKey("alice")}
+      `);
+      expect(rows).toEqual([{ later: true }]);
+      expect(
+        await getLatestCollectionSync(database(), { username: "alice" })
+      ).toMatchObject({ status: "running", bggBuildingSince: startedAt });
+    });
+
+    it("counts the 30 minutes from the first request sent, not from BGG's first answer", async () => {
       const clock = { time: Date.now() };
       const provider = new SlowProvider({
         clock,
@@ -859,7 +910,7 @@ describe.skipIf(serverUrl === undefined)("CollectionSyncService", () => {
       });
       await request("alice");
 
-      // Each answer takes 61 seconds: sent at 0 and 61, the second answer comes at 122.
+      // Each answer takes 901 seconds: sent at 0 and 901, the second answer comes at 1802.
       for (let round = 0; round < 2; round += 1) {
         await runQueue(tasksOf(service));
         await makeDue();
@@ -871,7 +922,7 @@ describe.skipIf(serverUrl === undefined)("CollectionSyncService", () => {
       ).toMatchObject({ status: "failed", failureReason: "bgg_unavailable" });
     });
 
-    it("fails with BGG unavailable once two minutes have passed since the first request", async () => {
+    it("fails with BGG unavailable once 30 minutes have passed since the first request", async () => {
       const provider = new FakeCollectionProvider({
         collections: { alice: [collected(AZUL.bggId)] },
       });
@@ -883,7 +934,7 @@ describe.skipIf(serverUrl === undefined)("CollectionSyncService", () => {
       });
       await request("alice");
 
-      // Asked at 0, 61 and 122 seconds: the third answer is past the limit.
+      // Asked at 0, 901 and 1802 seconds: the third answer is past the limit.
       for (let round = 0; round < 3; round += 1) {
         await runQueue(tasksOf(service));
         clock.time += (COLLECTION_BUILDING_LIMIT_SECONDS / 2 + 1) * 1_000;

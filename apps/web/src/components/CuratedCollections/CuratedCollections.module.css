@@ -1,0 +1,44 @@
+.section {
+  display: grid;
+  gap: 16px;
+}
+
+.heading {
+  font-size: 1.4rem;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-surface);
+  background: var(--ds-surface);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--ds-border-strong);
+  }
+}
+
+.name {
+  overflow-wrap: anywhere;
+  font-family: var(--ds-font-display);
+  font-size: 1.15rem;
+}
+
+.blurb {
+  color: var(--ds-text-muted);
+  font-size: 0.9rem;
+}

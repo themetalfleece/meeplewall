@@ -1,0 +1,413 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  align-content: start;
+  /* At least a window tall, as its skeleton is, so the footer stays put as the game streams in. */
+  min-block-size: 100svh;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * In that one column on a tablet the box is held to a width that, in a window 700 px high or more,
+ * leaves the title on the first screen. A phone held sideways is so short that the box's controls
+ * would run past it.
+ */
+@media (min-width: 600px) and (max-width: 820px) and (min-height: 500px) {
+  .layout > :first-child {
+    inline-size: min(100%, 55svh);
+  }
+}
+
+/*
+ * In a collection's game pane (`CollectionSplit`): one column beside the collection, and the box,
+ * the layout's first part, no taller than leaves the title on the first screen.
+ */
+@container game-pane (min-width: 0px) {
+  .layout {
+    min-block-size: 0;
+  }
+
+  .layout > :first-child {
+    inline-size: min(100%, 55svh);
+  }
+}
+
+/*
+ * In the phone sheet, where the single column would put the title under the box, out of the
+ * sheet's middle height, the box takes a narrower column and the title shows beside it. In a sheet
+ * under 600 px wide (568 px inside its padding) only the title sits there: the box's row of icons,
+ * then the details take the sheet's whole width under both
+ * (`GameBoxViewer`).
+ */
+@media (max-width: 820px) {
+  @container game-pane (min-width: 0px) {
+    .layout {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 16px;
+    }
+
+    .layout > :first-child {
+      inline-size: 100%;
+    }
+  }
+}
+
+@media (min-width: 1200px) {
+  @container game-pane (min-width: 0px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/*
+ * Never wider than its column, nor its parts than it, so a word longer than the line (the title's
+ * breaks only when it must) breaks rather than widening the layout.
+ */
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-inline-size: 0;
+}
+
+/*
+ * The narrow sheet's one grid: the title alone in the box's row, and under both the box's icons,
+ * then the rest, so focus only ever moves down the sheet.
+ */
+@media (max-width: 820px) {
+  @container game-pane (max-width: 567.98px) {
+    .details {
+      display: contents;
+    }
+
+    .details > * {
+      grid-column: 1 / -1;
+    }
+
+    .details > .title {
+      grid-area: 1 / 2;
+    }
+  }
+}
+
+/*
+ * Whole words move to the next line first; a word too long for the line is hyphenated where the
+ * document's language allows, and broken anywhere only as the last resort.
+ */
+.title {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Smaller in the narrow sheet, where it shares the row with the box, so its words stay whole. */
+@media (max-width: 820px) {
+  @container game-pane (max-width: 567.98px) {
+    .title {
+      font-size: clamp(1.25rem, 7.4cqi, 1.75rem);
+    }
+  }
+}
+
+.year {
+  color: var(--ds-text-muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+}
+
+/*
+ * Two columns at any width in the narrow sheet, so five facts take as many rows as six and the
+ * credits stand where the skeleton held them.
+ */
+@media (max-width: 820px) {
+  @container game-pane (max-width: 323.98px) {
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 12px;
+    }
+  }
+}
+
+.fact dd {
+  margin: 2px 0 0;
+}
+
+/* The brand's small label: the body face a step down, in sentence case, in the muted ink. */
+.fact dt,
+.credit dt,
+.inlineHeading,
+.subHeading {
+  color: var(--ds-text-muted);
+  font: var(--ds-text-label-sm);
+  font-weight: var(--ds-font-weight-regular);
+  letter-spacing: normal;
+}
+
+.credits {
+  display: grid;
+  gap: var(--ds-space-3);
+  margin: 0;
+}
+
+/* One row per role: the label beside the names, every label as wide, so the names line up. */
+.credit {
+  display: grid;
+  grid-template-columns: var(--ds-facts-term-inline-size) minmax(0, 1fr);
+  gap: var(--ds-space-1) var(--ds-space-4);
+  align-items: baseline;
+}
+
+.credit dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* On a phone the label sits above its names, which keep the row's whole width. */
+@media (max-width: 479.98px) {
+  .credit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ds-text-muted);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.more:active {
+  color: var(--ds-text);
+}
+
+@media (hover: hover) {
+  .more:hover {
+    color: var(--ds-text);
+  }
+}
+
+.expansionFor {
+  display: grid;
+  gap: 2px;
+}
+
+.inlineList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sectionHeading {
+  font-size: 1.25rem;
+}
+
+.count {
+  color: var(--ds-text-muted);
+  font-family: var(--ds-font-body);
+  font-weight: var(--ds-font-weight-regular);
+  font-size: 0.9rem;
+}
+
+.ownerExpansions {
+  display: grid;
+  gap: 12px;
+}
+
+.ownerExpansionList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ownerExpansion {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  text-decoration: none;
+}
+
+.thumb,
+.thumbCard {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--ds-radius-inner);
+  background: var(--ds-surface-raised);
+}
+
+.thumb {
+  object-fit: contain;
+}
+
+/* The title card's text follows the thumbnail's shorter side, as on the box. */
+.thumbCard {
+  display: block;
+  container-type: size;
+  overflow: hidden;
+}
+
+.ownerExpansionText {
+  display: grid;
+  gap: 4px;
+}
+
+.ownerExpansionName {
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .ownerExpansion:hover .ownerExpansionName {
+    text-decoration: underline;
+  }
+}
+
+.relatedGames {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 32px;
+}
+
+.relatedGroup {
+  display: grid;
+  gap: 12px;
+}
+
+.subHeading {
+  margin-block-start: 8px;
+}
+
+.relatedList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  column-gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.relatedList li {
+  padding-block: 3px;
+}
+
+/* Underlined at rest, as "View on BoardGameGeek" is, so each reads as a link without a hover. */
+.related {
+  color: var(--ds-text);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
+.relatedYear {
+  color: var(--ds-text-muted);
+}
+
+.external {
+  color: var(--ds-text-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 3px 10px;
+  border: 1px solid var(--ds-border);
+  border-radius: 999px;
+  color: var(--ds-text-muted);
+  font-size: 0.8rem;
+  display: inline-block;
+}
+
+/* A tag that filters the collection: a control's edge and the text's colour set it apart. */
+.tagButton {
+  composes: ds-pressable from global;
+  border-color: var(--ds-control-edge);
+  background: none;
+  color: var(--ds-text);
+  font-family: inherit;
+  line-height: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tagButton[aria-pressed="true"] {
+  border-color: var(--ds-accent);
+  background: var(--ds-control-set);
+  box-shadow: inset 0 0 0 1px var(--ds-accent);
+}
+
+@media (hover: hover) {
+  .tagButton:hover {
+    background: var(--ds-surface-hover);
+  }
+}
+
+.tagButton:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .tagButton[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+}
+
+/* A long read: the body size and line height, at most the content measure, a gap between blocks. */
+.description {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+  max-inline-size: var(--ds-measure-content);
+  color: var(--ds-text);
+  font: var(--ds-text-content);
+  overflow-wrap: break-word;
+}
+
+.description ul,
+.description ol {
+  display: grid;
+  gap: var(--ds-space-1);
+  margin: 0;
+  padding-inline-start: var(--ds-space-6);
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1) var(--ds-space-4);
+}
+
+.source {
+  color: var(--ds-text-muted);
+  font-size: 0.9rem;
+}

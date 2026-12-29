@@ -1,0 +1,5 @@
+/* Heard, not drawn: the error page shows its own line. */
+.status {
+  composes: ds-visually-hidden from global;
+  margin: 0;
+}

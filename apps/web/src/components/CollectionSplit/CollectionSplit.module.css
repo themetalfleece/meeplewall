@@ -1,0 +1,320 @@
+/*
+ * The collection, then the route's page. A game's pane carries `data-open` while it shows (the
+ * router keeps a pane it left hidden, without the mark), which lays the split out around it, and
+ * `data-game-closing` from the moment the visitor closes it until the collection's address
+ * commits, which lays the collection out alone at once.
+ */
+.split {
+  /* The divider's column: a 24 px target, its line drawn down the middle. */
+  --divider-inline-size: 24px;
+  /* What the view and the pane share: the split less the rail, the gap after it and the divider. */
+  --room: calc(
+    100% -
+    var(--ds-rail-inline-size) -
+    var(--ds-space-6) -
+    var(--divider-inline-size)
+  );
+}
+
+/* A layer of its own, so nothing raised in it, such as a spine's open list, paints over the sheet. */
+.collection {
+  isolation: isolate;
+  display: grid;
+  gap: 24px;
+  min-inline-size: 0;
+}
+
+/*
+ * While the router navigates to a game the visitor opened, the game the pane still shows dims, and
+ * so does the link followed where it is in the collection (one in the pane dims with it, once),
+ * after a short delay so a fast open does not flicker. The pane itself and its first part, the
+ * sheet's bar, stay opaque over what is behind them. Only the opacity changes, and under reduced
+ * motion it changes at once. The pane stays busy past the navigation, while the game streams in, without dimming.
+ */
+.pane > :not(:first-child),
+.collection [data-game-loading] {
+  transition: opacity var(--ds-duration-fast) var(--ds-ease);
+}
+
+.pane[data-game-navigating] > :not(:first-child),
+.collection [data-game-loading] {
+  /* The followed link's text must keep 4.5 to 1 on the page. */
+  opacity: 0.7;
+  transition-delay: 300ms;
+}
+
+.collection [data-game-loading] {
+  cursor: progress;
+}
+
+/* The game's nav, details and pager, spaced as the page's own sections. */
+.region {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  min-inline-size: 0;
+}
+
+/*
+ * The pane is a container, so the game lays itself out by the pane's width, not the window's
+ * (`GameDetail`). Its skeletons sit as far apart as the region's parts. Below 1200 px it is a
+ * sheet over the collection, which stays shown and usable behind it. It is a column and not a
+ * grid: Firefox leaves out a scrolling grid's end padding where a child is sticky, as the sheet's
+ * bar is.
+ */
+.pane {
+  container: game-pane / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-inline-size: 0;
+}
+
+/* The pane scrolls, so what is in it keeps its height: the game's skeleton would shrink to none. */
+.pane > * {
+  flex-shrink: 0;
+}
+
+/* The status line saying a game is on its way: announced, taking no room. */
+.status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.divider {
+  display: none;
+}
+
+/*
+ * Below 1200 px the open game is a sheet fixed to the window's foot, over the collection and its
+ * 3D canvas, not modal: the collection behind keeps scrolling and taking input. Its box is the
+ * window's whole dynamic height, translated down so only its height shows (`data-sheet-height`,
+ * 35, 60 or 92), and its content scrolls inside it, padded at its end by what is translated off
+ * screen so the last of it scrolls into view. Its scroll padding keeps a focused control between
+ * the handle's bar and the window's foot. Only the transform moves: it slides up on opening
+ * (`slideSheetIn`) and between heights on `--ds-duration-sheet`, out on the shorter
+ * `--ds-duration-sheet-exit`, at once under reduced motion, and follows a drag with no
+ * transition. The page keeps room under its end as tall as the sheet, and scrolls an entry into
+ * view above it, so the collection's last entries can be read above the sheet.
+ */
+@media (max-width: 1199.98px) {
+  .pane {
+    --sheet-shown: 60dvh;
+    /* The handle's bar, held at the sheet's top (`GameSheet.module.css`). */
+    --sheet-bar-block-size: 32px;
+    position: fixed;
+    z-index: 2;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: 100dvh;
+    padding-inline: var(--ds-page-padding-inline);
+    /* What is off the screen, then the home bar at the window's foot. */
+    padding-block-end: calc(
+      100dvh -
+      var(--sheet-shown) +
+      24px +
+      env(safe-area-inset-bottom, 0px)
+    );
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block-start: var(--sheet-bar-block-size);
+    scroll-padding-block-end: calc(100dvh - var(--sheet-shown));
+    border-start-start-radius: var(--ds-radius-surface);
+    border-start-end-radius: var(--ds-radius-surface);
+    background: var(--ds-page);
+    box-shadow: var(--ds-shadow-overlay);
+    transform: translateY(calc(100dvh - var(--sheet-shown)));
+    transition: transform var(--ds-duration-sheet) var(--ds-ease);
+  }
+
+  .pane[data-sheet-height="35"] {
+    --sheet-shown: 35dvh;
+  }
+
+  .pane[data-sheet-height="92"] {
+    --sheet-shown: 92dvh;
+  }
+
+  .pane[data-dragging] {
+    transition: none;
+  }
+
+  /* It is closed already, so a tap on its way out goes to the collection behind it. */
+  .pane[data-sheet-closing] {
+    pointer-events: none;
+    transition: transform var(--ds-duration-sheet-exit) var(--ds-ease);
+  }
+
+  /* The shadow goes under forced colours, so a rule marks the sheet's top edge instead. */
+  @media (forced-colors: active) {
+    .pane {
+      border-block-start: 1px solid CanvasText;
+    }
+  }
+
+  :global(body):has(.pane[data-open]) {
+    padding-block-end: 60dvh;
+  }
+
+  :global(body):has(.pane[data-open][data-sheet-height="35"]) {
+    padding-block-end: 35dvh;
+  }
+
+  :global(body):has(.pane[data-open][data-sheet-height="92"]) {
+    padding-block-end: 92dvh;
+  }
+
+  :global(html):has(.pane[data-open]) {
+    scroll-padding-block-end: 60dvh;
+  }
+
+  :global(html):has(.pane[data-open][data-sheet-height="35"]) {
+    scroll-padding-block-end: 35dvh;
+  }
+
+  :global(html):has(.pane[data-open][data-sheet-height="92"]) {
+    scroll-padding-block-end: 92dvh;
+  }
+}
+
+@media (min-width: 1200px) {
+  /* With a game open, the frame widens to the window, up to 1600 px, header and footer too. */
+  :global(body):has(.pane[data-open]:not([data-game-closing])) {
+    --ds-frame-max-inline-size: 1600px;
+  }
+
+  /*
+   * The pane takes its share of the room beside the rail (`--split-share`, 50 until the device's
+   * own share applies), kept to 30% to 70% of it, the pane at 420 px at least and the view at
+   * 280 px; where the room cannot give both, the pane keeps its 420 px. The divider's limits
+   * follow the same sums (`shareLimitsOf`).
+   */
+  .split:has(> .pane[data-open]:not([data-game-closing])) {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr) var(--divider-inline-size)
+      clamp(
+        max(420px, var(--room) * 0.3),
+        var(--room) *
+        var(--split-share, 50) /
+        100,
+        min(var(--room) * 0.7, var(--room) - 280px)
+      );
+    align-items: start;
+    /* Room for the pane to stick in, however short the collection. */
+    min-block-size: 100svh;
+  }
+
+  /*
+   * As tall as the window and held at its top as the collection scrolls with the page, so it
+   * stays in reach; near the page's end it scrolls up with the page as any sticky panel does. It
+   * scrolls on its own, opaque over the collection's 3D canvas, which lies in the page and is
+   * drawn before it. Its scroll hands on to the page's at either end.
+   */
+  .pane {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100svh;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    padding-inline-start: var(--ds-space-2);
+    /*
+     * An overlay scroll bar, as Edge draws, takes no gutter and lies over the pane's edge, so the
+     * content keeps clear of it.
+     */
+    padding-inline-end: var(--ds-space-4);
+    background: var(--ds-page);
+  }
+
+  /* A placeholder holds nothing to scroll to, nor anything a keyboard could scroll it from. */
+  .pane:has(> [aria-hidden="true"][aria-busy="true"]) {
+    overflow-y: hidden;
+  }
+
+  .divider {
+    position: sticky;
+    inset-block-start: 0;
+    display: grid;
+    place-items: center;
+    block-size: 100svh;
+    cursor: col-resize;
+    /* A drag never scrolls the page or selects text under it. */
+    touch-action: none;
+    user-select: none;
+  }
+
+  /* The line, and a grip half way down that darkens under the pointer and while dragged. */
+  .divider::before {
+    content: "";
+    grid-area: 1 / 1;
+    inline-size: 1px;
+    block-size: 100%;
+    background: var(--ds-border-strong);
+  }
+
+  .divider::after {
+    content: "";
+    grid-area: 1 / 1;
+    inline-size: 6px;
+    block-size: 40px;
+    border-radius: 3px;
+    background: var(--ds-border-strong);
+    transition: background-color var(--ds-duration-fast) var(--ds-ease);
+  }
+
+  /* With no travel the divider is a plain rule: no grip and no resize cursor. */
+  .divider:not([tabindex]) {
+    cursor: auto;
+  }
+
+  .divider:not([tabindex])::after {
+    content: none;
+  }
+
+  .divider:active::after {
+    background: var(--ds-text-muted);
+  }
+
+  .divider:focus-visible {
+    outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+    outline-offset: calc(-1 * var(--ds-focus-ring-width));
+  }
+
+  @media (hover: hover) {
+    .divider:hover::after {
+      background: var(--ds-text-muted);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .divider::before,
+    .divider::after {
+      background: CanvasText;
+    }
+  }
+}
+
+/*
+ * A closing pane goes at once, its divider with it, except a sheet sliding out, which goes as
+ * its slide ends.
+ */
+.pane[data-game-closing]:not([data-sheet-closing]),
+.split:has(> .pane[data-game-closing]) > .divider {
+  display: none;
+}
+
+/*
+ * Without JavaScript the game never takes its skeleton's place, so the pane goes and leaves the
+ * collection's line, which says the page needs JavaScript.
+ */
+@media (scripting: none) {
+  .pane[data-open],
+  .split > .divider {
+    display: none;
+  }
+}

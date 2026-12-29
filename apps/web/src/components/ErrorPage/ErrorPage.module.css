@@ -1,0 +1,40 @@
+/* The page's frame, for the error and the not-found page alike. */
+.main {
+  display: grid;
+  gap: var(--ds-space-4);
+  align-content: start;
+  max-width: var(--ds-frame-max-inline-size);
+  margin: 0 auto;
+  padding: 64px var(--ds-page-padding-inline);
+}
+
+/* In the game pane, for its error and not-found pages. */
+.region {
+  display: grid;
+  gap: var(--ds-space-4);
+  align-content: start;
+  padding-block: 40px;
+}
+
+.title {
+  font: var(--ds-text-heading);
+}
+
+.text {
+  margin: 0;
+  color: var(--ds-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3) var(--ds-space-6);
+}
+
+/* Holds its line while empty, so "Trying again…" moves nothing below it. */
+.status {
+  min-block-size: 1lh;
+  margin: 0;
+  color: var(--ds-text-muted);
+}

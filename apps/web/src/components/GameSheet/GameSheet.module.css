@@ -1,0 +1,80 @@
+/*
+ * The handle's bar: held at the sheet's top as its content scrolls, opaque over it, the handle
+ * the bar's whole width so a drag can start anywhere along the sheet's top edge.
+ */
+.bar {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  display: grid;
+  margin-inline: calc(-1 * var(--ds-page-padding-inline));
+  background: var(--ds-page);
+}
+
+.handle {
+  display: grid;
+  place-items: center;
+  /* The bar's height, which the sheet's scroll padding keeps focus clear of. */
+  block-size: var(--sheet-bar-block-size);
+  padding: 0;
+  border: 0;
+  border-start-start-radius: var(--ds-radius-surface);
+  border-start-end-radius: var(--ds-radius-surface);
+  background: transparent;
+  cursor: grab;
+  /* The handle moves the sheet itself, so the browser neither scrolls nor zooms under it. */
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+/* The grip, which darkens under the pointer and while pressed. */
+.handle::after {
+  content: "";
+  inline-size: 40px;
+  block-size: 5px;
+  border-radius: 3px;
+  background: var(--ds-border-strong);
+  transition: background-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.handle:active::after {
+  background: var(--ds-text-muted);
+}
+
+.handle:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+  outline-offset: calc(-1 * var(--ds-focus-ring-width));
+}
+
+@media (hover: hover) {
+  .handle:hover::after {
+    background: var(--ds-text-muted);
+  }
+}
+
+@media (forced-colors: active) {
+  .handle::after {
+    background: CanvasText;
+  }
+}
+
+/* The height the handle leaves the sheet at, for its description: in the tree, taking no room. */
+.heightText {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 1200px) {
+  .bar {
+    display: none;
+  }
+}

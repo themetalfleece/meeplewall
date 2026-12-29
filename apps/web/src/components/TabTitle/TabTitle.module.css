@@ -1,0 +1,5 @@
+/* At the top, so its one pixel never adds to the page's height below the footer. */
+.announcer {
+  composes: ds-visually-hidden from global;
+  inset-block-start: 0;
+}

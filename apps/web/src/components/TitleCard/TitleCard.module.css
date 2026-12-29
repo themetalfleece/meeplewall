@@ -1,0 +1,36 @@
+/*
+ * The text is sized by the card's shorter side (the front it fills is the container), as the 3D card
+ * sizes it, so the font sizes are in container units. Both are set inline from `cardFontSizes`:
+ * with `fit="reader"`, raised to the reader's body or small text size where the card has room, as
+ * on a tube's narrow front; with `fit="front"`, the stage's flat box, never raised, as a picture
+ * scales. Either way capped so the longest word and the year fit a line whole and the name three
+ * lines.
+ * Words never break inside, so a word the estimate gets slightly wide spills into the padding
+ * rather than split; Chinese and Japanese still wrap between characters.
+ */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqmin;
+  width: 100%;
+  height: 100%;
+  padding: 12cqmin;
+  text-align: center;
+}
+
+.cardName {
+  display: -webkit-box;
+  overflow: hidden;
+  font: var(--ds-text-heading);
+  font-family: var(--ds-font-title-card);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.cardYear {
+  font: var(--ds-text-heading);
+  font-family: var(--ds-font-title-card);
+}

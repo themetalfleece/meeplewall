@@ -1,0 +1,519 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ds-space-1) var(--ds-space-4);
+}
+
+.title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+/* Off the text's baseline, so the taller button does not make the title's line taller. */
+.copyLink {
+  align-self: center;
+}
+
+/* Both labels in one place, the resting one's room held, so nothing beside the button moves. */
+.copyLinkLabel {
+  display: inline-grid;
+  text-align: start;
+}
+
+.copyLinkLabel > span {
+  grid-area: 1 / 1;
+}
+
+.copyLinkLabel > [data-shown="false"] {
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  .copyLink {
+    display: none;
+  }
+}
+
+/* Changes as the rail narrows the list, so its digits keep their width. */
+.count {
+  margin: 0;
+  color: var(--ds-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The rail above the view on a phone, beside it from 768 px. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ds-space-6);
+}
+
+/* Without JavaScript the collection never takes the skeleton's place. */
+@media (scripting: none) {
+  .skeleton {
+    display: none;
+  }
+}
+
+/* The view picker over the games, and under it the games or the message for none. */
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+  min-inline-size: 0;
+}
+
+.viewBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2) var(--ds-space-4);
+}
+
+/*
+ * The view's 3D switch and line, laid straight into the bar. With a game open they hide, from
+ * assistive technology too, and keep their room, so the view does not move as a game opens.
+ */
+.wallSwitch {
+  display: contents;
+}
+
+.wallSwitch[data-game-open="true"] {
+  visibility: hidden;
+}
+
+.viewPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1);
+}
+
+/* A `search` element, drawn as a block where a browser does not know it yet. */
+.rail {
+  display: block;
+  min-inline-size: 0;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: var(--ds-rail-inline-size) minmax(0, 1fr);
+  }
+
+  /* The rail stays in reach as the games scroll, and scrolls itself when it is the taller. */
+  .rail {
+    position: sticky;
+    inset-block-start: var(--ds-space-4);
+    max-block-size: calc(100svh - 2 * var(--ds-space-4));
+    overflow-y: auto;
+    /* Room for the focus rings the scroll box would otherwise clip. */
+    padding: var(--ds-space-1);
+    /*
+     * A field reached by keyboard stops below the pinned "Filters" line, not under it. The line
+     * wraps to two rows as text grows, so its room is in `rem`, never less than one row's.
+     */
+    scroll-padding-block-start: max(48px, 3.5rem);
+  }
+}
+
+.shelves,
+.tags {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  font: var(--ds-text-label);
+}
+
+.hint {
+  margin: 0;
+  color: var(--ds-text-muted);
+  font: var(--ds-text-label-sm);
+}
+
+/* A wrapping row of checks on a phone, a column beside the view. */
+.shelfList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .shelfList {
+    flex-direction: column;
+  }
+}
+
+.shelf {
+  --checkbox-accent: var(--shelf-colour);
+}
+
+.shelf[data-shelf="owned"] {
+  --shelf-colour: var(--ds-shelf-owned);
+  --shelf-ink: var(--ds-on-shelf-owned);
+}
+
+.shelf[data-shelf="preordered"] {
+  --shelf-colour: var(--ds-shelf-preordered);
+  --shelf-ink: var(--ds-on-shelf-preordered);
+}
+
+.shelf[data-shelf="wishlist"] {
+  --shelf-colour: var(--ds-shelf-wishlist);
+  --shelf-ink: var(--ds-on-shelf-wishlist);
+}
+
+.shelf[data-shelf="want-to-buy"] {
+  --shelf-colour: var(--ds-shelf-want-to-buy);
+  --shelf-ink: var(--ds-on-shelf-want-to-buy);
+}
+
+.shelf[data-shelf="want-to-play"] {
+  --shelf-colour: var(--ds-shelf-want-to-play);
+  --shelf-ink: var(--ds-on-shelf-want-to-play);
+}
+
+.shelf[data-shelf="want-in-trade"] {
+  --shelf-colour: var(--ds-shelf-want-in-trade);
+  --shelf-ink: var(--ds-on-shelf-want-in-trade);
+}
+
+.shelf[data-shelf="for-trade"] {
+  --shelf-colour: var(--ds-shelf-for-trade);
+  --shelf-ink: var(--ds-on-shelf-for-trade);
+}
+
+.shelf[data-shelf="previously-owned"] {
+  --shelf-colour: var(--ds-shelf-previously-owned);
+  --shelf-ink: var(--ds-on-shelf-previously-owned);
+}
+
+.shelfLabel {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-1) var(--ds-space-2);
+}
+
+/* A pill in the shelf's colour, as wide as three digits so a count that grows moves nothing. */
+.shelfCount {
+  min-inline-size: 3ch;
+  padding-inline: var(--ds-space-2);
+  border-radius: var(--ds-radius-control);
+  background-color: var(--shelf-colour);
+  color: var(--shelf-ink);
+  font: var(--ds-text-label-sm);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+}
+
+.shelfCount:empty::before {
+  content: "\00a0";
+}
+
+/* No count is on its way once the sync has stopped with nothing stored (`SyncWatcher`). */
+:global(:has(> [data-sync-stopped])) ~ .layout .shelfCount:empty {
+  visibility: hidden;
+}
+
+.liveRegion {
+  composes: ds-visually-hidden from global;
+}
+
+/* The sort and its direction side by side, the toggle on the select's line. */
+.sort {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--ds-space-2);
+}
+
+.rating {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+/* As wide as it is tall, so the arrow turning moves nothing. */
+.direction {
+  inline-size: var(--ds-button-md-height);
+  padding-inline: 0;
+}
+
+/* The picked tags, wrapping, each a name and its remove button. */
+.pickedTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pickedTag {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  padding-inline-start: var(--ds-space-3);
+  border: var(--ds-border-width) solid var(--ds-accent);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-control-set);
+  font: var(--ds-text-label-sm);
+  overflow-wrap: anywhere;
+}
+
+.tagRemove {
+  composes: ds-pressable from global;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--ds-button-sm-height);
+  block-size: var(--ds-button-sm-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tagRemove:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+  outline-offset: calc(-1 * var(--ds-focus-ring-width));
+}
+
+@media (hover: hover) {
+  .tagRemove:hover {
+    background: var(--ds-surface-hover);
+  }
+}
+
+.tagOpener {
+  align-self: flex-start;
+}
+
+/*
+ * As tall whatever the search leaves, so the field stays put while the list narrows. The box
+ * itself has no padding, since a press on it would count as one on the page behind.
+ */
+.tagDialog {
+  inline-size: min(480px, calc(100vw - 2 * var(--ds-space-4)));
+  /* Clear of a phone's rounded corners and home bar at either end. */
+  block-size: min(
+    640px,
+    100dvh -
+    2 *
+    max(
+      var(--ds-space-4),
+      env(safe-area-inset-top, 0px),
+      env(safe-area-inset-bottom, 0px)
+    )
+  );
+  max-inline-size: none;
+  max-block-size: none;
+  margin: auto;
+  padding: 0;
+  border: var(--ds-border-width) solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-surface);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  box-shadow: var(--ds-shadow-overlay);
+  overscroll-behavior: contain;
+  transition:
+    opacity var(--ds-duration-dialog) var(--ds-ease),
+    transform var(--ds-duration-dialog) var(--ds-ease);
+}
+
+.tagDialog::backdrop {
+  background: var(--ds-scrim);
+  transition: opacity var(--ds-duration-dialog) var(--ds-ease);
+}
+
+/* It grows in a little as it opens, over a page that dims with it. */
+@starting-style {
+  .tagDialog[open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  .tagDialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/*
+ * It goes the way it came, sooner, and takes no press on its way. Only where the browser keeps a
+ * closing dialog over the page: elsewhere it would drop into the rail for those frames, so there
+ * it goes at once.
+ */
+@supports (overlay: auto) {
+  .tagDialog:not([open]) {
+    opacity: 0;
+    transform: scale(0.97);
+    pointer-events: none;
+    transition:
+      opacity var(--ds-duration-fast) var(--ds-ease),
+      transform var(--ds-duration-fast) var(--ds-ease),
+      display var(--ds-duration-fast) allow-discrete,
+      overlay var(--ds-duration-fast) allow-discrete;
+  }
+
+  .tagDialog:not([open])::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--ds-duration-fast) var(--ds-ease),
+      display var(--ds-duration-fast) allow-discrete,
+      overlay var(--ds-duration-fast) allow-discrete;
+  }
+}
+
+/*
+ * A finger on the dialog does not move the page behind it. Only on touch, whose scroll bars take no
+ * room: elsewhere the bar would go and the page shift, or its empty room show beside the backdrop.
+ */
+@media (hover: none) {
+  :global(html):has(.tagDialog[open]) {
+    overflow: hidden;
+  }
+}
+
+.tagDialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  box-sizing: border-box;
+  block-size: 100%;
+  padding: var(--ds-space-4);
+}
+
+.tagDialogTitle {
+  margin: 0;
+  font: var(--ds-text-heading);
+}
+
+.tagNone {
+  flex: 1;
+  margin: 0;
+  color: var(--ds-text-muted);
+}
+
+.tagDialogFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+}
+
+/* Scrolls by itself, so the field and the button stay in reach. */
+.tagList {
+  flex: 1;
+  min-block-size: 96px;
+  margin: 0;
+  padding: var(--ds-space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--ds-border-width) solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-inner);
+  list-style: none;
+}
+
+.tagLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+}
+
+.tagCount {
+  color: var(--ds-text-muted);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+}
+
+/* Shown only on a phone. */
+.filtersToggle {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .filtersToggle {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+
+  .filters[data-open="false"] {
+    display: none;
+  }
+}
+
+/* Over the search and filters it clears, as tall with the button hidden as shown. */
+.filtersHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-1) var(--ds-space-2);
+}
+
+.filtersTitle {
+  margin: 0;
+  font: var(--ds-text-label);
+}
+
+/*
+ * Stays at the rail's top as it scrolls, over the fields passing beneath, and as wide as the
+ * rail's own padding so their focus rings do not show beside it.
+ */
+@media (min-width: 768px) {
+  .filtersHead {
+    position: sticky;
+    inset-block-start: calc(-1 * var(--ds-space-1));
+    z-index: calc(var(--ds-layer-raised) + 1);
+    margin-inline: calc(-1 * var(--ds-space-1));
+    padding: var(--ds-space-1);
+    background: var(--ds-page);
+  }
+}
+
+/* Kept in place while there is nothing to clear, so the rail never moves under the pointer. */
+.clearIdle {
+  visibility: hidden;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+}
+
+.emptyMessage {
+  margin: 0;
+  color: var(--ds-text-muted);
+}
+
+.emptyLink {
+  color: var(--ds-text);
+}

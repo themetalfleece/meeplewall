@@ -1,0 +1,166 @@
+/*
+ * Lays out nothing: the canvas the wall puts in it is out of the page's flow, so the view's gap and
+ * flow stay as they are without it. It comes before the view, so the slots, which are stacking
+ * contexts, paint over the canvas where they show a front of their own.
+ */
+.host {
+  display: contents;
+}
+
+/*
+ * The switch, then its line, on one row where they fit and on two where they do not. Each holds
+ * room only for what can show in the state, but the row is always at least the switch's height
+ * and two lines of its text, so the view below does not move when a verdict drops the switch and
+ * the line that takes its place wraps on a phone.
+ */
+.controls {
+  --switch-room-block: max(
+    var(--ds-button-sm-height),
+    var(--ds-font-size-sm) *
+    var(--ds-line-height-tight)
+  );
+  --controls-block: max(
+    var(--switch-room-block),
+    2 *
+    var(--ds-font-size-sm) *
+    var(--ds-line-height-tight)
+  );
+
+  display: flex;
+  flex: 1 1 320px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-1) var(--ds-space-4);
+  min-inline-size: 0;
+  min-block-size: var(--controls-block);
+}
+
+/*
+ * Holds the switch's room before the check shows it: as wide as its longest label, laid out
+ * unseen in the same cell, and as tall as the button, or its label's line box where a large text
+ * size makes that taller.
+ */
+.switchRoom {
+  display: grid;
+  align-items: center;
+  min-block-size: var(--switch-room-block);
+}
+
+/* With no WebGL no switch can show, so its room goes and the line takes its place. */
+.switchRoom[hidden] {
+  display: none;
+}
+
+.switchSizer,
+.switch {
+  grid-area: 1 / 1;
+}
+
+.switchSizer {
+  visibility: hidden;
+  font: var(--ds-text-label-sm);
+}
+
+/*
+ * One per label in `WALL_SWITCH_LABELS`, in its order and with its words, drawn by the stylesheet
+ * (`WallSwitchSizers`) so the page's text holds no label the switch is not showing.
+ */
+.showFlatCoversSizer::before {
+  content: "Show flat covers";
+}
+
+.cancel3dSizer::before {
+  content: "Cancel 3D";
+}
+
+.try3dSizer::before {
+  content: "Try 3D";
+}
+
+.switch {
+  justify-self: start;
+  min-block-size: var(--ds-button-sm-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ds-text-muted);
+  font: var(--ds-text-label-sm);
+  text-decoration: underline;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.switch:active {
+  color: var(--ds-text);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .switch:hover {
+    color: var(--ds-text);
+  }
+}
+
+/*
+ * As tall as the line it holds room for, and as wide as its content, so a short line sits beside
+ * the switch and a long one wraps under it.
+ */
+.lineRoom {
+  position: relative;
+  display: grid;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.line,
+.lineSizer {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--ds-text-muted);
+  font: var(--ds-text-label-sm);
+  font-weight: var(--ds-font-weight-regular);
+}
+
+.line {
+  transition: opacity var(--ds-duration-fast) var(--ds-ease);
+}
+
+/* The ready line is only announced, through the status role: in the tree, but taking no room. */
+.lineAnnounced {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lineSizer {
+  visibility: hidden;
+}
+
+/*
+ * One per line in `WALL_LINE_SIZERS`, in its order and with its words, drawn by the stylesheet
+ * (`WallLineSizers`) so the page's text, which a crawler reads with or without the styles, holds
+ * none of them.
+ */
+.loading3dSizer::before {
+  content: "Loading 3D\2026";
+}
+
+.slowDeviceSizer::before {
+  content: "3D is off on this device because it looked too slow to draw it smoothly.";
+}
+
+.contextLostSizer::before {
+  content: "3D stopped working on this page.";
+}
+
+.loadFailedSizer::before {
+  content: "3D could not load. Check your connection and try again.";
+}

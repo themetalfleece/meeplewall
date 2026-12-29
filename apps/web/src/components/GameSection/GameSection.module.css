@@ -1,0 +1,327 @@
+/* Mirrors GameDetail's layout, details and facts grids, so each breakpoint keeps its shape. */
+.skeleton {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  align-content: start;
+  min-block-size: 100svh;
+}
+
+.noScript {
+  margin: 0;
+}
+
+/* Without JavaScript the game never takes the skeleton's place, so only the page's line shows. */
+@media (scripting: none) {
+  .skeleton {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .skeleton {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The box as narrow as `GameDetail` holds it in one column on a tablet. */
+@media (min-width: 600px) and (max-width: 820px) and (min-height: 500px) {
+  .viewer {
+    inline-size: min(100%, 55svh);
+  }
+}
+
+/* In a collection's game pane, as `GameDetail` lays itself out there. */
+@container game-pane (min-width: 0px) {
+  .skeleton {
+    min-block-size: 0;
+  }
+
+  /* A game beside a collection shows no credits. */
+  .credits {
+    display: none;
+  }
+
+  .viewer {
+    inline-size: min(100%, 55svh);
+  }
+}
+
+/* In the phone sheet, the box in the narrower column, as `GameDetail` lays itself out there. */
+@media (max-width: 820px) {
+  @container game-pane (min-width: 0px) {
+    .skeleton {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 16px;
+    }
+
+    .viewer {
+      inline-size: 100%;
+    }
+  }
+}
+
+@media (min-width: 1200px) {
+  @container game-pane (min-width: 0px) {
+    .skeleton {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.stage,
+.fact,
+.credit {
+  border-radius: var(--ds-radius-inner);
+  background: var(--ds-surface-raised);
+}
+
+/*
+ * Mirrors GameBoxViewer's column: the stage, its square and the line's room under it, then the
+ * row its switch holds even while hidden.
+ */
+.viewer {
+  display: grid;
+  gap: var(--ds-space-2);
+}
+
+/*
+ * Mirrors GameBoxViewer's row: the switch's room, as wide as its longest label and as tall as the
+ * button or its label's line box, and the turn buttons' room, wrapping onto a second line where
+ * the viewer's does, or one row of icons at 820 px or less.
+ */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-1) var(--ds-space-2);
+}
+
+.noteRoom {
+  display: grid;
+}
+
+.switchRoom {
+  display: grid;
+  min-block-size: max(
+    var(--ds-button-sm-height),
+    var(--ds-font-size-sm) *
+    var(--ds-line-height-tight)
+  );
+}
+
+/* A square per turn button, wrapped as GameBoxViewer's buttons and their sizers wrap. */
+.turnsRoom {
+  /* GameBoxViewer's `--turn-size`: the small button's height, or its glyph's where that is taller. */
+  --turn-size: max(
+    var(--ds-button-sm-height),
+    var(--ds-font-size-md) +
+    var(--ds-space-2) +
+    2px
+  );
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1);
+}
+
+.turnSizer {
+  inline-size: var(--turn-size);
+  block-size: var(--turn-size);
+  visibility: hidden;
+}
+
+.stage {
+  display: grid;
+  border-radius: var(--ds-radius-surface);
+}
+
+.square {
+  aspect-ratio: 1;
+}
+
+/* GameBoxViewer's line room, holding each line it can show unseen in one cell (`LineSizers`). */
+.lineRoom {
+  display: grid;
+  padding-inline: var(--ds-space-4);
+  padding-block-end: var(--ds-space-3);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-inline-size: 0;
+}
+
+/* `GameDetail`'s title, in the headings' face, so its words wrap where the title's will. */
+.title {
+  font-family: var(--ds-font-display);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: var(--ds-font-weight-display);
+  line-height: var(--ds-line-height-tight);
+  letter-spacing: var(--ds-tracking-title);
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* The unseen words, each line of them under a bar. */
+.titleText {
+  border-radius: var(--ds-radius-inner);
+  background: var(--ds-surface-raised);
+  color: transparent;
+  user-select: none;
+  box-decoration-break: clone;
+}
+
+.titleText:empty {
+  display: block;
+  inline-size: 70%;
+  block-size: 1lh;
+}
+
+/* Forced colours would draw the words. */
+@media (forced-colors: active) {
+  .titleText {
+    visibility: hidden;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px 24px;
+}
+
+/* A fact: its small label over one line of text, 2px apart, as `GameDetail` sets them. */
+.fact {
+  height: calc(
+    var(--ds-font-size-sm) *
+    var(--ds-line-height-tight) +
+    2px +
+    var(--ds-font-size-md) *
+    var(--ds-line-height-body)
+  );
+}
+
+/* A credit: one line of names with its label beside it, or above it on a phone. */
+.credit {
+  height: calc(var(--ds-font-size-md) * var(--ds-line-height-body));
+}
+
+@media (max-width: 479.98px) {
+  .credit {
+    height: calc(
+      var(--ds-font-size-sm) *
+      var(--ds-line-height-tight) +
+      var(--ds-space-1) +
+      var(--ds-font-size-md) *
+      var(--ds-line-height-body)
+    );
+  }
+}
+
+.credits {
+  display: grid;
+  gap: 12px;
+}
+
+/* GameBoxViewer's row of icons, one row at any width. */
+@media (max-width: 820px) {
+  .controls {
+    container-type: inline-size;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: var(--ds-space-1);
+  }
+
+  .switchRoom,
+  .turnsRoom {
+    --turn-size: clamp(24px, (100cqi - 3 * var(--ds-space-1)) / 4, 44px);
+  }
+
+  .switchRoom {
+    inline-size: var(--turn-size);
+    min-block-size: var(--turn-size);
+  }
+
+  .turnsRoom {
+    flex-wrap: nowrap;
+  }
+}
+
+/* GameBoxViewer holds neither room under forced colours. */
+@media (forced-colors: active) {
+  .controls,
+  .lineRoom {
+    display: none;
+  }
+}
+
+/* The narrow sheet's one grid, as GameBoxViewer and GameDetail share it there. */
+@media (max-width: 820px) {
+  @container game-pane (max-width: 567.98px) {
+    .viewer,
+    .stage,
+    .details {
+      display: contents;
+    }
+
+    .square {
+      grid-area: 1 / 1;
+      border-radius: var(--ds-radius-surface);
+      background: var(--ds-surface-raised);
+    }
+
+    .title {
+      grid-area: 1 / 2;
+      font-size: clamp(1.25rem, 7.4cqi, 1.75rem);
+    }
+
+    .controls {
+      order: -3;
+      grid-column: 1 / -1;
+    }
+
+    .lineRoom {
+      order: -2;
+      grid-column: 1 / -1;
+      margin-block-start: -8px;
+      padding: 0;
+    }
+
+    .noteRoom {
+      order: -1;
+      grid-column: 1 / -1;
+      margin-block-start: -8px;
+    }
+
+    .details > .facts,
+    .details > .credits {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /*
+   * GameDetail's two columns of facts in the narrowest sheet, where the rating and its count of
+   * votes take two lines.
+   */
+  @container game-pane (max-width: 323.98px) {
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 12px;
+    }
+
+    .fact:nth-child(5) {
+      height: calc(
+        var(--ds-font-size-sm) *
+        var(--ds-line-height-tight) +
+        2px +
+        2 *
+        var(--ds-font-size-md) *
+        var(--ds-line-height-body)
+      );
+    }
+  }
+}

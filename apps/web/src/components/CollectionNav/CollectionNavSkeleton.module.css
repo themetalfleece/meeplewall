@@ -1,0 +1,58 @@
+/*
+ * The nav's and the pager's own lines with filler text the stylesheet draws, unseen: each bar is
+ * as wide and tall as a typical line, and the HTML holds no text. The filler mirrors the real
+ * lines.
+ */
+.skeleton {
+  user-select: none;
+}
+
+.bar {
+  border-radius: var(--ds-radius-inner);
+  background: var(--ds-surface-raised);
+}
+
+.back::before,
+.position::before,
+.badge::before,
+.previous::before,
+.next::before,
+.neighbourName::before {
+  color: transparent;
+}
+
+.back::before {
+  content: "Back to someone\2019s collection";
+}
+
+.position::before {
+  content: "00 of 00";
+}
+
+/* The badge keeps its pill, drawn as a placeholder. */
+.badge {
+  background: var(--ds-surface-raised);
+}
+
+.badge::before {
+  content: "Owned";
+}
+
+.previous::before {
+  content: "Previous";
+}
+
+.next::before {
+  content: "Next";
+}
+
+.neighbourName::before {
+  content: "A typical game name";
+}
+
+/* Forced colours may paint the filler in the system colour: hide it there instead. */
+@media (forced-colors: active) {
+  .skeleton {
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,38 @@
+/* Never wider than the window: a word longer than the line, at a large text size, breaks. */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px var(--ds-page-padding-inline) 80px;
+  overflow-wrap: break-word;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  color: var(--ds-text-muted);
+}
+
+.body h2 {
+  margin-top: 16px;
+  color: var(--ds-text);
+  font-size: 1.4rem;
+}
+
+.body p,
+.body ul {
+  margin: 0;
+}
+
+.body ul {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 20px;
+}

@@ -1,0 +1,87 @@
+.nav {
+  display: grid;
+  gap: 12px;
+}
+
+.back {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  color: var(--ds-text-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .back:hover {
+    color: var(--ds-text);
+  }
+}
+
+/*
+ * The badge row's room, held with no badges too, so the nav above the game is as tall as its
+ * skeleton on every game: one badge's line at the badge's font size, and its block padding on
+ * both sides (`Badges.module.css`). The slot's own font size is only for `1lh`; each badge sets
+ * its size in rem.
+ */
+.badgeSlot {
+  min-block-size: calc(1lh + 2 * 3px);
+  font-size: 0.8rem;
+}
+
+.position {
+  margin: 0;
+  color: var(--ds-text-muted);
+  font-size: 0.8rem;
+}
+
+.neighbours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.neighbour {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-inner);
+  /* Physical, so a name in a right-to-left script stays on its card's side. */
+  text-align: left;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .neighbour:hover {
+    border-color: var(--ds-border-strong);
+  }
+}
+
+.neighbour[data-direction="next"] {
+  grid-column: 2;
+  text-align: right;
+}
+
+/* On a narrow screen each card takes the whole row, so a long name keeps its room. */
+@media (max-width: 479.98px) {
+  .neighbours {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .neighbour[data-direction="next"] {
+    grid-column: 1;
+  }
+}
+
+/* The brand's small label: the body face a step down, in sentence case, in the muted ink. */
+.direction {
+  color: var(--ds-text-muted);
+  font: var(--ds-text-label-sm);
+  font-weight: var(--ds-font-weight-regular);
+}
+
+.neighbourName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,24 @@
+/*
+ * Out of sight until it has focus, then over the header's start, where a keyboard user looks. It
+ * wraps rather than running past a narrow window at a large text size.
+ */
+.skipLink {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: max(8px, env(safe-area-inset-top, 0px));
+  inset-inline-start: max(8px, env(safe-area-inset-left, 0px));
+  padding: 8px 16px;
+  border-radius: var(--ds-radius-inner);
+  background: var(--ds-page);
+  color: var(--ds-text);
+  font: var(--ds-text-label);
+  clip-path: inset(50%);
+  max-inline-size: calc(100% - 16px);
+}
+
+.skipLink:focus-visible,
+.skipLink:focus {
+  clip-path: none;
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+  outline-offset: var(--ds-focus-ring-offset);
+}

@@ -1,0 +1,87 @@
+/* In the game's place, laid out as the error and not-found pages are. */
+.fetch {
+  display: grid;
+  gap: var(--ds-space-4);
+  align-content: start;
+  padding-block: 40px;
+}
+
+.title {
+  font: var(--ds-text-heading);
+}
+
+.text {
+  margin: 0;
+  color: var(--ds-text-muted);
+}
+
+/*
+ * The live region: the spinner beside the state's line. It holds a line's room while empty, so
+ * the first answer moves nothing below it.
+ */
+.status {
+  display: flex;
+  gap: var(--ds-space-3);
+  align-items: center;
+  min-block-size: 1lh;
+}
+
+.line {
+  margin: 0;
+  color: var(--ds-text-muted);
+}
+
+/*
+ * The button a state offers beside the link out. It holds the button's height while none shows,
+ * so one that appears after a failed request moves nothing below it.
+ */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3) var(--ds-space-6);
+  min-block-size: var(--ds-button-md-height);
+}
+
+/* A busy button keeps its focus and says it is waiting, drawn as disabled by the primitive. */
+.actions [aria-disabled="true"] {
+  cursor: progress;
+}
+
+/* Beside the line, centred on it. */
+.spinner {
+  flex: none;
+  align-self: center;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ds-border-strong);
+  border-top-color: var(--ds-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A still ring: the line already says the fetch is under way. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+/* The spinner of a waiting state that is not spinning (a refusal, a failed request), kept for its room. */
+.hidden {
+  visibility: hidden;
+}
+
+/* Without JavaScript nothing is fetched: no spinner, and no promise that the game arrives. */
+@media (scripting: none) {
+  .intro,
+  .spinner {
+    display: none;
+  }
+}

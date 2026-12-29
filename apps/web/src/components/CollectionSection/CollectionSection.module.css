@@ -1,0 +1,63 @@
+/*
+ * The section's lines held unseen: the title in its real words, the others with filler text the
+ * stylesheet draws at a typical length, so the HTML holds no made-up text.
+ */
+.skeleton {
+  color: transparent;
+  user-select: none;
+}
+
+.bar {
+  border-radius: var(--ds-radius-inner);
+  background: var(--ds-surface-raised);
+}
+
+/* The heading's face and breaking, which `h1` alone gets, so the title wraps as the real one does. */
+.title {
+  overflow-wrap: anywhere;
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-font-weight-display);
+  line-height: var(--ds-line-height-tight);
+  letter-spacing: var(--ds-tracking-title);
+}
+
+.titleFiller::before,
+.countFiller::before,
+.syncFiller::before,
+.buttonFiller::before {
+  color: transparent;
+}
+
+.titleFiller::before {
+  content: "someone\2019s collection";
+}
+
+.countFiller::before {
+  content: "000 games";
+}
+
+.syncFiller::before {
+  content: "Updated a while ago.";
+}
+
+.buttonFiller::before {
+  content: "Refresh from BGG";
+}
+
+.noScript {
+  margin: 0;
+}
+
+/* Without JavaScript the collection never takes the skeleton's place, so only the line shows. */
+@media (scripting: none) {
+  .skeleton {
+    display: none;
+  }
+}
+
+/* Forced colours may paint the unseen text in the system colour: hide it there instead. */
+@media (forced-colors: active) {
+  .skeleton {
+    visibility: hidden;
+  }
+}

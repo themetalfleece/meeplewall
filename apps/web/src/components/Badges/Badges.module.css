@@ -1,0 +1,67 @@
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ds-surface-raised);
+  font-size: 0.8rem;
+}
+
+:where(.badges[data-size="small"]) {
+  gap: 4px;
+}
+
+:where(.badges[data-size="small"]) .badge {
+  padding: 1px 8px;
+  color: var(--ds-text-muted);
+  font-size: 0.75rem;
+}
+
+/* A shelf's badge takes the shelf's colour, in both sizes; the rating keeps the neutral pill. */
+
+.badge:where([data-kind="owned"]) {
+  background: var(--ds-shelf-owned);
+  color: var(--ds-on-shelf-owned);
+}
+
+.badge:where([data-kind="preordered"]) {
+  background: var(--ds-shelf-preordered);
+  color: var(--ds-on-shelf-preordered);
+}
+
+.badge:where([data-kind="wishlist"]) {
+  background: var(--ds-shelf-wishlist);
+  color: var(--ds-on-shelf-wishlist);
+}
+
+.badge:where([data-kind="wantToBuy"]) {
+  background: var(--ds-shelf-want-to-buy);
+  color: var(--ds-on-shelf-want-to-buy);
+}
+
+.badge:where([data-kind="wantToPlay"]) {
+  background: var(--ds-shelf-want-to-play);
+  color: var(--ds-on-shelf-want-to-play);
+}
+
+.badge:where([data-kind="wantInTrade"]) {
+  background: var(--ds-shelf-want-in-trade);
+  color: var(--ds-on-shelf-want-in-trade);
+}
+
+.badge:where([data-kind="forTrade"]) {
+  background: var(--ds-shelf-for-trade);
+  color: var(--ds-on-shelf-for-trade);
+}
+
+.badge:where([data-kind="previouslyOwned"]) {
+  background: var(--ds-shelf-previously-owned);
+  color: var(--ds-on-shelf-previously-owned);
+}

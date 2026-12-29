@@ -1,0 +1,640 @@
+.viewer {
+  display: grid;
+  gap: var(--ds-space-2);
+}
+
+/*
+ * The square the box stands in, flat or in 3D, and the line's room under it: the square's size
+ * never depends on which, nor on the reader's text size, which grows only the line's room.
+ */
+.stage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  border-radius: var(--ds-radius-surface);
+  overflow: hidden;
+  background: var(--ds-box-scene);
+}
+
+/*
+ * A transparent outline inside the stage's edge, so forced colours paint the edge where they
+ * replace its background, without changing its size. It is a layer of its own, after the 3D
+ * canvas, so the canvas, which covers the whole square, does not hide it; the canvas's focus
+ * ring sits further in and stays clear of it.
+ */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  pointer-events: none;
+}
+
+/* The flat front's size, set inline, is in the square's container units; the 3D box covers it. */
+.square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  container-type: size;
+}
+
+/* The stage's inside outline, since forced colours drop the shadow that edges the front. */
+.flat {
+  /* Shown again at once when the 3D box hides (`.square:has(.revealed) .flat`). */
+  transition: none;
+  container-type: size;
+  border-radius: var(--ds-radius-inner);
+  overflow: hidden;
+  box-shadow: var(--ds-shadow-surface);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A pouch's cutout is stretched over its outline's bounds, as the 3D pouch's faces map it. */
+.cutout {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Lays the 3D box straight into the square: the wrapper only carries `inert`. */
+.box {
+  display: contents;
+}
+
+/*
+ * Shown in one step whenever it takes over from the flat front, with or without a travelling copy.
+ * The hand says it can be dragged round.
+ */
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: none;
+  cursor: grab;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.revealed {
+  opacity: 1;
+}
+
+/*
+ * A drawn 3D box hides the flat front under it in the same step, so two fronts that differ never
+ * show through each other; the flat front shows again at once when the box hides.
+ */
+.square:has(.revealed) .flat {
+  visibility: hidden;
+}
+
+/*
+ * The flat front of a game opened within the site is unseen, but still named, while the 3D box is
+ * awaited: the box's still or a spinner stands in its place.
+ */
+.square[data-awaiting] .flat {
+  opacity: 0;
+}
+
+.still {
+  position: absolute;
+  inset: 0;
+}
+
+.stillPicture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Fades in late, so a box that is ready soon never flashes it. */
+.spinner {
+  position: absolute;
+  inset: 0;
+  width: 28px;
+  height: 28px;
+  margin: auto;
+  border: 3px solid var(--ds-border-strong);
+  border-top-color: var(--ds-accent);
+  border-radius: 50%;
+  animation:
+    awaiting-spin 0.8s linear infinite,
+    awaiting-appear var(--ds-duration-fast) var(--ds-ease) 300ms backwards;
+}
+
+@keyframes awaiting-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes awaiting-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A still ring: the line under the box says 3D is loading once that takes a second. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+/*
+ * While a box travels to or from a collection's entry (`BoxTravel`), the open pane's box, flat
+ * and 3D, is hidden from the first frame, so the travelling copy is the only one seen. At the
+ * hand-over the flat front shows at once under the landed copy, which goes two frames later; the
+ * 3D box stays hidden while any copy is on the page, and once the last has gone it shows in one
+ * step, the flat front hidden under it at once, so the copy's front and the 3D one never show
+ * together.
+ */
+:global(html[data-box-travelling]) :global([data-game-pane]) .flat,
+:global(html[data-box-travelling]) :global([data-game-pane]) .still,
+:global(html[data-box-travelling]) :global([data-game-pane]) .spinner,
+:global(html[data-box-travelling]) :global([data-game-pane]) .canvas,
+:global(html[data-box-copy-shown]) :global([data-game-pane]) .canvas {
+  opacity: 0;
+  transition: none;
+}
+
+/*
+ * The canvas is square: the stage clips it to its corners. Rounding the canvas itself has the
+ * browser blend its corners' edges with nothing behind them, which draws a thin dark arc in each.
+ * So its focus ring, which does follow the corners, is drawn by the square over it.
+ */
+.canvasFocus:focus-visible {
+  outline: none;
+}
+
+.square:has(.canvasFocus:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: 1;
+  border-radius: var(--ds-radius-surface);
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: -2px;
+  pointer-events: none;
+}
+
+/*
+ * The line's room under the square: every line it can show is laid out unseen in the same cell,
+ * in the same rows, so the room is the tallest of them at any width and text size, and a line
+ * appearing moves nothing. The stylesheet draws those unseen lines (`LineSizers`), so the page's
+ * text, which a crawler reads with or without the styles, holds none of them.
+ */
+.lineRoom {
+  display: grid;
+  padding-inline: var(--ds-space-4);
+  padding-block-end: var(--ds-space-3);
+}
+
+.line,
+.lineSizer {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--ds-text-muted);
+  font: var(--ds-text-label-sm);
+  font-weight: var(--ds-font-weight-regular);
+  text-align: center;
+}
+
+.line {
+  transition: opacity var(--ds-duration-fast) var(--ds-ease);
+}
+
+/*
+ * Hidden while the 3D box shows, so the ready line is only announced, through the live region,
+ * once the visitor has pressed the switch. Opacity keeps it in the accessibility tree. It hides
+ * at once with the box, which shows in one step, its text turning to the ready line on the same
+ * frame, and fades back in when the box hides again.
+ */
+.lineCovered {
+  opacity: 0;
+  transition: none;
+}
+
+.lineSizer {
+  visibility: hidden;
+  white-space: pre-line;
+}
+
+/*
+ * A long line's two rows (`BoxLine`), a block each: one block holding both would be the page's
+ * largest paint on a phone, over the title, though it shows only after the device check.
+ */
+.linePart {
+  display: block;
+}
+
+/*
+ * One per line in `FLAT_LINES`, in its order and with its words, broken where `lineParts` breaks
+ * it.
+ */
+.slowDeviceSizer::before {
+  content: "3D is off on this device because it\a looked too slow to draw it smoothly.";
+}
+
+.noWebglSizer::before {
+  content: "3D needs WebGL, which this\a browser does not offer.";
+}
+
+.contextLostSizer::before {
+  content: "3D stopped working on this page.";
+}
+
+.loadFailedSizer::before {
+  content: "3D could not load. Check your\a connection and try again.";
+}
+
+.coverFailedSizer::before {
+  content: "3D could not load this box's cover.";
+}
+
+.drawFailedSizer::before {
+  content: "3D could not draw this box.";
+}
+
+.loading3dSizer::before {
+  content: "Loading 3D\2026";
+}
+
+.ready3dSizer::before {
+  content: "3D box ready.";
+}
+
+/*
+ * The switch, then the turn buttons, on one line where they fit and on two where they do not.
+ * Both hold their room in every state, so the row wraps the same way whichever shows.
+ */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-1) var(--ds-space-2);
+}
+
+/*
+ * Holds the switch's room before the check shows it, so nothing under it moves: as wide as its
+ * longest label, laid out unseen in the same cell, and as tall as the button, or its label's
+ * line box where a large text size makes that taller.
+ */
+.switchRoom {
+  display: grid;
+  align-items: center;
+  min-block-size: max(
+    var(--ds-button-sm-height),
+    var(--ds-font-size-sm) *
+    var(--ds-line-height-tight)
+  );
+}
+
+.switchSizer,
+.switch {
+  grid-area: 1 / 1;
+}
+
+.switchSizer {
+  visibility: hidden;
+  font: var(--ds-text-label-sm);
+}
+
+/*
+ * One per label in `SWITCH_LABELS`, in its order and with its words, drawn by the stylesheet
+ * (`SwitchSizers`) so the page's text holds no label the switch is not showing.
+ */
+.showFlatSizer::before {
+  content: "Show flat cover";
+}
+
+.cancel3dSizer::before {
+  content: "Cancel 3D";
+}
+
+.try3dSizer::before {
+  content: "Try 3D";
+}
+
+/* Starts where its room does, so the label lines up with the stage and stays put as it changes. */
+.switch {
+  justify-self: start;
+  min-block-size: var(--ds-button-sm-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ds-text-muted);
+  font: var(--ds-text-label-sm);
+  text-decoration: underline;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.switch:active {
+  color: var(--ds-text);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .switch:hover {
+    color: var(--ds-text);
+  }
+}
+
+/*
+ * The turn buttons' room, held at their size while they do not show: an unseen square per button
+ * (`TURN_BUTTONS`), wrapped as the buttons wrap, with the buttons laid over them in the same cell,
+ * so the room is as tall as the buttons at any width and text size. The game page's skeleton
+ * holds the same.
+ */
+.turnsRoom {
+  /*
+   * A button's side: the small button's height, or its glyph, its border and a little padding
+   * where a large text size makes that taller. The game page's skeleton repeats it.
+   */
+  --turn-size: max(
+    var(--ds-button-sm-height),
+    var(--ds-font-size-md) +
+    var(--ds-space-2) +
+    2px
+  );
+  display: grid;
+}
+
+/*
+ * The sizers and the fieldset, a fieldset for its group role with the browser's border, padding
+ * and least width taken off. Both wrap where a narrow screen and a large text size leave no room
+ * for all three.
+ */
+.turnSizers,
+.turns {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1);
+}
+
+.turnSizer {
+  inline-size: var(--turn-size);
+  block-size: var(--turn-size);
+  visibility: hidden;
+}
+
+.turns {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/*
+ * The edge is the control edge, 3:1 against the page and the raised fill, as a secondary button's
+ * is: the fill alone barely differs from the page.
+ */
+.turn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--turn-size);
+  block-size: var(--turn-size);
+  padding: 0;
+  border: 1px solid var(--ds-control-edge);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-surface-raised);
+  color: var(--ds-text-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    color var(--ds-duration-fast) var(--ds-ease),
+    transform var(--ds-duration-press) var(--ds-ease);
+}
+
+.turn:active {
+  color: var(--ds-text);
+  transform: scale(0.97);
+}
+
+/* The room the press gives up, so a pointer at the very edge is still on it when it lets go. */
+.turn:active::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+
+.turn:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .turn:hover {
+    color: var(--ds-text);
+  }
+}
+
+/* A text size square, which the button's side is sized from, so it grows with the reader's text. */
+.glyph {
+  inline-size: var(--ds-font-size-md);
+  block-size: var(--ds-font-size-md);
+}
+
+/* A wide screen's switch is its label. */
+.switch .glyph {
+  display: none;
+}
+
+/*
+ * At 820 px or less, where the page is one column and a collection's game a sheet, the switch and
+ * the turn buttons are one row of round icons at any width and text size: they share the row, each
+ * at most 44 px and never under 24 px. The skeleton lays out the same row.
+ */
+@media (max-width: 820px) {
+  .controls {
+    container-type: inline-size;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: var(--ds-space-1);
+  }
+
+  .switchRoom,
+  .turnsRoom {
+    --turn-size: clamp(24px, (100cqi - 3 * var(--ds-space-1)) / 4, 44px);
+  }
+
+  .switchRoom {
+    inline-size: var(--turn-size);
+    min-block-size: var(--turn-size);
+  }
+
+  .switchSizer {
+    display: none;
+  }
+
+  .turnSizers,
+  .turns {
+    flex-wrap: nowrap;
+  }
+
+  .switch {
+    display: grid;
+    place-items: center;
+    inline-size: var(--turn-size);
+    block-size: var(--turn-size);
+    min-block-size: 0;
+    border: 1px solid var(--ds-control-edge);
+    border-radius: var(--ds-radius-control);
+    background: var(--ds-surface-raised);
+    text-decoration: none;
+  }
+
+  .switch[hidden] {
+    display: none;
+  }
+
+  /* The switch's name, read by assistive technology while the glyph stands for it. */
+  .switchLabel {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .glyph {
+    inline-size: min(var(--ds-font-size-md), 60cqi / 4);
+    block-size: min(var(--ds-font-size-md), 60cqi / 4);
+  }
+
+  .switch .glyph {
+    display: block;
+  }
+
+  /* A press lands on a button 44 px tall, however small its circle. */
+  .switch {
+    position: relative;
+  }
+
+  .switch::after,
+  .turn::after {
+    content: "";
+    position: absolute;
+    inset-block: min(0px, (var(--turn-size) - 44px) / 2);
+    inset-inline: 0;
+  }
+
+  .turn:active::after {
+    inset-block: min(-3px, (var(--turn-size) - 44px) / 2 - 3px);
+    inset-inline: -3px;
+  }
+}
+
+/* The glyph strokes in the button's text colour, whatever the browser does to an SVG's colours. */
+@media (forced-colors: active) {
+  .glyph {
+    color: ButtonText;
+    forced-color-adjust: none;
+  }
+}
+
+/*
+ * The room of the note on an estimated size, on its own line under the switch's row, so the switch
+ * never changes how it wraps. It is held for a measured size too, by the note's words drawn unseen
+ * in the same cell, since the page's skeleton stands in for either.
+ */
+.noteRoom {
+  display: grid;
+}
+
+.note,
+.noteSizer {
+  grid-area: 1 / 1;
+  color: var(--ds-text-muted);
+  font: var(--ds-text-label-sm);
+  font-weight: var(--ds-font-weight-regular);
+}
+
+.noteSizer {
+  visibility: hidden;
+}
+
+.noteSizer::before {
+  content: "Box size estimated: BGG lists no dimensions for this game.";
+}
+
+/* Under forced colours the box stays flat with nothing to switch or say, so neither holds room. */
+@media (forced-colors: active) {
+  .controls,
+  .lineRoom {
+    display: none;
+  }
+}
+
+/*
+ * In a phone's sheet the viewer's parts join the game's own grid (`GameDetail`): the square beside
+ * the title, then the row of icons, the line and the note, each the sheet's whole width and 8 px
+ * apart, half the grid's gap.
+ */
+@media (max-width: 820px) {
+  @container game-pane (max-width: 567.98px) {
+    .viewer,
+    .stage {
+      display: contents;
+    }
+
+    .stage::after {
+      content: none;
+    }
+
+    .square {
+      grid-area: 1 / 1;
+      border-radius: var(--ds-radius-surface);
+      overflow: hidden;
+      background: var(--ds-box-scene);
+      outline: 1px solid transparent;
+      outline-offset: -1px;
+    }
+
+    .controls {
+      order: -3;
+      grid-column: 1 / -1;
+    }
+
+    .lineRoom {
+      order: -2;
+      grid-column: 1 / -1;
+      margin-block-start: -8px;
+      padding: 0;
+    }
+
+    .line,
+    .lineSizer {
+      text-align: start;
+    }
+
+    .noteRoom {
+      order: -1;
+      grid-column: 1 / -1;
+      margin-block-start: -8px;
+    }
+  }
+}

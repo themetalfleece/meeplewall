@@ -1,0 +1,29 @@
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  max-width: 520px;
+}
+
+/* The field takes the row, the button on its line; on a narrow row the button wraps under it. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.field {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.error {
+  margin: 0;
+  color: var(--ds-text);
+  font-size: 0.85rem;
+}
+
+.status {
+  composes: ds-visually-hidden from global;
+}

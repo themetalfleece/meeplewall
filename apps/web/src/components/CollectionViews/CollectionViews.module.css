@@ -1,0 +1,595 @@
+/* The three views share their lists' reset. */
+.column,
+.grid,
+.spines,
+.skeleton {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * A box's front, sized inline at the view's scale. It is a size container, so a title card in it
+ * sizes its text by the front's shorter side, as the 3D card does.
+ */
+.front {
+  position: relative;
+  display: block;
+  container-type: size;
+  overflow: hidden;
+  border-radius: var(--ds-radius-inner);
+  background: var(--ds-surface-raised);
+  box-shadow: var(--ds-shadow-surface);
+}
+
+/* The flat front's own fill fades as its 3D box draws over the slot, and back if the box goes. */
+.front > * {
+  transition: opacity var(--ds-duration-fast) var(--ds-ease);
+}
+
+/*
+ * The slot's 3D box draws under it on the view's canvas, so the slot shows nothing of its own but
+ * what the box cannot: a spine's name and year, and a context entry's dashed outline. The cover
+ * stays in the page, hidden, so the link and its name are unchanged.
+ */
+.front.drawn,
+.spine.drawn {
+  background: none;
+  box-shadow: none;
+}
+
+.front.drawn > * {
+  opacity: 0;
+}
+
+/*
+ * While a copy of the entry's box travels to or from the game's stage, the entry's own front is
+ * away. It goes and comes back at once, with no fade, the moment the copy goes, so the two never
+ * show together (`data-travel-landed` holds the fade off as it comes back).
+ */
+.front[data-travel-origin] {
+  background: none;
+  box-shadow: none;
+}
+
+.front[data-travel-origin] > *,
+.front[data-travel-landed] > * {
+  transition: none;
+}
+
+.front[data-travel-origin] > * {
+  opacity: 0;
+}
+
+/* A context entry's dashed outline, drawn over the front so it moves nothing. */
+.context::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--ds-text-muted);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/*
+ * The game open beside the collection: a soft ground behind its whole entry, box and text, out
+ * past its edges so nothing moves. It lies under the view's canvas, so the 3D box draws over it,
+ * and is unlike the focus ring, which still shows around a link.
+ */
+.openEntry {
+  position: relative;
+}
+
+/*
+ * A game's card in the column and the grid: its ground reaches out past the box and the text, in
+ * padding whose room the margin takes back, so nothing moves for it.
+ */
+.cardEntry {
+  --entry-bleed: var(--ds-space-2);
+  --entry-ground-inset: 0px;
+
+  position: relative;
+  margin: calc(-1 * var(--entry-bleed));
+  padding: var(--entry-bleed);
+}
+
+/*
+ * The browser lays out and draws only the column's entries near the window. The rest stay in the
+ * page, for its search, assistive technology and crawlers, at the height guessed for each, then at
+ * the one they last had. Such an entry cuts off what it draws outside itself, which its padding
+ * has room for, and the clip margin lets the rest of a box's shadow show. It is a layer of its own
+ * too, which would lift its ground over the 3D box, so an entry with a ground is not held, until
+ * the ground has faded. In the grid only the cell is held.
+ */
+/* Only where the browser holds the page still as an entry above takes its real height. */
+@supports (overflow-anchor: auto) {
+  .columnEntry {
+    content-visibility: auto;
+    overflow-clip-margin: 32px;
+    transition: content-visibility 0s var(--ds-duration-fast) allow-discrete;
+  }
+}
+
+.columnEntry.openEntry {
+  content-visibility: visible;
+  transition: none;
+}
+
+@media (hover: hover) {
+  .columnEntry:hover {
+    content-visibility: visible;
+    transition: none;
+  }
+}
+
+.cardEntry::before,
+.openEntry::before,
+.openExpansion::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--entry-ground-inset, calc(-1 * var(--ds-space-2)));
+  border: var(--ds-border-width) solid var(--ds-entry-open-edge);
+  border-radius: var(--ds-radius-surface);
+  background: var(--ds-entry-open);
+  pointer-events: none;
+}
+
+/*
+ * The card under the pointer: the open game's ground in a cooler, fainter colour. It fades in and
+ * out, and gives way to the open game's own.
+ */
+.cardEntry:not(.openEntry)::before {
+  border-color: var(--ds-entry-hover-edge);
+  background: var(--ds-entry-hover);
+  opacity: 0;
+  transition: opacity var(--ds-duration-fast) var(--ds-ease);
+}
+
+@media (hover: hover) {
+  .cardEntry:not(.openEntry):hover::before {
+    opacity: 1;
+  }
+}
+
+/* Spines stand close together, so the ground fills the gap to the next one and no more. */
+.spineEntry.openEntry::before {
+  inset: calc(-1 * var(--ds-space-1));
+  border-width: 2px;
+  border-radius: var(--ds-radius-inner);
+}
+
+/* An open expansion is marked the same way, on its own line. */
+.openExpansion {
+  position: relative;
+}
+
+.openExpansion::before {
+  inset: calc(-1 * var(--ds-space-1)) calc(-1 * var(--ds-space-2));
+  border-radius: var(--ds-radius-inner);
+}
+
+@media (forced-colors: active) {
+  .openEntry::before,
+  .openExpansion::before {
+    border: 2px solid Highlight;
+  }
+
+  .cardEntry:not(.openEntry)::before {
+    border: 2px solid CanvasText;
+  }
+}
+
+.cover,
+.placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+/* The placeholder is a few pixels of colour, stretched over the front. */
+.placeholder {
+  object-fit: fill;
+}
+
+/* A name breaks between words, and inside a word only where the word alone overflows. */
+/* Never wider than its column, so a word longer than the line breaks inside the window. */
+.name {
+  max-inline-size: 100%;
+  font: var(--ds-text-label);
+  overflow-wrap: break-word;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .name:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Its facts and badges wrap within the text's column, never past the divider. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  align-items: center;
+  gap: var(--ds-space-1) var(--ds-space-3);
+  color: var(--ds-text-muted);
+  font: var(--ds-text-label-sm);
+}
+
+/*
+ * One line of short facts, a dot between two, wrapping between facts. Each
+ * fact starts with its dot in a margin the list cuts off, so no line starts or ends with one.
+ */
+.playFacts {
+  --dot-room: 12px;
+
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  margin-inline-start: calc(-1 * var(--dot-room));
+  padding: 0;
+  clip-path: inset(0 0 0 var(--dot-room));
+  color: var(--ds-text-muted);
+  font: var(--ds-text-label-sm);
+  font-variant-numeric: lining-nums;
+  list-style: none;
+}
+
+/* Breaks inside only where the fact alone is wider than the line, as at a large text size. */
+.playFacts > li {
+  position: relative;
+  max-inline-size: 100%;
+  padding-inline-start: var(--dot-room);
+  overflow-wrap: anywhere;
+}
+
+.playFacts > li::before {
+  content: "\00b7" / "";
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: var(--dot-room);
+  text-align: center;
+}
+
+.contextLine {
+  font-style: italic;
+}
+
+/* A base game's expansions, a short list by name under it or beside its box. */
+.expansions {
+  max-inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expansion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-1) var(--ds-space-2);
+  font: var(--ds-text-label-sm);
+}
+
+/* At least 24 px tall for a finger, where a line of the small label is less. */
+.expansionLink {
+  padding-block: max(0px, (24px - 1lh) / 2);
+}
+
+.expansionLink,
+.expansionName {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--ds-text);
+  overflow-wrap: break-word;
+}
+
+/* The column: each box in a slot the collection's widest box fills, its text beside it. */
+.column {
+  --column-box-inline-size: var(--ds-collection-column-box-inline-size);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-6);
+}
+
+@media (min-width: 768px) {
+  .column {
+    --column-box-inline-size: var(--ds-collection-column-box-wide-inline-size);
+  }
+}
+
+.columnEntry {
+  --entry-line: calc(var(--ds-font-size-sm) * var(--ds-line-height-tight));
+
+  display: grid;
+  grid-template-columns: var(--column-box-inline-size) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ds-space-4);
+  /* The taller of its box and its text: a name, two lines of facts and its expansions. */
+  contain-intrinsic-block-size: auto
+    max(
+      var(--column-box-inline-size) *
+      var(--entry-box-share),
+      (3 + var(--entry-expansions)) *
+      (var(--entry-line) + var(--ds-space-2))
+    );
+}
+
+.columnSlot {
+  display: flex;
+  justify-content: center;
+}
+
+/*
+ * The name's link stretched over the whole card, out to the edge of its ground, so a click, a
+ * middle click or the browser's menu works anywhere on it. Over the marked expansion too.
+ */
+.cardLink::after {
+  content: "";
+  position: absolute;
+  z-index: var(--ds-layer-raised);
+  inset: 0;
+  border-radius: var(--ds-radius-surface);
+}
+
+.entryText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  min-inline-size: 0;
+}
+
+/* The grid: square cells the collection's largest front fits, each box standing at its foot. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+      auto-fill,
+      minmax(var(--ds-collection-grid-cell-min-inline-size), 1fr)
+    );
+  gap: var(--ds-space-6) var(--ds-space-4);
+}
+
+.gridEntry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  min-inline-size: 0;
+}
+
+/*
+ * A cell away from the window is not laid out or drawn. It is a square whatever it holds, so nothing
+ * moves as it is; the text under it, whose height only its layout tells, always is.
+ */
+.gridCell {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  content-visibility: auto;
+  overflow-clip-margin: 32px;
+}
+
+/* The spine view: boxes standing side by side on shelves that wrap to fill the width. */
+.spines {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--ds-space-6) var(--ds-space-1);
+  container-type: inline-size;
+}
+
+/* Never thinner than the count button under it, which the foot does not let widen the entry. */
+.spineEntry {
+  position: relative;
+  min-inline-size: var(--ds-button-sm-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-space-1);
+}
+
+/*
+ * A box's spine, sized inline to its thickness and tall by its ratio: the title card turned on
+ * its side. Never wider than the list, so a thick box keeps its shape inside a phone's column.
+ */
+.spine {
+  position: relative;
+  max-inline-size: 100cqi;
+  block-size: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  overflow: hidden;
+  border-radius: var(--ds-radius-inner);
+  box-shadow: var(--ds-shadow-surface);
+  text-decoration: none;
+}
+
+/* Forced colours drop the fill and the shadow; the edge still draws each spine. */
+@media (forced-colors: active) {
+  .spine,
+  .front {
+    border: 1px solid CanvasText;
+  }
+}
+
+/*
+ * Vertical text: its inline size runs along the spine, so the spine's height caps the line. Its
+ * plate, the spine's colour set inline, holds the name's contrast without the slot's own colour.
+ */
+.spineText {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  max-block-size: 100%;
+  max-inline-size: 100%;
+  padding-block: var(--ds-space-1);
+  padding-inline: var(--ds-space-3);
+  border-radius: var(--ds-radius-inner);
+  writing-mode: vertical-rl;
+}
+
+/* The name and the year on one line: the name gives way first, the year never shrinks. */
+.spineTitle {
+  display: flex;
+  gap: 0.25em;
+  min-inline-size: 0;
+  font: var(--ds-text-heading);
+  font-family: var(--ds-font-title-card);
+  /* Sized by the spine's width so a thin box still shows its name, never above the body size. */
+  font-size: min(var(--ds-font-size-md), 60cqi);
+}
+
+/* One line along the spine, cut with an ellipsis where the box is too short for it. */
+.spineName,
+.spineContext {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spineYear {
+  flex-shrink: 0;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.spineContext {
+  font: var(--ds-text-label-sm);
+  font-size: min(var(--ds-font-size-sm), 50cqi);
+}
+
+/*
+ * Under every spine: a row the count button's height, held whether or not it has a button, then
+ * one label line where one shows, so the spines of a shelf stand level. It takes the entry's width
+ * and never adds to it, so the spine alone sets how wide the entry is.
+ */
+.spineFoot {
+  display: grid;
+  grid-template-rows: var(--ds-button-sm-height);
+  justify-items: center;
+  align-self: stretch;
+  contain: inline-size;
+}
+
+/*
+ * One label line under the spine, cut with an ellipsis to its width, inset from the foot's sides
+ * so the cut labels under neighbouring thin spines read apart.
+ */
+.spineShelves {
+  grid-row: 2;
+  max-inline-size: 100%;
+  padding-inline: var(--ds-space-1);
+  overflow: hidden;
+  color: var(--ds-text-muted);
+  font: var(--ds-text-label-sm);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * The list a spine's count opens, drawn over the shelves below it. It opens toward the side with
+ * room, from the spine's start edge in the row's start half and from its end edge in the end half,
+ * no wider than the room the list leaves on that side (set inline when it opens).
+ */
+.spinePanel {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  z-index: var(--ds-layer-overlay);
+  inline-size: max-content;
+  max-inline-size: var(--ds-collection-spine-panel-max-inline-size);
+  padding: var(--ds-space-3);
+  border: var(--ds-border-width) solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-inner);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-surface);
+  transform-origin: 0 0;
+  transition:
+    opacity var(--ds-duration-fast) var(--ds-ease),
+    transform var(--ds-duration-fast) var(--ds-ease),
+    display var(--ds-duration-fast) allow-discrete;
+}
+
+.spinePanel[data-side="end"] {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  transform-origin: 100% 0;
+}
+
+/* It grows out of its button, and goes back the same way, taking no press as it does. */
+.spinePanel[hidden] {
+  display: none;
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+}
+
+@starting-style {
+  .spinePanel:not([hidden]) {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* The view's stand-in while the collection loads: the column's slots, without their text. */
+.skeleton {
+  --column-box-inline-size: var(--ds-collection-column-box-inline-size);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-6);
+}
+
+@media (min-width: 768px) {
+  .skeleton {
+    --column-box-inline-size: var(--ds-collection-column-box-wide-inline-size);
+  }
+}
+
+/* Nothing is on its way once the sync has stopped with nothing stored (`SyncWatcher`). */
+:global(:has(> [data-sync-stopped])) ~ * .skeleton {
+  display: none;
+}
+
+.skeletonSlot {
+  inline-size: var(--column-box-inline-size);
+  aspect-ratio: 1;
+  border-radius: var(--ds-radius-inner);
+  background: var(--ds-surface-raised);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonSlot {
+    animation: none;
+  }
+}
+
+/* Every link of the views draws the focus ring; last, so no rule above outweighs it. */
+.name:focus-visible,
+.expansionLink:focus-visible,
+.spine:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+  outline-offset: var(--ds-focus-ring-offset);
+}

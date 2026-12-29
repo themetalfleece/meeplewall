@@ -1,0 +1,123 @@
+# Local development infrastructure only. NOT a deployment artifact.
+# Postgres is the app's cache/store; minio is a local stand-in for Cloudflare R2
+# (S3-compatible API on :9000, web console on :9001).
+#
+#   docker compose up -d postgres minio minio-init
+#
+# Postgres is on host port 5433, not 5432, so it can run beside another Postgres on the machine.
+#
+# Both services expose healthchecks so `up` reports `healthy` once ready.
+# minio-init runs once, creates the public-read bucket, then exits.
+#
+# The `measurement` profile adds Umami, the self-hosted page view counter, on
+# http://localhost:3001, with its own `umami` database in the same Postgres:
+#
+#   docker compose --profile measurement up -d --wait umami
+#
+# Sign in as admin / umami, add a website, and give the web app its id and
+# http://localhost:3001/script.js (apps/web/.env.example). Nothing else starts it.
+# What was checked against it: .agents/skills/vendor-umami/SKILL.md, "Test mode".
+name: meeplewall-dev
+
+# pgsty's community build, because MinIO no longer publishes a public image
+# (Docker Hub is gone and quay.io refuses anonymous pulls). It bundles mc.
+x-minio-image: &minio-image pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+
+services:
+  postgres:
+    image: postgres:19.0-trixie
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: meeplewall
+      POSTGRES_PASSWORD: meeplewall
+      POSTGRES_DB: meeplewall
+    ports:
+      - "5433:5432"
+    volumes:
+      # Since 18 the image keeps its data under a versioned folder in
+      # /var/lib/postgresql, so the volume mounts the parent. A new major gets a
+      # new volume: the data is rebuildable from BGG.
+      - postgres19-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U meeplewall -d meeplewall"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  minio:
+    image: *minio-image
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "mc ready local || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  # Creates the bucket the app uploads to and lets anyone read its objects, as
+  # R2 does behind its public URL. Reuses the minio image for its bundled mc.
+  minio-init:
+    image: *minio-image
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        mc alias set local http://minio:9000 minioadmin minioadmin &&
+        mc mb --ignore-existing local/meeplewall &&
+        mc anonymous set download local/meeplewall
+
+  # Creates Umami's own database in the compose Postgres once, then exits.
+  umami-db-init:
+    image: postgres:19.0-trixie
+    profiles: ["measurement"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGUSER: meeplewall
+      PGPASSWORD: meeplewall
+      PGDATABASE: meeplewall
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        psql -tAc "select 1 from pg_database where datname = 'umami'" | grep -q 1 ||
+        psql -c "create database umami"
+
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    profiles: ["measurement"]
+    restart: unless-stopped
+    depends_on:
+      umami-db-init:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql://meeplewall:meeplewall@postgres:5432/umami
+      # A local-only default, never a deployed one: the deployed Umami's comes from
+      # `openssl rand -hex 32`.
+      APP_SECRET: meeplewall-local-umami-app-secret-not-for-deploy
+      # Nothing leaves this machine: no telemetry, no update check.
+      DISABLE_TELEMETRY: "1"
+      DISABLE_UPDATES: "1"
+    ports:
+      - "3001:3000"
+    healthcheck:
+      test:
+        ["CMD-SHELL", "curl -fsS http://localhost:3000/api/heartbeat || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+volumes:
+  postgres19-data:
+  minio-data:

@@ -1,0 +1,44 @@
+{
+  "name": "meeplewall",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26.15.0"
+  },
+  "scripts": {
+    "lint": "biome check --error-on-warnings . && node lint/check-source-markers.mts && node lint/check-folders.mts && node lint/check-styles.mts",
+    "typecheck": "turbo run typecheck && pnpm typecheck:scripts",
+    "build": "turbo run build",
+    "test": "turbo run test && pnpm test:scripts",
+    "format": "biome check --write .",
+    "validate": "pnpm validate:agents && pnpm agents:status && pnpm validate:proofs && pnpm validate:map",
+    "test:e2e": "pnpm --filter @meeplewall/web test:e2e",
+    "test:e2e:all": "pnpm test:e2e && pnpm --filter @meeplewall/web test:e2e:firefox",
+    "test:live": "pnpm --filter @meeplewall/sync-worker test:live",
+    "test:scripts": "vitest run --config vitest.scripts.config.mts",
+    "agents:link": "node .agents/scripts/link-agent-config.mts",
+    "prepare": "git config core.hooksPath .agents/githooks 2>/dev/null || true && node .agents/scripts/link-agent-config.mts >/dev/null 2>&1 || true",
+    "validate:agents": "node .agents/scripts/validate-agent-docs.mts",
+    "validate:proofs": "node .agents/scripts/check-proofs.mts",
+    "validate:map": "pnpm --filter @meeplewall/system-map check:map",
+    "agents:status": "node .agents/scripts/tree-status.mts --check",
+    "agents:upstreams": "node .agents/scripts/skill-upstreams.mts",
+    "typecheck:scripts": "tsc --noEmit -p tsconfig.scripts.json",
+    "map:dev": "pnpm --filter @meeplewall/system-map dev",
+    "map:build": "pnpm --filter @meeplewall/system-map build",
+    "map:due": "pnpm --silent --filter @meeplewall/system-map due",
+    "map:diff": "pnpm --silent --filter @meeplewall/system-map diff",
+    "format:check": "biome check --linter-enabled=false ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:dev",
+    "@meeplewall/config": "workspace:*",
+    "@types/node": "catalog:dev",
+    "turbo": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev",
+    "vscode-css-languageservice": "catalog:dev",
+    "zod": "catalog:"
+  }
+}

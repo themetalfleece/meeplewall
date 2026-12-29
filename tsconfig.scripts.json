@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "exactOptionalPropertyTypes": false,
+    "noEmit": true,
+    "noUncheckedIndexedAccess": false,
+    "types": ["node"]
+  },
+  "extends": "@meeplewall/config/tsconfig.base.json",
+  "include": [
+    ".agents/scripts/**/*.mts",
+    "lint/**/*.mts",
+    "vitest.config.mts",
+    "vitest.scripts.config.mts"
+  ]
+}

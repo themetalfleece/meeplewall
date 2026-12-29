@@ -1,0 +1,15 @@
+{
+  "name": "@meeplewall/config",
+  "description": "One shared TypeScript base. Formatting is in `biome.jsonc` at the root, and the project's own lint rules are in `lint`.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json"
+  },
+  "files": [
+    "tsconfig.base.json"
+  ],
+  "scripts": {},
+  "dependencies": {}
+}

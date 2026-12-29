@@ -1,0 +1,292 @@
+// Biome formats and lints the whole repository: there is no ESLint and no
+// Prettier. A workspace package has no config of its own; a package with
+// different rules gets a block under `overrides`. The reasoning behind the
+// shared rules is in .agents/skills/ci-workflows/ and typescript-style/.
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "assist": {
+    "actions": {
+      "source": {
+        // Import order belongs to the tool. Never hand-order, never raise it in
+        // review.
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              ["react", "react/**", "react-dom", "react-dom/**"],
+              ["next", "next/**"],
+              [":NODE:", ":PACKAGE:"],
+              [":ALIAS:", ":PATH:"],
+              "**/*.css"
+            ]
+          }
+        },
+        "useSortedKeys": "off"
+      }
+    }
+  },
+  "css": { "parser": { "cssModules": true } },
+  "files": {
+    "ignoreUnknown": true,
+    // drizzle-kit writes and reads its migration folder; its files stay as
+    // drizzle-kit wrote them. The agent tree follows its upstream's format.
+    "includes": [
+      "**",
+      "!packages/db/src/migrations",
+      "!.agents",
+      // Links into .agents, made by `pnpm agents:link`.
+      "!.claude",
+      "!.cursor"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 80 },
+  "javascript": {
+    "formatter": {
+      "arrowParentheses": "always",
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "es5"
+    }
+  },
+  "linter": {
+    "domains": { "next": "recommended", "react": "recommended" },
+    "rules": {
+      // Biome only informs of some rules that it recommends, and that fails
+      // nothing. Those are errors here, in each group.
+      "complexity": {
+        "noExtraBooleanCast": "error",
+        "noFlatMapIdentity": "error",
+        "noUselessCatch": "error",
+        "noUselessConstructor": "error",
+        "noUselessContinue": "error",
+        "noUselessEmptyExport": "error",
+        "noUselessEscapeInRegex": "error",
+        "noUselessFragments": "error",
+        "noUselessLabel": "error",
+        "noUselessLoneBlockStatements": "error",
+        "noUselessRename": "error",
+        "noUselessStringRaw": "error",
+        "noUselessSwitchCase": "error",
+        "noUselessTernary": "error",
+        "noUselessThisAlias": "error",
+        "noUselessTypeConstraint": "error",
+        "noUselessUndefinedInitialization": "error",
+        "useFlatMap": "error",
+        "useIndexOf": "error",
+        "useLiteralKeys": "error"
+      },
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error",
+        "useExhaustiveDependencies": "error",
+        "useHookAtTopLevel": "error",
+        "useParseIntRadix": "error"
+      },
+      "performance": {
+        "noBarrelFile": "error",
+        // An inline function in a JSX attribute is a new identity on every
+        // render, which the React Compiler cannot memoise.
+        "noJsxPropsBind": "error"
+      },
+      "preset": "recommended",
+      "style": {
+        "noNestedTernary": "error",
+        // Read env vars only in the apps' env modules. Packages take settings
+        // as arguments. See the env-config skill.
+        "noProcessEnv": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["../..", "../../*", "../../**"],
+                "message": "No parent-relative imports two or more levels up. Use the @/... alias inside an app and @meeplewall/<package> across packages."
+              }
+            ]
+          }
+        },
+        "useArrayLiterals": "error",
+        "useExponentiationOperator": "error",
+        "useNodejsImportProtocol": "error",
+        "useShorthandFunctionType": "error",
+        "useTemplate": "error"
+      },
+      "suspicious": {
+        "noConsole": "error",
+        // An export marked @deprecated. Overloads, parameters and options
+        // marked @deprecated are past what Biome sees: see typescript-style.
+        "noDeprecatedImports": "error",
+        "noDuplicateFields": "error",
+        "noExplicitAny": "error",
+        "noQuickfixBiome": "error"
+      }
+    }
+  },
+  "markdown": {
+    "formatter": { "enabled": true },
+    // Without frontmatter parsing the formatter rewrites a skill's YAML header.
+    "parser": { "frontmatter": true, "gfm": true }
+  },
+  "overrides": [
+    {
+      // Types live in the sibling `.types.ts`, never in a component or hooks
+      // file. See the typescript-style skill.
+      "includes": ["**/*.component.tsx", "**/*.hooks.ts"],
+      "plugins": ["./lint/plugins/types-in-types-file.grit"]
+    },
+    {
+      "includes": [
+        "apps/web/**/*.tsx",
+        "docs/system-map/**/*.tsx",
+        "packages/ui/**/*.tsx"
+      ],
+      "plugins": [
+        "./lint/plugins/no-layout-props.grit",
+        "./lint/plugins/no-icon-color-prop.grit"
+      ]
+    },
+    {
+      // Only the workers call BGG (ADR 0003, SECURITY_MODEL.md invariant 1).
+      "includes": ["apps/web/**"],
+      "plugins": ["./lint/plugins/no-bgg-in-web.grit"]
+    },
+    // Each SDK below is imported by the one package that wraps it, lifted for
+    // that owner by a negated include. Tests may import one to check a result,
+    // the plugins' own cases name them all, and the system map lists them.
+    {
+      "includes": [
+        "**",
+        "!lint/**",
+        "!docs/system-map/**",
+        "!packages/image-pipeline/**",
+        "!**/*.test.ts"
+      ],
+      "plugins": ["./lint/plugins/vendor-sharp.grit"]
+    },
+    {
+      "includes": [
+        "**",
+        "!lint/**",
+        "!docs/system-map/**",
+        "!packages/renderer/**"
+      ],
+      "plugins": ["./lint/plugins/vendor-three.grit"]
+    },
+    {
+      "includes": [
+        "**",
+        "!lint/**",
+        "!docs/system-map/**",
+        "!packages/ui/src/Icon/**"
+      ],
+      "plugins": ["./lint/plugins/vendor-lucide.grit"]
+    },
+    {
+      "includes": [
+        "**",
+        "!lint/**",
+        "!docs/system-map/**",
+        "!packages/storage/**"
+      ],
+      "plugins": ["./lint/plugins/vendor-aws.grit"]
+    },
+    {
+      "includes": [
+        "**",
+        "!lint/**",
+        "!docs/system-map/**",
+        "!packages/boardgamegeek/**"
+      ],
+      "plugins": ["./lint/plugins/vendor-xml.grit"]
+    },
+    {
+      "includes": ["**", "!lint/**", "!docs/system-map/**", "!packages/db/**"],
+      "plugins": ["./lint/plugins/vendor-pg.grit"]
+    },
+    {
+      "includes": [
+        "**",
+        "!lint/**",
+        "!docs/system-map/**",
+        "!packages/jobs/**"
+      ],
+      "plugins": ["./lint/plugins/vendor-graphile.grit"]
+    },
+    {
+      // Sentry has two owners rather than one package: apps/web, and worker-runtime for both
+      // workers. The scrub policy all three share is @meeplewall/error-report, which imports no SDK.
+      "includes": [
+        "**",
+        "!lint/**",
+        "!docs/system-map/**",
+        "!apps/web/next.config.ts",
+        "!apps/web/src/instrumentation.ts",
+        "!apps/web/src/lib/errors/error-reporting.ts",
+        "!apps/web/src/lib/errors/browser-error-sdk.ts",
+        "!packages/worker-runtime/src/error-reporting.ts",
+        "!**/*.test.ts"
+      ],
+      "plugins": ["./lint/plugins/vendor-sentry.grit"]
+    },
+    {
+      "assist": { "actions": { "source": { "useSortedKeys": "on" } } },
+      // JSON key order belongs to the tool too, so diffs in config stay
+      // deterministic. Only JSON: sorting the keys of objects in code would
+      // reorder them against their meaning.
+      "includes": ["**/*.json", "**/*.jsonc", "!**/package.json"]
+    },
+    {
+      // The files allowed to read `process.env`: the apps' env modules, build
+      // config and dev scripts, the apps' tests, and the two package test
+      // helpers that read `CI`. Only apps have env files, so nothing else in
+      // packages/ reads the environment.
+      "includes": [
+        "apps/web/src/lib/config/env.ts",
+        "apps/web/src/lib/config/env.client.ts",
+        "apps/*/src/env.ts",
+        "apps/*/*.config.{ts,mts}",
+        "apps/*/scripts/**",
+        "apps/**/*.test.ts",
+        "packages/db/src/testing/vitest.ts",
+        "packages/storage/src/storage.e2e.test.ts"
+      ],
+      "linter": { "rules": { "style": { "noProcessEnv": "off" } } }
+    },
+    {
+      // next/og renders plain <img> elements only.
+      "includes": ["apps/web/src/components/OgImage/**"],
+      "linter": { "rules": { "performance": { "noImgElement": "off" } } }
+    },
+    {
+      // The structured loggers write the lines the host collects, and the
+      // browser's console.
+      "includes": [
+        "apps/web/src/lib/errors/logger.ts",
+        "apps/web/src/lib/errors/logger.client.ts"
+      ],
+      "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
+    },
+    {
+      // Tests and scripts may log.
+      "includes": [
+        "**/*.test.{ts,tsx,mts}",
+        "**/scripts/**",
+        "**/e2e/**",
+        "lint/**"
+      ],
+      "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
+    }
+  ],
+  // Rules Biome has no built-in for. Each `.grit`
+  // file has a `.md` beside it saying what it bans, why, and how to fix it.
+  "plugins": [
+    "./lint/plugins/no-switch.grit",
+    "./lint/plugins/no-conditional-spread.grit",
+    "./lint/plugins/no-chained-nullish.grit",
+    "./lint/plugins/no-underscore-members.grit",
+    "./lint/plugins/object-params.grit",
+    "./lint/plugins/no-type-assertion.grit"
+  ],
+  "vcs": { "clientKind": "git", "enabled": true, "useIgnoreFile": true },
+  "yaml": { "formatter": { "enabled": true } }
+}

@@ -1,0 +1,4 @@
+{
+  // CSS Modules has it, and the editor does not know it. lint/check-styles.mts says the same.
+  "css.lint.validProperties": ["composes"]
+}

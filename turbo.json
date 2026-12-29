@@ -1,0 +1,59 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "agentGuidance": false,
+  "futureFlags": {
+    "affectedUsingTaskInputs": true
+  },
+  "globalDependencies": [
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "packages/config/tsconfig.base.json",
+    "biome.jsonc",
+    "lint/**",
+    ".nvmrc",
+    "package.json",
+    ".github/workflows/ci.yml",
+    ".github/workflows/ci-app.yml",
+    ".github/actions/setup-pnpm/**",
+    ".agents/scripts/turbo-affected.mts"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "env": [
+        "SITE_URL",
+        "GIT_COMMIT_SHA",
+        "NEXT_DEPLOYMENT_ID",
+        "SENTRY_ORG",
+        "SENTRY_PROJECT",
+        "SENTRY_AUTH_TOKEN"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/.dockerignore",
+        ".env*",
+        "!**/*.test.*",
+        "!**/vitest.config.*",
+        "!**/vitest.*.config.*",
+        "!**/*.md"
+      ],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
+    },
+    "lint": {
+      "inputs": ["$TURBO_DEFAULT$"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "env": ["CI"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/docker-compose.yml"],
+      "outputs": []
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$"],
+      "outputs": []
+    }
+  },
+  "ui": "stream"
+}

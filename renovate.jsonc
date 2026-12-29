@@ -1,0 +1,376 @@
+// Renovate for this repository, from the agent tree's template. Every third-party version sits in a pnpm
+// catalog in pnpm-workspace.yaml (`default`, `dev`, `peers`); the policy is in
+// .agents/skills/package-management/SKILL.md.
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+
+  // Nothing merges on its own. Every PR waits for a human.
+  "automerge": false,
+
+  // Renovate opens a PR when a setting here is renamed or deprecated upstream,
+  // rather than silently ignoring it.
+  "configMigration": true,
+
+  // Node 26 ships no corepack, so each Dockerfile installs pnpm by version.
+  // This keeps that line in step with `packageManager`.
+  "customManagers": [
+    {
+      "customType": "regex",
+      "datasourceTemplate": "npm",
+      "depNameTemplate": "pnpm",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": ["npm install --global [^\\n]*pnpm@(?<currentValue>\\S+)"]
+    }
+  ],
+
+  "dependencyDashboard": {
+    "enabled": true,
+
+    // Lists the advisories still open against the tree on the dashboard, so the
+    // standing set is somewhere other than a CI job summary that scrolls away.
+    "osvVulnerabilitySummary": "unresolved"
+  },
+
+  // npm, the workflows, and the Node runtime. Listing the managers keeps
+  // Renovate out of anything else in the tree, such as a directory another
+  // team owns or a toolchain file pinned on purpose.
+  "enabledManagers": [
+    "npm",
+    "github-actions",
+    "dockerfile",
+    "nvm",
+    "docker-compose",
+    "custom.regex"
+  ],
+
+  // The second preset is not cosmetic. config:recommended pulls in
+  // :semanticPrefixFixDepsChoreOthers, whose packageRule sets semanticCommitType
+  // to 'fix' for depType 'dependencies'. Preset rules are concatenated ahead of
+  // ours and the last match wins, so that rule beats the semanticCommitType
+  // below and every production dependency PR would land as 'fix(deps)'. This
+  // puts the choice back where the file says it is.
+  //
+  // pinGitHubActionDigests rewrites every `uses:` tag to the commit it points
+  // at, keeping the tag as a comment. A tag can be moved by whoever controls the
+  // action; a digest cannot, and Renovate keeps the digests current.
+  "extends": [
+    "config:recommended",
+    ":semanticCommitTypeAll(chore)",
+    "helpers:pinGitHubActionDigests"
+  ],
+
+  "labels": ["dependencies"],
+
+  // The only thing here that refreshes the transitive tree. Every other rule
+  // acts on the packages the catalogs declare; this re-resolves everything
+  // beneath them within the ranges those catalogs already allow, which is
+  // where most of a stale lockfile actually lives. It arrives as its own PR
+  // ("Lock file maintenance") and can be closed on any week it looks wrong.
+  //
+  // It cannot be scoped to a subset of packages, so it moves everything at
+  // once. That is the cost, and it is the reason to read this PR rather than
+  // skim it.
+  //
+  // Weekly, on Sundays, while routine updates stay monthly. This is the only
+  // path for an advisory in a transitive package: vulnerabilityAlerts acts on
+  // the packages we declare, and Renovate has no remediation for anything
+  // beneath them, so a fix that a parent's range already admits waits for this
+  // PR. Its schedule does not inherit the top-level one.
+  //
+  // minimumReleaseAge is nulled because a lock file refresh carries no release
+  // timestamp, and the inherited floor would hold its stability-days check
+  // pending forever. pnpm's own floor, which is strict, still covers every
+  // version it resolves.
+  "lockFileMaintenance": {
+    "enabled": true,
+    "minimumReleaseAge": null,
+    "schedule": ["* 0-5 * * 0"]
+  },
+
+  // Never take a release less than three days old, so we are not the first to
+  // install a freshly published (or freshly compromised) version.
+  //
+  // The floor delays rather than blocks: Renovate walks candidates newest-first
+  // and takes the first one old enough, so a too-young release means we get the
+  // previous mature version, not nothing.
+  //
+  // This covers only the versions Renovate picks itself. pnpm-workspace.yaml
+  // carries the matching floor in minutes, which is what extends it to
+  // everything resolved beneath them.
+  "minimumReleaseAge": "3 days",
+
+  // Read advisories from osv.dev as well as GitHub. Renovate's default source
+  // is Dependabot alerts, which needs the app to be granted read access to
+  // them; if that grant is ever missed or revoked the security path goes quiet
+  // with no visible failure. osv.dev needs no permission, so the two together
+  // mean a missing grant degrades coverage instead of removing it.
+  "osvVulnerabilityAlerts": true,
+
+  // Every third-party version lives in a pnpm-workspace.yaml catalog and every
+  // manifest entry is a bare 'catalog:' reference, which Renovate skips. So the
+  // rules match the catalog depTypes, 'pnpm.catalog.<name>', not the manifest
+  // fields.
+  //
+  // Renovate applies these in order and the last match wins each scalar field.
+  // The major rule comes first, then one block per group. A rule that groups a
+  // whole catalog or manager excludes majors itself ('!major'), so a major
+  // stays on its own however the groups are ordered. A rule that matches
+  // majors on purpose wins the group name back from the major rule by coming
+  // after it.
+  "packageRules": [
+    {
+      // Support declarations we publish, not versions we track. A workspace
+      // package takes react from the peers catalog as '^x.0.0' so the single
+      // copy in the app satisfies them all. Top-level 'bump' would rewrite
+      // those into "requires at least whatever shipped last", quietly dropping
+      // support for versions that still work. 'widen' hands the range back
+      // untouched while the new version satisfies it, so only a new major
+      // opens a PR. The root `engines` floor gets the same carve-out.
+      "matchDepTypes": ["pnpm.catalog.peers", "engines"],
+      "rangeStrategy": "widen"
+    },
+    {
+      "addLabels": ["major"],
+      "dependencyDashboardApproval": true,
+      // A major is never grouped: it arrives on its own so one breaking change
+      // cannot hold the others. It also waits for a tick on the dependency
+      // dashboard, so the monthly batch is the routine groups rather than a
+      // wall of majors. Security majors still open on their own, because
+      // vulnerabilityAlerts turns approval back off. The exceptions are the
+      // packages that only work at matching versions, regrouped below.
+      "groupName": null,
+      "matchUpdateTypes": ["major"]
+    },
+
+    // dev and CI tooling
+    {
+      // Dev dependencies and the workflow actions share a PR: neither reaches
+      // what ships to users, and green CI is the whole check for both.
+      "groupName": "dev and CI tooling",
+      "matchDepTypes": ["pnpm.catalog.dev"],
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["!major"]
+    },
+    {
+      "groupName": "dev and CI tooling",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["!major"]
+    },
+    {
+      // Digest pins skip the release-age floor, so they open without waiting
+      // on renovate/stability-days. A pin records the commit each tag already
+      // resolves to, so it changes no code. Later digest bumps do change the
+      // code and keep the floor.
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["pinDigest"],
+      "minimumReleaseAge": null
+    },
+
+    // Majors of packages that only work at matching versions. Without this
+    // @vitest/coverage-istanbul lands without vitest, and each half fails CI
+    // on its own. Below a major both halves sit in the dev catalog and already
+    // share the dev and CI tooling PR, so this only regroups majors.
+    {
+      "groupName": "vitest",
+      "matchPackageNames": ["vitest", "@vitest/*"],
+      "matchUpdateTypes": ["major"]
+    },
+
+    // production dependencies
+    {
+      "groupName": "production dependencies",
+      "matchDepTypes": ["pnpm.catalog.default"],
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["!major"]
+    },
+
+    // Packages that only work at matching versions but sit in two catalogs, or
+    // whose majors the major rule would split. At every update type, so after
+    // the major, dev and production rules, whose group names they take over.
+    {
+      "groupName": "three",
+      "matchPackageNames": ["three", "@types/three"]
+    },
+    {
+      "groupName": "drizzle",
+      "matchPackageNames": ["drizzle-orm", "drizzle-kit"]
+    },
+    {
+      // Not the peers catalog's support ranges, which move on their own.
+      "groupName": "react",
+      "matchDepTypes": ["pnpm.catalog.default", "pnpm.catalog.dev"],
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom"
+      ]
+    },
+    {
+      "groupName": "sentry",
+      "matchPackageNames": ["@sentry/*"]
+    },
+
+    // toolchain: the runtime CI and the Docker build run on, checked the same way
+    {
+      // Node moves as one unit across the Dockerfiles and .nvmrc, at every
+      // update type, so a Node major is one PR rather than two halves.
+      "groupName": "toolchain",
+      "matchManagers": ["dockerfile", "nvm"],
+      "matchPackageNames": ["node"]
+    },
+    {
+      // pnpm is versioned by the packageManager field in the root package.json.
+      // Its majors stay on their own.
+      "groupName": "toolchain",
+      "matchDepTypes": ["packageManager"],
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["pnpm"],
+      "matchUpdateTypes": ["!major"]
+    },
+    {
+      // The Dockerfiles' pnpm line moves with `packageManager`.
+      "groupName": "toolchain",
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["pnpm"],
+      "matchUpdateTypes": ["!major"]
+    },
+    {
+      // A pnpm major lands in `packageManager` and every Dockerfile at once.
+      "groupName": "pnpm",
+      "matchPackageNames": ["pnpm"],
+      "matchUpdateTypes": ["major"]
+    },
+    {
+      "allowedVersions": "<27",
+      // The Node type definitions describe the runtime, so they move with it
+      // and never past it. The cap is one above the major in .nvmrc and moves in
+      // the same PR that bumps the runtime major. After the dev rule, which also
+      // matches them.
+      "groupName": "toolchain",
+      "matchPackageNames": ["@types/node"]
+    },
+    {
+      // The local services' images. Postgres stays on 19 (ADR 0002): a new
+      // major needs a new volume, so it is never offered.
+      "groupName": "local services",
+      "matchManagers": ["docker-compose"],
+      "matchUpdateTypes": ["!major"]
+    },
+    {
+      "enabled": false,
+      "matchManagers": ["docker-compose"],
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"]
+    },
+
+    // security pins
+    {
+      "addLabels": ["security"],
+      // The security floors. Ours live in pnpm-workspace.yaml, which extracts
+      // as 'pnpm-workspace.overrides'; the 'pnpm.overrides' key in a
+      // package.json extracts under its own name and is listed so a pin does
+      // not fall out of this group if one is ever added to a manifest.
+      //
+      // rangeStrategy is the load-bearing part because the top level is
+      // 'bump'. Bumping '>=8.21.0 <9' would rewrite the floor on every
+      // release and turn "at least this" into "at least whatever shipped last",
+      // which is not what a floor means. This holds the override entry still
+      // and lets the lockfile move.
+      "groupName": "security pins",
+      "matchDepTypes": ["pnpm-workspace.overrides", "pnpm.overrides"],
+      "matchManagers": ["npm"],
+      "rangeStrategy": "update-lockfile"
+    },
+    {
+      "enabled": false,
+      "matchDepTypes": ["pnpm-workspace.overrides", "pnpm.overrides"],
+      // An override's key is the breaking boundary of the line it pins, so a
+      // new major is outside that line by construction. Left on, Renovate
+      // rewrites '>=3.1.2 <4' to '<5', dropping the patched floor while the key
+      // still reads '<4'. Moving an override to a new major means rewriting its
+      // key, which only a person can do.
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"]
+    },
+
+    // The agent tree's templates hold workflow actions too. Its files are hashed in
+    // UPSTREAM.lock.json and change only with an update of the tree, so an edit here would fail
+    // `pnpm validate`. Not `ignorePaths`, which would replace the preset's own list.
+    {
+      "enabled": false,
+      "matchFileNames": [".agents/**"]
+    }
+  ],
+
+  "postUpdateOptions": ["pnpmDedupe"],
+  "prConcurrentLimit": 0,
+
+  // No throttling. Everything lands in one monthly window, so an hourly cap
+  // would spread the same batch across the morning, and a concurrency cap would
+  // leave the remainder sitting on the dashboard until the following month.
+  // Majors get a PR each (see the rule above), so the batch is wider than the
+  // number of groups.
+  "prHourlyLimit": 0,
+
+  // The declared range is the source of truth and the lockfile is derived from
+  // it, so a bump rewrites the catalog entry in pnpm-workspace.yaml and lets the
+  // lockfile follow. Without this the npm manager resolves the default 'auto' to
+  // 'update-lockfile' for any simple range, which produces PRs whose entire
+  // diff is pnpm-lock.yaml and whose declared ranges never move. The peers
+  // catalog and the overrides carve out the ranges 'bump' must not reach.
+  "rangeStrategy": "bump",
+
+  // One rolling PR per rule above: a newer version rewrites the existing branch
+  // instead of opening a second PR. Rebasing onto main as well keeps an open PR
+  // from going green against a stale base. The default 'auto' degrades to
+  // 'conflicted' on a repo with no automerge, which only rebases once it is
+  // already too late.
+  "rebaseWhen": "behind-base-branch",
+
+  // One batch a month, on the 1st. Renovate cron needs '*' in the minute field
+  // and a window rather than an instant, so this is 00:00 through 05:59.
+  //
+  // This gates routine updates only. Security fixes are unscheduled, see
+  // vulnerabilityAlerts at the bottom of this file.
+  "schedule": ["* 0-5 1 * *"],
+  "semanticCommitScope": "deps",
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+
+  "timezone": "UTC",
+
+  // Security fixes skip the monthly window and Renovate's release-age floor, so
+  // the PR opens the moment the advisory lands. Renovate skips both for an
+  // advisory by default; minimumReleaseAge is nulled below so the exception shows.
+  //
+  // pnpm's floor does not hold the fixed package back. Renovate appends
+  // '<name>@<version>' to minimumReleaseAgeExclude in pnpm-workspace.yaml on
+  // every security PR, whatever the version's age, so a fix under three days
+  // old installs green. There is no setting to stop it. Reviewing that line is
+  // the manual approval. Only the fixed package is excluded: a fresh
+  // transitive dependency still fails to resolve, and the PR arrives with an
+  // artifact error naming it.
+  //
+  // Security PRs are never grouped, so a lockstep family such as vitest and
+  // @vitest/* moves one package at a time here and can leave an unmet peer
+  // behind.
+  //
+  // rangeStrategy is raised from Renovate's default of 'update-lockfile' so an
+  // advisory rewrites a catalog range or a one-sided override floor
+  // ('>=14.0.0') past the vulnerable version. A two-sided override value
+  // ('>=8.21.0 <9') is left as written: 'bump' degrades to 'widen' for it, and
+  // the fix lands in the lockfile, since pnpm resolves the highest version in
+  // range.
+  //
+  // Renovate applies this block as `force`, so it beats every packageRule
+  // above, including the peers carve-out. That is the intended
+  // trade: a published peer range pointing at a vulnerable version should not
+  // stay put, and `force` has no way to carve out within it.
+  "vulnerabilityAlerts": {
+    "addLabels": ["security"],
+    "minimumReleaseAge": null,
+    "rangeStrategy": "bump",
+    "schedule": ["at any time"]
+  }
+}

@@ -14,7 +14,6 @@ export interface TurnstileRenderOptions {
   "timeout-callback": () => void;
   "unsupported-callback": () => void;
   "before-interactive-callback": () => void;
-  "after-interactive-callback": () => void;
 }
 
 /** The part of Cloudflare's `window.turnstile` this app calls. */
@@ -40,6 +39,38 @@ export type GetTurnstileToken = (action: TurnstileAction) => Promise<string>;
 export interface TurnstileLoad {
   loaded: Promise<TurnstileApi>;
   abandon: () => void;
+}
+
+/** The actions whose challenge a place shows; `any` for the page's end, which stands in for all. */
+export type TurnstilePlaceActions = readonly TurnstileAction[] | "any";
+
+/** A challenge as it shows. */
+export interface ShownChallenge {
+  /** Whether it may take focus: not on a page that did not ask for it. */
+  mayTakeFocus: boolean;
+}
+
+/** A place on the page that can hold the widget and show its challenge. */
+export interface TurnstilePlace {
+  actions: TurnstilePlaceActions;
+  host: HTMLElement;
+  /** Bracket the time Cloudflare shows a challenge the visitor must answer. */
+  onInteractive: (challenge: ShownChallenge) => void;
+  onInteractiveEnd: () => void;
+  /** Aborted when the place leaves the page, and its widget with it. */
+  signal: AbortSignal;
+}
+
+/** The places on the page now. */
+export type TurnstilePlaces = Set<TurnstilePlace>;
+
+export interface TurnstileRegionProps {
+  actions: TurnstilePlaceActions;
+}
+
+export interface BotCheckProps {
+  /** The actions asked for beside it. */
+  actions: readonly TurnstileAction[];
 }
 
 export interface TurnstileProviderProps {

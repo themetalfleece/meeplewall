@@ -74,6 +74,12 @@
   cursor: progress;
 }
 
+/* The button's own icon is the spinner, from the press until the sync ends, so nothing moves for it. */
+.button[aria-disabled="true"] .buttonIcon {
+  color: var(--ds-accent);
+  animation: spin 0.8s linear infinite;
+}
+
 /*
  * The label's cell is as wide as the busy label, laid out unseen in it, so the button keeps its
  * size as a refresh starts and ends. The stylesheet draws it, so the page's text holds none it is
@@ -109,28 +115,15 @@
   }
 }
 
-/* After the words, so its coming and going does not push them sideways. */
-.spinner {
-  display: inline-block;
-  margin-inline-start: var(--ds-space-2);
-  vertical-align: -2px;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--ds-border-strong);
-  border-top-color: var(--ds-accent);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-/* A still ring: the status text already says a sync runs. */
+/* Still for reduced motion: its colour and the button's words say a sync runs. */
 @media (prefers-reduced-motion: reduce) {
-  .spinner {
+  .button[aria-disabled="true"] .buttonIcon {
     animation: none;
   }
 }

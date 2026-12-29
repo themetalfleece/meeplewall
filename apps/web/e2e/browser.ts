@@ -102,12 +102,17 @@ export { expect };
 /**
  * What the Turnstile stand-in does for each token asked of it, in order, the last repeated:
  * `pass` hands out the dummy token, `fail` fails the check in the browser, `refused` hands out a
- * token siteverify refuses, `unreachable` one siteverify never answers for.
+ * token siteverify refuses, `unreachable` one siteverify never answers for, and `challenge` shows
+ * a button in Cloudflare's box size, whose press hands out the dummy token.
  */
-export type TurnstileOutcome = "pass" | "fail" | "refused" | "unreachable";
+export type TurnstileOutcome =
+  "pass" | "fail" | "refused" | "unreachable" | "challenge";
+
+/** The name of the button a `challenge` shows. */
+export const CHALLENGE_BUTTON = "Verify you are human";
 
 function tokenOf(outcome: TurnstileOutcome): string | null {
-  if (outcome === "pass") {
+  if (outcome === "pass" || outcome === "challenge") {
     return PASSING_TURNSTILE_TOKEN;
   }
   if (outcome === "fail") {
@@ -125,7 +130,7 @@ function tokenOf(outcome: TurnstileOutcome): string | null {
 }
 
 /**
- * Answers Cloudflare's script URL with a stand-in that renders nothing and settles each widget it
+ * Answers Cloudflare's script URL with a stand-in that renders nothing but a challenge and settles each widget it
  * runs by the next of `outcomes`. It counts the widgets on the root's
  * `data-e2e-turnstile-widgets`, so a test can tell no token was asked for. Returns how many times
  * the page asked for the script, its preload included.
@@ -135,7 +140,12 @@ export async function stubTurnstile(
   outcomes: TurnstileOutcome[] = ["pass"]
 ): Promise<{ scriptRequests: () => number }> {
   let requests = 0;
-  const tokens = JSON.stringify(outcomes.map(tokenOf));
+  const answers = JSON.stringify(
+    outcomes.map((outcome) => ({
+      token: tokenOf(outcome),
+      isChallenge: outcome === "challenge",
+    }))
+  );
   await context.route(
     (url) => url.href === TURNSTILE_SCRIPT_URL,
     async (route) => {
@@ -143,7 +153,7 @@ export async function stubTurnstile(
       await route.fulfill({
         contentType: "text/javascript",
         body: `(() => {
-  const tokens = ${tokens};
+  const answers = ${answers};
   const widgets = new Map();
   let rendered = 0;
   window.turnstile = {
@@ -151,12 +161,21 @@ export async function stubTurnstile(
       rendered += 1;
       document.documentElement.dataset.e2eTurnstileWidgets = String(rendered);
       const widget = String(rendered);
-      widgets.set(widget, { options, token: tokens[Math.min(rendered, tokens.length) - 1] });
+      widgets.set(widget, { slot, options, ...answers[Math.min(rendered, answers.length) - 1] });
       return widget;
     },
     execute(widget) {
-      const { options, token } = widgets.get(widget);
+      const { slot, options, token, isChallenge } = widgets.get(widget);
       setTimeout(() => {
+        if (isChallenge) {
+          const button = document.createElement("button");
+          button.textContent = ${JSON.stringify(CHALLENGE_BUTTON)};
+          button.style.cssText = "display:block;width:300px;height:65px";
+          button.addEventListener("click", () => options.callback(token));
+          slot.append(button);
+          options["before-interactive-callback"]();
+          return;
+        }
         if (token === null) {
           options["error-callback"]("e2e");
           return;

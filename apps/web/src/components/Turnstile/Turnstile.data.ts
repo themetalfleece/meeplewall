@@ -1,7 +1,12 @@
 import { preload } from "react-dom";
 import type { TurnstileAction } from "@/lib/security/turnstile";
 import { TURNSTILE_SCRIPT_URL } from "./Turnstile.constants";
-import type { TurnstileApi, TurnstileLoad } from "./Turnstile.types";
+import type {
+  TurnstileApi,
+  TurnstileLoad,
+  TurnstilePlace,
+  TurnstilePlaces,
+} from "./Turnstile.types";
 
 /** Why no token came: the check failed, timed out, or the browser cannot run it. */
 export class TurnstileError extends Error {
@@ -12,32 +17,72 @@ export class TurnstileError extends Error {
 }
 
 /**
- * Renders a one-off invisible widget into `host`, runs it, and resolves with its token. The widget
- * is removed once it settles, so every call yields a fresh token. `onInteractive` and
- * `onInteractiveEnd` bracket the time Cloudflare shows a challenge the visitor must answer.
+ * Where a challenge for `action` shows: the place put on the page for that action, if it is
+ * rendered, since a widget runs only in an element that is; else the page's end. Undefined
+ * when neither is mounted.
+ */
+export function placeFor({
+  places,
+  action,
+}: {
+  places: TurnstilePlaces;
+  action: TurnstileAction;
+}): TurnstilePlace | undefined {
+  const all = [...places];
+  const own = all.findLast(
+    ({ actions, host }) =>
+      actions !== "any" &&
+      actions.includes(action) &&
+      host.getClientRects().length > 0
+  );
+  if (own !== undefined) {
+    return own;
+  }
+
+  return all.find(({ actions }) => actions === "any");
+}
+
+/**
+ * Renders a one-off invisible widget into the place, runs it, and resolves with its token. The
+ * widget is removed once it settles, so every call yields a fresh token. The place is told when
+ * Cloudflare starts and stops showing a challenge the visitor must answer. A place that leaves the
+ * page takes its widget along, which would never settle, so the request fails then.
  */
 export function requestTurnstileToken({
   api,
-  host,
+  place,
   siteKey,
   action,
-  onInteractive,
-  onInteractiveEnd,
+  mayTakeFocus,
 }: {
   api: TurnstileApi;
-  host: HTMLElement;
+  place: TurnstilePlace;
   siteKey: string;
   action: TurnstileAction;
-  onInteractive: () => void;
-  onInteractiveEnd: () => void;
+  mayTakeFocus: boolean;
 }): Promise<string> {
+  const { host, onInteractive, onInteractiveEnd, signal } = place;
   const slot = document.createElement("div");
   host.append(slot);
 
   return new Promise<string>((resolve, reject) => {
     let widget: string | null | undefined = null;
+    function handlePlaceGone() {
+      fail("its place left the page");
+    }
+    let isChallengeShown = false;
+    function handleInteractive() {
+      if (!isChallengeShown) {
+        isChallengeShown = true;
+        onInteractive({ mayTakeFocus });
+      }
+    }
     function settle() {
-      onInteractiveEnd();
+      signal.removeEventListener("abort", handlePlaceGone);
+      // Only now, not when the visitor has answered: Cloudflare's box still shows until the end.
+      if (isChallengeShown) {
+        onInteractiveEnd();
+      }
       if (widget !== null && widget !== undefined) {
         api.remove(widget);
       }
@@ -48,6 +93,7 @@ export function requestTurnstileToken({
       reject(new TurnstileError(reason));
     }
 
+    signal.addEventListener("abort", handlePlaceGone);
     widget = api.render(slot, {
       sitekey: siteKey,
       action,
@@ -69,8 +115,7 @@ export function requestTurnstileToken({
       "unsupported-callback": () => {
         fail("this browser is not supported");
       },
-      "before-interactive-callback": onInteractive,
-      "after-interactive-callback": onInteractiveEnd,
+      "before-interactive-callback": handleInteractive,
     });
     if (widget === null || widget === undefined) {
       fail("the widget did not render");

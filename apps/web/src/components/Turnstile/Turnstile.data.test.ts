@@ -43,15 +43,21 @@ afterEach(() => {
 function request(api: TurnstileApi, host = document.createElement("div")) {
   const onInteractive = vi.fn();
   const onInteractiveEnd = vi.fn();
+  const leaving = new AbortController();
   const token = requestTurnstileToken({
     api,
-    host,
+    place: {
+      actions: "any",
+      host,
+      onInteractive,
+      onInteractiveEnd,
+      signal: leaving.signal,
+    },
     siteKey: "site-key",
     action: "sync",
-    onInteractive,
-    onInteractiveEnd,
+    mayTakeFocus: true,
   });
-  return { token, host, onInteractive, onInteractiveEnd };
+  return { token, host, leaving, onInteractive, onInteractiveEnd };
 }
 
 describe("requestTurnstileToken", () => {
@@ -88,17 +94,28 @@ describe("requestTurnstileToken", () => {
     }
   });
 
-  it("reports when a challenge is shown and when it ends", async () => {
+  it("reports a shown challenge once, and its end only as the widget goes", async () => {
     const turnstile = fakeTurnstile();
     const { token, onInteractive, onInteractiveEnd } = request(turnstile.api);
 
     turnstile.options()["before-interactive-callback"]();
+    turnstile.options()["before-interactive-callback"]();
     expect(onInteractive).toHaveBeenCalledTimes(1);
-    turnstile.options()["after-interactive-callback"]();
+    expect(onInteractive).toHaveBeenCalledWith({ mayTakeFocus: true });
+    expect(onInteractiveEnd).not.toHaveBeenCalled();
     turnstile.options().callback("the-token");
     await token;
 
-    expect(onInteractiveEnd).toHaveBeenCalled();
+    expect(onInteractiveEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects and removes its widget when its place leaves the page", async () => {
+    const turnstile = fakeTurnstile();
+    const { token, leaving } = request(turnstile.api);
+    leaving.abort();
+
+    await expect(token).rejects.toBeInstanceOf(TurnstileError);
+    expect(turnstile.removed).toEqual(["widget-1"]);
   });
 
   it("rejects when the widget does not render", async () => {

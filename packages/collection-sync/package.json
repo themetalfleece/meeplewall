@@ -1,0 +1,76 @@
+{
+  "name": "@meeplewall/collection-sync",
+  "description": "All the rules of a sync: how fresh is fresh, the limits, batches, box size estimates, package shapes and cleanup. The web app uses `requests`, the data version from `games` and the usual box size from `box-size`. The sync worker uses `sync`, `games`, `box-size` and `maintenance`.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./box-estimate": {
+      "types": "./dist/box-size/box-estimate.d.ts",
+      "default": "./dist/box-size/box-estimate.js"
+    },
+    "./collection-provider": {
+      "types": "./dist/sync/collection-provider.d.ts",
+      "default": "./dist/sync/collection-provider.js"
+    },
+    "./collection-sync-service": {
+      "types": "./dist/sync/collection-sync-service.d.ts",
+      "default": "./dist/sync/collection-sync-service.js"
+    },
+    "./data-version": {
+      "types": "./dist/games/data-version.d.ts",
+      "default": "./dist/games/data-version.js"
+    },
+    "./freshness": {
+      "types": "./dist/requests/freshness.d.ts",
+      "default": "./dist/requests/freshness.js"
+    },
+    "./jobs": {
+      "types": "./dist/sync/jobs.d.ts",
+      "default": "./dist/sync/jobs.js"
+    },
+    "./maintenance": {
+      "types": "./dist/maintenance/maintenance.d.ts",
+      "default": "./dist/maintenance/maintenance.js"
+    },
+    "./recompute-box-sizes": {
+      "types": "./dist/box-size/recompute-box-sizes.d.ts",
+      "default": "./dist/box-size/recompute-box-sizes.js"
+    },
+    "./refresh-outdated-games": {
+      "types": "./dist/games/refresh-outdated-games.d.ts",
+      "default": "./dist/games/refresh-outdated-games.js"
+    },
+    "./request-game": {
+      "types": "./dist/requests/request-game.d.ts",
+      "default": "./dist/requests/request-game.js"
+    },
+    "./request-sync": {
+      "types": "./dist/requests/request-sync.d.ts",
+      "default": "./dist/requests/request-sync.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@meeplewall/boardgamegeek": "workspace:*",
+    "@meeplewall/db": "workspace:*",
+    "@meeplewall/jobs": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@meeplewall/config": "workspace:*",
+    "@types/node": "catalog:dev",
+    "drizzle-orm": "catalog:",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  }
+}

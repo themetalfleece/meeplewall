@@ -1,0 +1,36 @@
+{
+  "name": "@meeplewall/system-map",
+  "description": "The system map: a page that draws the site and shows, step by step, what happens in it.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "dev": "yagram dev .",
+    "build": "yagram build .",
+    "check:map": "yagram check .",
+    "due": "yagram due .",
+    "diff": "yagram diff .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/comfortaa": "catalog:",
+    "@fontsource/ubuntu": "catalog:",
+    "@meeplewall/ui": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@meeplewall/config": "workspace:*",
+    "@types/node": "catalog:dev",
+    "@types/react": "catalog:dev",
+    "@types/react-dom": "catalog:dev",
+    "jsdom": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev",
+    "yagram": "catalog:dev",
+    "zod": "catalog:"
+  }
+}

@@ -1,0 +1,55 @@
+/*
+ * The look of the site itself. Its tokens and components are in packages/ui, and the brand is
+ * described in docs/brand.md: headings in Comfortaa, text in
+ * Ubuntu, a warm white page, a coral accent and pill buttons.
+ */
+@import "@fontsource/comfortaa/700.css";
+@import "@fontsource/ubuntu/400.css";
+@import "@fontsource/ubuntu/500.css";
+@import "@meeplewall/ui/Theme/registry.css";
+
+:root {
+  --map-page: var(--ds-page);
+  --map-header: var(--ds-header);
+  --map-raised: var(--ds-surface-raised);
+  --map-inner-zone: var(--ds-surface-hover);
+  --map-surface: var(--ds-surface);
+  --map-ink: var(--ds-text);
+  --map-muted: var(--ds-text-muted);
+  --map-border: var(--ds-control-edge);
+  --map-line: var(--ds-border);
+  --map-accent: var(--ds-accent);
+  --map-on-accent: var(--ds-on-accent);
+  --map-uses: var(--ds-shelf-wishlist);
+  --map-on-uses: var(--ds-on-shelf-wishlist);
+  --map-used-by: var(--ds-shelf-want-to-play);
+  --map-on-used-by: var(--ds-on-shelf-want-to-play);
+
+  --map-added: var(--ds-success-text);
+  --map-changed: var(--ds-tag-text);
+  --map-removed: var(--ds-accent);
+
+  --map-code-keyword: var(--ds-accent);
+  --map-code-string: var(--ds-success-text);
+  --map-code-value: var(--ds-tag-text);
+  --map-code-name: var(--ds-text);
+
+  --map-focus: var(--ds-focus-ring);
+  --map-focus-width: var(--ds-focus-ring-width);
+  --map-focus-offset: var(--ds-focus-ring-offset);
+
+  --map-font: var(--ds-font-ubuntu);
+  --map-weight-strong: var(--ds-font-weight-medium);
+  --map-type-heading: var(--ds-text-heading);
+  --map-type-section: var(--ds-text-section);
+  --map-type-content: var(--ds-text-content);
+  --map-type-label: var(--ds-text-label);
+  --map-type-small: var(--ds-text-label-sm);
+  --map-tracking-heading: var(--ds-tracking-title);
+  --map-tracking-section: var(--ds-tracking-section);
+
+  --map-border-width: var(--ds-border-width);
+  --map-radius: var(--ds-radius-inner);
+  --map-button-radius: var(--ds-button-radius);
+  --map-surface-radius: var(--ds-radius-surface);
+}

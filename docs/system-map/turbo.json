@@ -1,0 +1,41 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": [
+        "$TURBO_EXTENDS$",
+        "$TURBO_ROOT$/.agents/skill-lock.json",
+        "$TURBO_ROOT$/.agents/skills/yagram/SKILL.md",
+        "$TURBO_ROOT$/README.md",
+        "$TURBO_ROOT$/apps/*/package.json",
+        "$TURBO_ROOT$/apps/web/next.config.ts",
+        "$TURBO_ROOT$/apps/web/public/sw.js",
+        "$TURBO_ROOT$/apps/web/curated-collections.json",
+        "$TURBO_ROOT$/apps/*/src/**",
+        "$TURBO_ROOT$/docs/adr/**",
+        "$TURBO_ROOT$/docs/ops/**",
+        "$TURBO_ROOT$/docs/specs/**",
+        "$TURBO_ROOT$/packages/*/package.json",
+        "$TURBO_ROOT$/packages/*/src/**"
+      ]
+    },
+    "test": {
+      "inputs": [
+        "$TURBO_EXTENDS$",
+        "$TURBO_ROOT$/.agents/skill-lock.json",
+        "$TURBO_ROOT$/.agents/skills/yagram/SKILL.md",
+        "$TURBO_ROOT$/README.md",
+        "$TURBO_ROOT$/apps/*/package.json",
+        "$TURBO_ROOT$/apps/web/next.config.ts",
+        "$TURBO_ROOT$/apps/web/public/sw.js",
+        "$TURBO_ROOT$/apps/web/curated-collections.json",
+        "$TURBO_ROOT$/apps/*/src/**",
+        "$TURBO_ROOT$/docs/adr/**",
+        "$TURBO_ROOT$/docs/ops/**",
+        "$TURBO_ROOT$/docs/specs/**",
+        "$TURBO_ROOT$/packages/*/package.json",
+        "$TURBO_ROOT$/packages/*/src/**"
+      ]
+    }
+  }
+}

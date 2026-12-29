@@ -1,0 +1,16 @@
+.main {
+  display: grid;
+  gap: 16px;
+  max-width: var(--ds-frame-max-inline-size);
+  margin: 0 auto;
+  padding: 64px var(--ds-page-padding-inline);
+}
+
+.title {
+  font: var(--ds-text-heading);
+}
+
+.text {
+  margin: 0;
+  color: var(--ds-text-muted);
+}

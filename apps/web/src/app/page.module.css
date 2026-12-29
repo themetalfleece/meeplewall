@@ -1,0 +1,26 @@
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+  max-width: var(--ds-frame-max-inline-size);
+  margin: 0 auto;
+  padding: 40px var(--ds-page-padding-inline) 80px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  max-width: 720px;
+}
+
+/* A large text size grows it only as far as its longest word still fits a phone's line. */
+.title {
+  font-size: clamp(min(2rem, 13vw), 5vw, 3.25rem);
+}
+
+.lede {
+  margin: 0;
+  color: var(--ds-text-muted);
+  font-size: 1.1rem;
+}

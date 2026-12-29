@@ -1,0 +1,32 @@
+/*
+ * The app's element styles, on top of the tokens and the reset in
+ * `@meeplewall/ui/Theme/registry.css`, which the root layout imports first.
+ */
+html,
+body {
+  min-height: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* The reset gives headings the body's font; the app's take the display face. */
+h1,
+h2,
+h3 {
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-font-weight-display);
+  line-height: var(--ds-line-height-tight);
+  letter-spacing: var(--ds-tracking-title);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+  outline-offset: var(--ds-focus-ring-offset);
+}

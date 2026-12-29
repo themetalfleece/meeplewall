@@ -1,0 +1,6 @@
+/* The frame the collection and an open game share; it widens while a game is open (`CollectionSplit`). */
+.main {
+  max-width: var(--ds-frame-max-inline-size);
+  margin: 0 auto;
+  padding: 24px var(--ds-page-padding-inline) 80px;
+}

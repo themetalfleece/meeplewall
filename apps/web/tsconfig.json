@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "declaration": false,
+    "declarationMap": false,
+    "incremental": true,
+    "jsx": "react-jsx",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "#curated-collections": ["./curated-collections.json"]
+    },
+    "plugins": [{ "name": "next" }],
+    "sourceMap": false,
+    "types": ["node"]
+  },
+  "exclude": ["node_modules", ".next"],
+  "extends": "@meeplewall/config/tsconfig.base.json",
+  "include": [
+    "src",
+    "e2e",
+    "next.config.ts",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "playwright.firefox.config.ts",
+    ".next/types/**/*.ts"
+  ]
+}

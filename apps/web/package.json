@@ -1,0 +1,49 @@
+{
+  "name": "@meeplewall/web",
+  "description": "The Next.js site: pages, API routes, the collection browser and the box stage. The only app a user's browser runs, with the packages it uses. `src/lib` is sorted by subject: collection, game, sync, live, navigation, security, seo, server, errors, display, config and Next.js itself.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node .next/standalone/apps/web/server.js",
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:firefox": "playwright test --config playwright.firefox.config.ts"
+  },
+  "dependencies": {
+    "@meeplewall/collection-sync": "workspace:*",
+    "@meeplewall/db": "workspace:*",
+    "@meeplewall/error-report": "workspace:*",
+    "@meeplewall/live-updates": "workspace:*",
+    "@meeplewall/renderer": "workspace:*",
+    "@meeplewall/storage": "workspace:*",
+    "@meeplewall/ui": "workspace:*",
+    "@sentry/browser": "catalog:",
+    "@sentry/nextjs": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "clsx": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "catalog:dev",
+    "@meeplewall/config": "workspace:*",
+    "@playwright/test": "catalog:dev",
+    "@testing-library/dom": "catalog:dev",
+    "@testing-library/user-event": "catalog:dev",
+    "@types/node": "catalog:dev",
+    "@types/react": "catalog:dev",
+    "@types/react-dom": "catalog:dev",
+    "babel-plugin-react-compiler": "catalog:dev",
+    "jsdom": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "agentGuidance": false,
+  "futureFlags": {
+    "affectedUsingTaskInputs": true
+  },
+  "globalDependencies": [
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "tsconfig.base.json",
+    "tsconfig.json",
+    "biome.jsonc",
+    "lint/**",
+    "flags.config.ts",
+    ".nvmrc",
+    "package.json",
+    ".npmrc",
+    ".github/actions/setup-pnpm/action.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/ci-app.yml",
+    ".agents/scripts/turbo-affected.mts"
+  ],
+  "tasks": {
+    "lint": {
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/test-setup/**"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/test-setup/**"],
+      "outputs": [],
+      "env": ["TEST_DATABASE_URL"]
+    },
+    "transit": {
+      "dependsOn": ["^transit"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.test.*",
+        "!**/vitest.config.*",
+        "!**/vitest.*.config.*",
+        "!**/vitest.setup.*",
+        "!**/*.md"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/test-setup/**"],
+      "outputs": []
+    }
+  },
+  "ui": "stream"
+}

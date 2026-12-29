@@ -1,0 +1,77 @@
+name: "CI: Repo"
+
+# Template. The script names below are the root `package.json` scripts that
+# cover what turbo cannot reach: the repo root is not a workspace package.
+#
+# Called by ci.yml on every run: checks that belong to no single app.
+# No `concurrency`: it would resolve to the caller's group.
+on:
+  workflow_call:
+    inputs:
+      audit-base:
+        description: The commit the security gate compares with, or empty to skip the gate.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Format, Docs & Scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: ./.github/actions/setup-pnpm
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Validate agent docs
+        run: pnpm validate:agents
+
+      - name: Check cited test titles
+        run: pnpm validate:proofs
+
+      - name: Type check scripts
+        run: pnpm typecheck:scripts
+
+      - name: Test scripts
+        run: pnpm test:scripts
+
+  # Fails only on critical or high advisories the change adds over `audit-base`.
+  # security-audit.yml reports the standing list.
+  security:
+    name: Security Audit
+    if: inputs.audit-base != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          # Full history: a merge group's base is any number of commits back.
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # `pnpm audit` reads the lockfile, so there is no install step.
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check for new advisories
+        env:
+          BASE: ${{ inputs.audit-base }}
+        run: node .agents/scripts/security-audit.mts --base "$BASE"

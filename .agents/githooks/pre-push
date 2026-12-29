@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Pre-push hook: the pre-push checks, mirroring the CI checks (format:check,
+# lint, typecheck, validate). Here and not in pre-commit, so the heavy
+# repo-wide checks run once per push instead of once per commit. Where lint and
+# typecheck route through Turborepo they are cached, so a push with no relevant
+# changes is near-instant.
+#
+# Each step is a root `package.json` script, so the hook holds no logic of its
+# own: change what a step does there, and CI and the hook change together.
+#
+# A project runs the hooks in place, from the installed agents tree, and
+# activates them from the root `prepare` npm script:
+#     git config core.hooksPath .agents/githooks
+#
+# Skip in an emergency with `git push --no-verify`.
+set -euo pipefail
+
+run_step() {
+  local label=$1
+  shift
+  printf '▶ pre-push: %s\n' "$label"
+  if ! "$@"; then
+    printf '\n✗ pre-push failed at: %s\n' "$label" >&2
+    printf '  Re-run that step locally to see the full output, then re-push.\n' >&2
+    printf '  Bypass for emergencies only: git push --no-verify\n' >&2
+    exit 1
+  fi
+}
+
+run_step "format:check" pnpm -s format:check
+run_step "lint" pnpm -s lint
+run_step "typecheck" pnpm -s typecheck
+run_step "validate" pnpm -s validate
+
+printf '\n✓ pre-push checks passed\n'

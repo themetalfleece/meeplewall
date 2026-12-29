@@ -1,0 +1,1 @@
+../../.agents/wrappers/claude/agents/app-inspector.md

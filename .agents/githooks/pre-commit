@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Pre-commit hook: format the staged files with Biome, imports and JSON keys
+# sorted as `pnpm format` does, then re-stage only the ones it changed. Small on
+# purpose (just git + pnpm, no lint-staged dependency) so it's obvious what
+# runs. The pre-push checks (format:check, lint, typecheck, validate) run on `git push` via the
+# pre-push hook beside this one, and again in CI.
+#
+# Partially-staged files (both staged and unstaged changes) are skipped
+# entirely: re-adding them would stage hunks the author deliberately left out
+# (e.g. an unstaged secret line). They just aren't auto-formatted here; the
+# pre-push checks and CI still check formatting.
+#
+# Lint is deliberately NOT run here, to keep the hook fast. The pre-push hook
+# runs it over everything.
+#
+# A project runs the hooks in place, from the installed agents tree, and
+# activates them from the root `prepare` npm script:
+#     git config core.hooksPath .agents/githooks
+set -euo pipefail
+
+# Files with staged changes (Added/Copied/Modified/Renamed), NUL-delimited so
+# paths with spaces survive.
+staged=()
+while IFS= read -r -d '' file; do
+  staged+=("$file")
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+if [ "${#staged[@]}" -eq 0 ]; then
+  exit 0
+fi
+
+# Files that ALSO have unstaged changes, i.e. only partially staged.
+unstaged=()
+while IFS= read -r -d '' file; do
+  unstaged+=("$file")
+done < <(git diff --name-only --diff-filter=ACMR -z)
+
+# Keep only fully-staged files (staged and not also unstaged), so we never
+# touch a file the author staged partially.
+candidates=()
+for file in "${staged[@]}"; do
+  partial=false
+  if [ "${#unstaged[@]}" -gt 0 ]; then
+    for other in "${unstaged[@]}"; do
+      if [ "$file" = "$other" ]; then
+        partial=true
+        break
+      fi
+    done
+  fi
+  [ "$partial" = false ] && candidates+=("$file")
+done
+
+if [ "${#candidates[@]}" -eq 0 ]; then
+  exit 0
+fi
+
+# Format the fully-staged files. `biome check` without the linter also sorts
+# imports and JSON keys, which `biome format` leaves alone and `format:check`
+# reports. Biome skips the kinds it cannot format, and its own ignore settings
+# still apply. `pnpm -s` keeps pnpm's output off stdout.
+pnpm -s exec biome check --write --linter-enabled=false --files-ignore-unknown=true --no-errors-on-unmatched "${candidates[@]}" >/dev/null
+
+# Re-stage only the ones the formatter changed. Before it ran, none of them
+# differed from the index, so any that differ now were reformatted.
+reformatted=()
+while IFS= read -r -d '' file; do
+  reformatted+=("$file")
+done < <(git diff --name-only -z -- "${candidates[@]}")
+
+if [ "${#reformatted[@]}" -eq 0 ]; then
+  exit 0
+fi
+
+git add -- "${reformatted[@]}"

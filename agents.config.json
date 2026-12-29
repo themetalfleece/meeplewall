@@ -1,0 +1,74 @@
+{
+  "budgets": {
+    "nestedBytes": 3072,
+    "rootBytes": 8192
+  },
+  "catalogueRoots": ["packages"],
+  "claudeLinks": true,
+  "docRoots": ["docs"],
+  "ignoreDirs": ["dist", "build", "out", "coverage", ".next", "node_modules"],
+  "packageCatalogues": [
+    {
+      "heading": "@meeplewall/boardgamegeek",
+      "package": "packages/boardgamegeek",
+      "skill": "shared-libraries"
+    },
+    {
+      "heading": "@meeplewall/collection-sync",
+      "package": "packages/collection-sync",
+      "skill": "shared-libraries"
+    },
+    {
+      "heading": "@meeplewall/config",
+      "package": "packages/config",
+      "skill": "shared-libraries"
+    },
+    {
+      "heading": "@meeplewall/db",
+      "package": "packages/db",
+      "skill": "shared-libraries"
+    },
+    {
+      "heading": "@meeplewall/error-report",
+      "package": "packages/error-report",
+      "skill": "shared-libraries"
+    },
+    {
+      "heading": "@meeplewall/image-pipeline",
+      "package": "packages/image-pipeline",
+      "skill": "shared-libraries"
+    },
+    {
+      "heading": "@meeplewall/jobs",
+      "package": "packages/jobs",
+      "skill": "shared-libraries"
+    },
+    {
+      "heading": "@meeplewall/live-updates",
+      "package": "packages/live-updates",
+      "skill": "shared-libraries"
+    },
+    {
+      "heading": "@meeplewall/renderer",
+      "package": "packages/renderer",
+      "skill": "shared-libraries"
+    },
+    {
+      "heading": "@meeplewall/storage",
+      "package": "packages/storage",
+      "skill": "shared-libraries"
+    },
+    {
+      "heading": "@meeplewall/ui",
+      "package": "packages/ui",
+      "skill": "shared-libraries"
+    },
+    {
+      "heading": "@meeplewall/worker-runtime",
+      "package": "packages/worker-runtime",
+      "skill": "shared-libraries"
+    }
+  ],
+  "tableOfContents": "AGENTS.md",
+  "unusedSkills": []
+}

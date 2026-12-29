@@ -1,0 +1,4 @@
+# Paid skills, installed per checkout by scripts/emil-skills.mts. They are licensed
+# to the person who bought them, so they are never committed.
+emil-*
+.emil-staging

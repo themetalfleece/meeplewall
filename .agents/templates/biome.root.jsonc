@@ -1,0 +1,340 @@
+// Template: the root Biome config. Biome formats and lints everything: there
+// is no ESLint and no Prettier. Copy to the project root as `biome.jsonc` (it is named otherwise here so Biome does not load it from the templates directory),
+// replace `@scope` with the project's package scope, and fill the lists marked
+// "project list". A workspace package needs no config of its own; a package
+// with different rules gets a block under `overrides`.
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "ignoreUnknown": true,
+    // The agents tree keeps its upstream's format and carries a root Biome
+    // config of its own, which Biome refuses to load beside this one. Keep
+    // these exclusions: the plugins below still load from the tree.
+    "includes": ["**", "!.agents", "!.claude", "!.cursor"]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 80 },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "es5",
+      "arrowParentheses": "always"
+    }
+  },
+  "markdown": {
+    // Without frontmatter parsing the formatter rewrites a skill's YAML header.
+    "parser": { "frontmatter": true, "gfm": true },
+    "formatter": { "enabled": true }
+  },
+  "yaml": { "formatter": { "enabled": true } },
+  "assist": {
+    "actions": {
+      "source": {
+        // Import order belongs to the tool. Never hand-order, never raise it in
+        // review.
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              ["react", "react/**", "react-dom", "react-dom/**"],
+              ["next", "next/**"],
+              [":NODE:", ":PACKAGE:"],
+              [":ALIAS:", ":PATH:"],
+              "**/*.css"
+            ]
+          }
+        },
+        "useSortedKeys": "off"
+      }
+    }
+  },
+  // Rules Biome has no built-in for. Each file says what it bans and why.
+  "plugins": [
+    "./lint/plugins/no-switch.grit",
+    "./lint/plugins/no-conditional-spread.grit",
+    "./lint/plugins/no-chained-nullish.grit",
+    "./lint/plugins/no-underscore-members.grit",
+    "./lint/plugins/no-layout-props.grit",
+    "./lint/plugins/no-icon-color-prop.grit",
+    "./lint/plugins/object-params.grit"
+  ],
+  "linter": {
+    "domains": { "react": "recommended", "next": "recommended" },
+    "rules": {
+      "preset": "recommended",
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noUnusedImports": "error",
+        "useExhaustiveDependencies": "error",
+        "useHookAtTopLevel": "error"
+      },
+      "performance": {
+        // A named handler over an inline function in a JSX attribute. This is
+        // the project's style, not a performance fix: the React Compiler
+        // memoises inline functions too.
+        "noJsxPropsBind": "error",
+        "noBarrelFile": "error"
+      },
+      "suspicious": {
+        "noConsole": "error",
+        // An export marked @deprecated. Overloads, parameters and options
+        // marked @deprecated are past what Biome sees: see typescript-style.
+        "noDeprecatedImports": "error"
+      },
+      "style": {
+        "noNestedTernary": "error",
+        // Read env vars only in the app's config modules. Packages and features
+        // take settings from those modules. See the env-config skill.
+        "noProcessEnv": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "typebox/compile": "Use Value.Check and Value.Errors from typebox/value. The compiled path binds through a mutable singleton that a production bundle can leave undefined.",
+              "@scope/ui": "Import the specific component subpath, such as @scope/ui/molecules/Button. The bare specifier is not an entry point."
+            },
+            "patterns": [
+              {
+                "group": ["../..", "../../*", "../../**"],
+                "message": "No parent-relative imports two or more levels up. Use the @/... alias inside the app and @scope/<package> across packages."
+              },
+              {
+                "group": [
+                  "motion",
+                  "motion/**",
+                  "framer-motion",
+                  "framer-motion/**"
+                ],
+                "message": "Import { motion, AnimatePresence } from @scope/ui/Motion. The upstream entry bundles the whole feature set into this chunk, and nothing at runtime reports it."
+              },
+              {
+                "group": [
+                  "lucide-react",
+                  "lucide-react/**",
+                  "lucide",
+                  "lucide/**"
+                ],
+                "message": "Import icons from @scope/ui/Icon. A missing icon is added to the re-export list in the UI package's Icon module."
+              },
+              {
+                "group": ["@base-ui/**"],
+                "message": "Headless primitives are wrapped in @scope/ui. Use the ui component, or add a wrapper for the primitive there."
+              }
+              // Project list: one entry per heavy vendor SDK, banning it
+              // everywhere but the package that owns it. See the sdk-islands
+              // skill.
+            ]
+          }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      // Types live in the sibling `.types.ts`, never in a component or hooks
+      // file. See the typescript-style skill.
+      "includes": ["**/*.component.tsx", "**/*.hooks.ts"],
+      "plugins": ["./lint/plugins/types-in-types-file.grit"]
+    },
+    {
+      // JSON key order belongs to the tool too, so diffs in config stay
+      // deterministic. Only JSON: sorting the keys of objects in code would
+      // reorder them against their meaning. Three files are left out for the
+      // same reason: the order of the conditions in a manifest's `exports`
+      // decides which one resolves, and this file and the Renovate config read
+      // best as written, with comments that refer to their order.
+      "includes": [
+        "**/*.json",
+        "**/*.jsonc",
+        "!**/package.json",
+        "!**/biome.jsonc",
+        "!**/renovate.jsonc"
+      ],
+      "assist": { "actions": { "source": { "useSortedKeys": "on" } } }
+    },
+    {
+      // The files allowed to read `process.env`: the app's config modules, its
+      // build config and its scripts.
+      "includes": ["apps/*/config/**", "**/*.config.{ts,mts}", "**/scripts/**"],
+      "linter": { "rules": { "style": { "noProcessEnv": "off" } } }
+    },
+    {
+      // Server code calls an upstream through the project's fetch wrapper with
+      // its deadline signal, so a timeout becomes a typed upstream error and
+      // not an internal one that pages. See the server-reads and logging skills.
+      "includes": [
+        "apps/*/app/api/**",
+        "apps/*/lib/server/**",
+        "packages/*/src/server/**",
+        "features/*/src/lib/reads/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Call an upstream through the project's upstream fetch wrapper with its deadline signal."
+                }
+              }
+            }
+          },
+          "nursery": {
+            "noJsRestrictedProperties": {
+              "level": "error",
+              "options": {
+                "entries": [
+                  {
+                    "object": "AbortSignal",
+                    "property": "timeout",
+                    "message": "Use the project's deadline signal, which rejects with a typed error."
+                  },
+                  {
+                    "object": "AbortSignal",
+                    "property": "any",
+                    "message": "Use the project's deadline signal, which rejects with a typed error."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // Core runs in server code, scripts and non-React packages, and every
+      // other package depends on it. An override's options for a rule replace
+      // the base options whole, so each block here restates the bans that
+      // still hold in it.
+      "includes": ["packages/core/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "typebox/compile": "Use Value.Check and Value.Errors from typebox/value."
+                },
+                "patterns": [
+                  {
+                    "group": ["../..", "../../*", "../../**"],
+                    "message": "No parent-relative imports two or more levels up."
+                  },
+                  {
+                    "group": [
+                      "react",
+                      "react/**",
+                      "react-dom",
+                      "react-dom/**",
+                      "next",
+                      "next/**"
+                    ],
+                    "message": "Core is framework-free. A hook, a component or a Next helper goes in @scope/react."
+                  },
+                  {
+                    // Project list: add the SDK packages.
+                    "group": [
+                      "@scope/react",
+                      "@scope/react/**",
+                      "@scope/ui",
+                      "@scope/ui/**"
+                    ],
+                    "message": "These packages depend on core, so importing one back is a cycle."
+                  }
+                  // Project list: the same vendor SDK bans as the base rule.
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // Generic hooks and Next helpers: core is the only package below them.
+      "includes": ["packages/react/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "typebox/compile": "Use Value.Check and Value.Errors from typebox/value."
+                },
+                "patterns": [
+                  {
+                    "group": ["../..", "../../*", "../../**"],
+                    "message": "No parent-relative imports two or more levels up."
+                  },
+                  {
+                    "group": [
+                      "@scope/**",
+                      "!@scope/core",
+                      "!@scope/core/**",
+                      "!@scope/react",
+                      "!@scope/react/**"
+                    ],
+                    "message": "@scope/react depends on @scope/core only. A hook that needs ui, an SDK package or a feature belongs there."
+                  },
+                  {
+                    "group": [
+                      "motion",
+                      "motion/**",
+                      "framer-motion",
+                      "framer-motion/**",
+                      "lucide-react",
+                      "lucide-react/**",
+                      "@base-ui/**"
+                    ],
+                    "message": "Interface libraries belong to @scope/ui."
+                  }
+                  // Project list: the same vendor SDK bans as the base rule.
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // The UI package wraps what everything else is banned from importing:
+      // motion, the icon library and the headless primitives.
+      "includes": ["packages/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "typebox/compile": "Use Value.Check and Value.Errors from typebox/value."
+                },
+                "patterns": [
+                  {
+                    "group": ["../..", "../../*", "../../**"],
+                    "message": "No parent-relative imports two or more levels up."
+                  }
+                  // Project list: the same vendor SDK bans as the base rule.
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // The one file that re-exports: the list of icons the project uses, each
+      // by name, so a bundler still drops the rest.
+      "includes": ["packages/ui/src/Icon/Icon.ts"],
+      "linter": { "rules": { "performance": { "noBarrelFile": "off" } } }
+    },
+    {
+      // Tests and scripts may log.
+      "includes": ["**/*.test.{ts,tsx,mts}", "**/scripts/**", "**/e2e/**"],
+      "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "note": "Provenance for skills forked from an upstream source. A fork is edited to fit, so it never tracks upstream automatically. These fields are what makes an upgrade diffable: re-read the source at a newer ref and decide what to carry over. sourceRef is the upstream commit. Where a skill reached us through an intermediate collection, viaRepo, viaRef and viaPath record that hop. An entry may cover one section of a skill; its changes list says which.",
+  "skills": {
+    "ci-workflows": {
+      "changes": [
+        "Only the section \"This is not the Turborepo you know\" is adapted, as a paraphrase; the rest of the skill is ours.",
+        "Points at node_modules/turbo/docs/README.md directly instead of resolving the package path.",
+        "Added the rule to keep agentGuidance: false so turbo does not re-append the block to the budgeted root AGENTS.md."
+      ],
+      "forkedAt": "2026-10-14",
+      "license": "MIT",
+      "source": "vercel/turborepo",
+      "sourcePath": "crates/turborepo-cli/src/cli/agent_guidance.rs",
+      "sourceRef": "ad820cb88d679fbad62f2a0d78f00c32fe948124",
+      "sourceRefRepo": "https://github.com/vercel/turborepo",
+      "sourceUrl": "https://github.com/vercel/turborepo"
+    },
+    "find-docs": {
+      "changes": [
+        "Added local-docs-first precedence. The installed copy in node_modules wins over Context7, which matters most for Next, where node_modules/next/dist/docs is the exact installed version.",
+        "Added the rule that an SDK capability is verified in the published bundle, not from documentation alone.",
+        "Kept the three-call cap, the quota handling and the never-silently-fall-back rule.",
+        "Kept, reworded, the sandbox network-failure note that the intermediate copy added on top of upstream.",
+        "Dropped the result-field list, the selection procedure, the authentication section and the global-install option.",
+        "Reviewed against upstream on 2026-12-26. Took the check that the programs run live outside the repository, the package-manager fallback in place of npx, the limit on running outside the sandbox, and --tag for a version. Not taken: --language, and the Windows equivalents of the path check."
+      ],
+      "copyright": "Copyright (c) Upstash, Inc. (MIT)",
+      "forkedAt": "2026-12-26",
+      "license": "MIT",
+      "source": "upstash/context7",
+      "sourcePath": "skills/find-docs/SKILL.md",
+      "sourceRef": "d7181a53aeea8baa95cbc087c253d6a129577c05",
+      "sourceRefRepo": "https://github.com/upstash/context7",
+      "sourceUrl": "https://github.com/upstash/context7",
+      "viaPath": "skills/find-docs/SKILL.md",
+      "viaRef": "0417d27891a93f119cd96eb4f64af6c27f38c2d6",
+      "viaRepo": "https://github.com/razgraf/dot-agents-shared"
+    },
+    "nextjs": {
+      "changes": [
+        "Only the section \"This is not the Next.js you know\" is adapted; the rest of the skill is ours.",
+        "Reworded the vendor block slightly and added why the installed docs beat published ones.",
+        "Added the rule to keep agentRules: false so next dev does not re-append the block to AGENTS.md.",
+        "Reviewed against upstream on 2026-12-26: only the note on committing the generated block and the feedback block changed, and neither is carried here."
+      ],
+      "forkedAt": "2026-12-26",
+      "license": "MIT",
+      "source": "vercel/next.js",
+      "sourcePath": "packages/next/src/server/lib/generate-agent-files.ts",
+      "sourceRef": "efabcc9ffb1764a0cdedacb2b45a48f2df721fcb",
+      "sourceRefRepo": "https://github.com/vercel/next.js",
+      "sourceUrl": "https://github.com/vercel/next.js"
+    },
+    "react-performance": {
+      "changes": [
+        "Cut 57 upstream rules to the 17 that apply to a Next.js App Router stack. Dropped the js-* micro-optimisation category and the SWR rules.",
+        "Added a precedence section: with the React Compiler on, manual memoisation advice is inverted.",
+        "Rewrote every kept rule with our own examples and cross-references.",
+        "Merged rendering-hydration-no-flicker and rendering-hydration-suppress-warning into rendering-hydration.",
+        "Added our own rule: no inline functions in JSX.",
+        "Reviewed against upstream on 2026-11-21. Added rerender-no-inline-components as a rule file, and four upstream rules as sections of existing files: the cheap condition before an await, dependent reads chained per item, literal dynamic paths, and package-import optimisation for third-party barrels. The upstream rule on shared server module state went to the nextjs skill. Not taken: rerender-use-deferred-value and rerender-split-combined-hooks, which rely on manual memoisation, and server-hoist-static-io, which conflicts with env-config and the globalThis singleton rule.",
+        "Reviewed against upstream on 2026-12-26: no rule changed, only the name of the compiled guide."
+      ],
+      "forkedAt": "2026-12-26",
+      "license": "MIT",
+      "source": "vercel-labs/agent-skills",
+      "sourcePath": "skills/react-best-practices",
+      "sourceRef": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "sourceRefRepo": "https://github.com/vercel-labs/agent-skills",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "viaPath": "skills/vercel-react-best-practices",
+      "viaRef": "0417d27891a93f119cd96eb4f64af6c27f38c2d6",
+      "viaRepo": "https://github.com/razgraf/dot-agents-shared"
+    },
+    "writing-style": {
+      "changes": [
+        "Scoped to code comments as well as prose.",
+        "Merged with our own comment rules: what and why only, no framework explainers, no history narration, no process references.",
+        "Added an exception to the abstract-metaphor rule for terms a repo uses as names.",
+        "Added a section on keeping skills and docs short: the rule and its reason, no code walkthroughs or copied config values.",
+        "Dropped the name-dropping pattern, the first-person and let-some-mess-in voice advice, and the numbered list.",
+        "Reviewed against upstream on 2026-11-21. Added the rule against figurative language and the rule for whole sentences. Kept the voice section and the longer word lists, which upstream removed."
+      ],
+      "copyright": "Copyright (c) Lauren Tan (pstack/LICENSE, MIT)",
+      "forkedAt": "2026-11-21",
+      "license": "MIT",
+      "source": "cursor/plugins",
+      "sourcePath": "pstack/skills/unslop/SKILL.md",
+      "sourceRef": "2f87c854fe3e2fcda44ca86b46ede35aad3c46b7",
+      "sourceRefRepo": "https://github.com/cursor/plugins",
+      "sourceUrl": "https://github.com/cursor/plugins",
+      "viaPath": "skills/unslop/SKILL.md",
+      "viaRef": "0417d27891a93f119cd96eb4f64af6c27f38c2d6",
+      "viaRepo": "https://github.com/razgraf/dot-agents-shared"
+    },
+    "agent-intake": {
+      "changes": [
+        "Only the section \"Rounds\" and the rule that facts are the agent's to find are adapted from grilling; the sweep, the lenses, the ask-or-state split, the decision record and the challenge are ours.",
+        "Runs on every implementation task as a workflow step instead of on a trigger phrase.",
+        "Added stated defaults beside the questions, so a decision an existing pattern settles is shown and not asked.",
+        "Replaced the emoji question format with plain numbered text."
+      ],
+      "forkedAt": "2026-11-21",
+      "license": "MIT",
+      "source": "mattpocock/skills",
+      "sourcePath": "skills/productivity/grilling/SKILL.md",
+      "sourceRef": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "sourceRefRepo": "https://github.com/mattpocock/skills",
+      "sourceUrl": "https://github.com/mattpocock/skills"
+    },
+    "agent-review-lenses": {
+      "changes": [
+        "Only rules/worst-case.md is adapted; the other lenses and the skill around them are ours.",
+        "Kept the five techniques, shortened. Moved concurrent mutation to the server-concurrency lens.",
+        "Replaced the numeric confidence anchors with the materiality bar from agent-code-review: every step of a scenario must be found in the code.",
+        "Replaced the JSON output with the agent-code-review findings format.",
+        "Dropped the large-diff recovery section and the references to the plugin's other reviewer personas."
+      ],
+      "forkedAt": "2026-11-21",
+      "license": "MIT",
+      "source": "EveryInc/compound-engineering-plugin",
+      "sourcePath": "skills/ce-code-review/references/personas/adversarial-reviewer.md",
+      "sourceRef": "72ef35e5edc920b527d940505024df76becdee7d",
+      "sourceRefRepo": "https://github.com/EveryInc/compound-engineering-plugin",
+      "sourceUrl": "https://github.com/EveryInc/compound-engineering-plugin"
+    },
+    "security": {
+      "changes": [
+        "Condensed about thirty rules into four rule files by what a change must prove: access-control, data-exposure, untrusted-input, abuse-limits.",
+        "Added rules/endpoint-proof.md, the per-entry-point table, which is ours.",
+        "Added the project SECURITY_MODEL.md and the rule to scope queries through the helper it names; both are ours.",
+        "Raised rate limiting from a should to a required cell for the kinds of entry point listed.",
+        "Dropped the deployment, supply-chain, header, CSP and session-lifetime rules, the operating modes, the detection greps and the source list.",
+        "Replaced version-pinned statements about framework behaviour with a pointer to the installed docs."
+      ],
+      "forkedAt": "2026-11-21",
+      "license": "Apache-2.0",
+      "source": "openai/skills",
+      "sourcePath": "skills/.curated/security-best-practices/references/javascript-typescript-nextjs-web-server-security.md",
+      "sourceRef": "5c8f1e26803bcfaffeceef1e7accbcf7e388417a",
+      "sourceRefRepo": "https://github.com/openai/skills",
+      "sourceUrl": "https://github.com/openai/skills"
+    },
+    "ui-design": {
+      "changes": [
+        "Split the work into a screen inside an existing product and a new direction; upstream assumes a new direction every time.",
+        "Added the rule that a direction is expressed through design tokens and never through per-component overrides.",
+        "Added the States section and the product-screen guidance on motion and tabular figures.",
+        "Kept the subject-first approach, the design plan, the list of generated defaults, the motion and copy guidance and the restraint section, shortened.",
+        "Dropped the design-studio role framing, the hero guidance for marketing pages, the CSS specificity note and the hex values in the defaults list.",
+        "Pointed implementation at ui-primitives, copy at writing-style and the rendered critique at agent-app-check and ui-review.",
+        "Added \"One brand, owned by the UI package\" and \"Composition\": the brand chain from record to tokens to components, and layout principles (one frame, width by content, hierarchy, alignment, proximity, type steps, colour meaning, balance, consistency).",
+        "Added \"Choosing a direction\": options when the user wants them, the pick recorded in the brand record, later corrections written as rules. The list of generated defaults is in ui-review and the motion guidance in ui-emil."
+      ],
+      "forkedAt": "2026-11-21",
+      "license": "Apache-2.0",
+      "source": "anthropics/skills",
+      "sourcePath": "skills/frontend-design/SKILL.md",
+      "sourceRef": "41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f",
+      "sourceRefRepo": "https://github.com/anthropics/skills",
+      "sourceUrl": "https://github.com/anthropics/skills"
+    },
+    "ui-review": {
+      "changes": [
+        "Only the section \"Check in the code\" is adapted from this source. The rendered-page checks and the reporting rules are ours.",
+        "Rewrote the rules without Tailwind class names, since the project styles with CSS Modules and tokens.",
+        "Dropped curly quotes and Title Case, which conflict with writing-style, and the content and copy rules that ui-design and writing-style already hold.",
+        "Dropped the library suggestions, the preconnect and font-preload rules, the video-over-GIF rules and the terse output format.",
+        "Added contrast, focus trapping in dialogs and the double-submit pointer.",
+        "rules/design-tells.md is adapted from a second source, nutlope/hallmark (https://github.com/nutlope/hallmark) at 04977e15f3dfd6ee4b74c887dac3eb52665d6c92, skills/hallmark/references/gates.md section 4 and parts of section 5, with the spent looks in references/direction.md. MIT, Copyright (c) 2026 Hallmark contributors. Each gate is reworded as a tell, where to find it and what to do instead. No script is taken.",
+        "The code leftovers and the two entries that are never allowed (invented facts, a control that reports what did not happen) are in SKILL.md, so they hold when Emil's paid unslop skill replaces the free list."
+      ],
+      "forkedAt": "2026-11-21",
+      "license": "MIT",
+      "source": "vercel-labs/web-interface-guidelines",
+      "sourcePath": "command.md",
+      "sourceRef": "4ecfb9fb8d1d3b7009674869b3aaee2f904042e1",
+      "sourceRefRepo": "https://github.com/vercel-labs/web-interface-guidelines",
+      "sourceUrl": "https://github.com/vercel-labs/web-interface-guidelines"
+    },
+    "debugging": {
+      "changes": [
+        "Kept the six phases and the rule that no hypothesis comes before a red-capable check, shortened.",
+        "Dropped the human-in-the-loop script template and the glossary and ADR references.",
+        "Added the exemption for a bug with an obvious cause and the rule to fix the cause and say so when only the symptom is guarded.",
+        "Pointed the regression test at testing and the finish at agent-task-workflow, where the cause is written down instead of in a commit message."
+      ],
+      "forkedAt": "2026-11-21",
+      "license": "MIT",
+      "source": "mattpocock/skills",
+      "sourcePath": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "sourceRef": "f3fc5632f401156837ee3872f14fe33ccf1024ea",
+      "sourceRefRepo": "https://github.com/mattpocock/skills",
+      "sourceUrl": "https://github.com/mattpocock/skills"
+    },
+    "agent-app-check": {
+      "changes": [
+        "Kept the two views of a running app, the checks after an edit and the gotchas that are not tied to one tool.",
+        "Replaced the hard requirement on agent-browser with whichever browser tool the session has, and the version floors with a fallback when /_next/mcp is absent.",
+        "Dropped the agent-browser session commands, the tool reference table and the feedback-reporting section.",
+        "Added the interface checks through ui-review, the nearby-screens check, the sign-in rule and the rule that an unrun check is reported as not run."
+      ],
+      "forkedAt": "2026-11-21",
+      "license": "MIT",
+      "source": "vercel/next.js",
+      "sourcePath": "skills/next-dev-loop/SKILL.md",
+      "sourceRef": "efabcc9ffb1764a0cdedacb2b45a48f2df721fcb",
+      "sourceRefRepo": "https://github.com/vercel/next.js",
+      "sourceUrl": "https://github.com/vercel/next.js"
+    },
+    "seo": {
+      "changes": [
+        "Only the three classes of AI crawler and the Lighthouse audit step are adapted; the indexability triage, the per-page list, the status-code and URL rules and the intake questions are ours.",
+        "Left out crawler user-agent names, which change; the skill points at each vendor's own documentation.",
+        "Added the Next.js streamed-metadata check, the shallow-merge note and the rule against promising ranking effects.",
+        "Dropped FAQ from the structured-data examples, which upstream still shows."
+      ],
+      "forkedAt": "2026-11-21",
+      "license": "MIT",
+      "source": "addyosmani/web-quality-skills",
+      "sourcePath": "skills/seo/SKILL.md",
+      "sourceRef": "c6b06ad1285cd6b129b58455b2eec96ab6b67fa7",
+      "sourceRefRepo": "https://github.com/addyosmani/web-quality-skills",
+      "sourceUrl": "https://github.com/addyosmani/web-quality-skills"
+    },
+    "accessibility": {
+      "changes": [
+        "Only rules/wcag-checklist.md is adapted, as one line per criterion; the build guidance, the focus rules and the testing section are ours.",
+        "Corrected the large-text sizes to 24 and about 18.66 CSS pixels.",
+        "Left out AAA criteria and the removed 4.1.1.",
+        "Added the three-grade evidence reporting, an idea from AccessLint's methodology, in our words."
+      ],
+      "forkedAt": "2026-11-21",
+      "license": "MIT",
+      "source": "addyosmani/web-quality-skills",
+      "sourcePath": "skills/accessibility/references/WCAG.md",
+      "sourceRef": "c6b06ad1285cd6b129b58455b2eec96ab6b67fa7",
+      "sourceRefRepo": "https://github.com/addyosmani/web-quality-skills",
+      "sourceUrl": "https://github.com/addyosmani/web-quality-skills"
+    },
+    "performance": {
+      "changes": [
+        "Kept the field-before-lab evidence order, the median-of-three rule, the rule that missing field data is unknown, and the starter budgets, labelled as defaults.",
+        "Merged the metric breakdowns from the core-web-vitals skill into three short diagnosis paragraphs.",
+        "Added the per-route checklist, the split between public routes and product screens, and the intake questions.",
+        "Left out code samples, framework API names and tool commands; the skill points at the installed docs and the session's browser skills."
+      ],
+      "forkedAt": "2026-11-21",
+      "license": "MIT",
+      "source": "addyosmani/web-quality-skills",
+      "sourcePath": "skills/performance/SKILL.md",
+      "sourceRef": "c6b06ad1285cd6b129b58455b2eec96ab6b67fa7",
+      "sourceRefRepo": "https://github.com/addyosmani/web-quality-skills",
+      "sourceUrl": "https://github.com/addyosmani/web-quality-skills"
+    },
+    "privacy": {
+      "changes": [
+        "Kept the minimisation, purpose-limitation, transparency and third-party principles, as rules without the code samples.",
+        "Added the inventory, consent, people's requests, retention and proof sections, which are ours, written from regulator guidance.",
+        "Dropped the browser-API recommendations (PEPC, FedCM, CHIPS, differential privacy), which are choices for a project to make.",
+        "Stated that legal basis, regions and notices are the user's decisions and that the skill is not legal advice.",
+        "Reviewed against upstream on 2026-12-26: only a code sample changed, and no sample is carried here."
+      ],
+      "forkedAt": "2026-12-26",
+      "license": "Apache-2.0",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourcePath": "skills/modern-web-guidance/guides/privacy/privacy.md",
+      "sourceRef": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+      "sourceRefRepo": "https://github.com/GoogleChrome/modern-web-guidance",
+      "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance"
+    },
+    "agent-orchestration": {
+      "changes": [
+        "Adapted the map, the frontier, the task types and the fog from wayfinder, and the vertical-slice and expand-contract rules from to-tickets and the task graph from implement-spec in the same repository.",
+        "Stores the map and the tasks as markdown files under docs/agents/plan/ in the repository, with state and blocking edges in each file, instead of issues on a tracker.",
+        "Carries the plan through to building, where wayfinder stops at decisions: build tasks are grouped into milestones, each one branch and one review.",
+        "Replaced per-ticket worktrees merged by a subagent with one worktree per milestone that the user commits, because agents here never commit.",
+        "Dropped the one-ticket-per-session limit; the orchestrating session works the whole frontier and ends at milestone boundaries.",
+        "Decisions are asked in rounds with recommendations through agent-intake instead of the grilling and domain-modeling skills."
+      ],
+      "forkedAt": "2026-11-21",
+      "license": "MIT",
+      "source": "mattpocock/skills",
+      "sourcePath": "skills/engineering/wayfinder/SKILL.md",
+      "sourceRef": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "sourceRefRepo": "https://github.com/mattpocock/skills",
+      "sourceUrl": "https://github.com/mattpocock/skills"
+    },
+    "ui-emil": {
+      "changes": [
+        "One skill from the source's free set. SKILL.md is ours: it routes each job to one of the author's paid skills when the checkout has them and to the rules here when it does not, and lists the stack rules that win over both. The paid skills are named, never quoted or paraphrased.",
+        "motion-mechanics, hand-built-gestures: Merged and paraphrased from emil-design-eng, animate (with RECIPES), choreograph, review-animations (with STANDARDS), animation-performance, gestures, find-animation-opportunities, remove-animations, fix-layout-shift and the two cheatsheets; no text is copied.",
+        "motion-mechanics, hand-built-gestures: Reversed the default: every state change a user causes animates unless it is on the instant list. The source's frequency table and keyboard rule are kept as the limits.",
+        "motion-mechanics, hand-built-gestures: Mapped durations and curves to --ds-duration-* and --ds-ease-* tokens, with the source's ranges as bands and its cubic-bezier values as suggested token values.",
+        "motion-mechanics, hand-built-gestures: Fitted to this stack: CSS Modules, Base UI data-starting-style and --transform-origin, motion only through the UI package's Motion barrel, AnimatePresence for exits of non-Base-UI elements.",
+        "motion-mechanics, hand-built-gestures: Added theme-level tempo and character tokens, direction matching navigation, instant close for tooltips and dropdowns, and fixed position for global UI, as ideas from Meta's Astryx motion page (MIT, meta/astryx); no text or values taken.",
+        "motion-mechanics, hand-built-gestures: Reduced motion follows the accessibility skill: movement removed or replaced, never only shortened.",
+        "steady-layout, shift-causes: Adapted from skills/fix-layout-shift/SKILL.md and CATALOG.md, reworded as rules with reasons and fitted to this stack: the framework's image and font systems, CSS Modules, server rendering.",
+        "steady-layout, shift-causes: The cause catalogue is carried as tables in rules/shift-causes.md without the source's CSS snippets.",
+        "motion-mechanics: \"Interruptible at any moment\" and the interruption checks are adapted from skills/interrupt-ui/SKILL.md, reworded, without its scripted reply and output format.",
+        "steady-layout, shift-causes: The source's recording recipe is not taken (its scripts/shifts.cjs, which it has since removed, was never run). The rule describes what to measure, with the source's throttling values, and uses agent-app-check and the session's browser tool.",
+        "steady-layout, shift-causes: The CLS metric and its target stay in performance; the rule points there and restates no threshold.",
+        "steady-layout, shift-causes: Dropped: the scripted first reply, the phased whole-app audit, credential handling for the script, video output.",
+        "stress-testing, worst-case-values: Adapted from skills/break-ui/SKILL.md and CATALOG.md, reworded as rules with reasons.",
+        "stress-testing, worst-case-values: The catalogue's example values are carried as data in rules/worst-case-values.md. Added rows for currencies with no minor unit and with three decimals.",
+        "stress-testing, worst-case-values: The dev-only worst-case toggle is an option, not a requirement. Existing fixtures and seed data come first.",
+        "stress-testing, worst-case-values: Replaced 'report before fixing' with the tree's rule: fix what breaks on the screens the task touches, and ask only where a break is a product decision.",
+        "stress-testing, worst-case-values: Dropped: the persona and scripted first reply, the required report format, Tailwind class names.",
+        "The other rules: Adapted from emil-design-eng, apple-design, choreograph, gestures, animate, animation-vocabulary, find-animation-opportunities, improve-animations, mobile-native, pick-ui-library, ask-sonner, learn-taste, the README and the ui cheatsheet. Every rule is reworded with its reason; no code is copied.",
+        "The other rules: Baseline wins where the source conflicts: feedback on press but action on release; bounce is off by default; translucent materials must meet contrast and go solid under reduced transparency; hold-to-confirm needs a keyboard path; scroll reveals and pointer-tracking decoration are marketing only.",
+        "The other rules: pick-ui-library is carried as judgement, ask-sonner as library-independent toast rules, and learn-taste writes to the brand record and reads no session transcripts.",
+        "interface-options is written from the approach of the source's prototype skill, without its picker component.",
+        "Dropped: every scripted first reply and output format, review formats, code recipes, animate-expo, write-swift, ask-emil and PICKER."
+      ],
+      "copyright": "Copyright (c) 2026 Emil Kowalski (MIT)",
+      "forkedAt": "2026-12-26",
+      "license": "MIT",
+      "source": "emilkowalski/skills",
+      "sourcePath": "skills/emil-design-eng/SKILL.md",
+      "sourceRef": "afa942f602af8fdd8f3bb4cd7fc984847f3975d3",
+      "sourceRefRepo": "https://github.com/emilkowalski/skills",
+      "sourceUrl": "https://github.com/emilkowalski/skills"
+    },
+    "yagram": {
+      "changes": [
+        "None. `pnpm exec yagram skill .`, run in docs/system-map, writes it from the installed package, and it is never edited here."
+      ],
+      "forkedAt": "2026-12-25",
+      "license": "MIT",
+      "package": "yagram",
+      "sha256": "12ead4423931ab505ab1f95503acb15e4a47fac66f66c18b9020d511079ab75d",
+      "source": "themetalfleece/yagram",
+      "sourcePath": "skills/yagram/SKILL.md",
+      "sourceRef": "v0.1.0",
+      "sourceRefRepo": "https://github.com/themetalfleece/yagram",
+      "sourceUrl": "https://github.com/themetalfleece/yagram"
+    }
+  },
+  "version": 1
+}

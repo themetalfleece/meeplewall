@@ -1,0 +1,116 @@
+name: CI
+
+# Template. Replace `@scope/web` with the app's package name. A repo with
+# several apps adds one `changes` output, one detection step and one
+# `ci-<app>.yml` job per app, and lists each job under `result.needs`.
+#
+# Entry point for PR and merge-queue checks; `CI` is the only required check.
+# See .agents/skills/ci-workflows/SKILL.md.
+#
+# No `paths` filter: a required check from a skipped workflow stays pending.
+on:
+  # No base filter, so stacked PRs report `CI` too.
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+  # Full run on `main`: writes the caches PRs restore, and catches rot.
+  schedule:
+    - cron: "47 2 * * *"
+  workflow_dispatch:
+
+# Cancelling a merge group evicts the PR, so only PR runs are cancellable.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  # Only PRs skip unaffected work, diffing the merge commit against `HEAD^1`.
+  # Merge groups, scheduled and manual runs skip detection and run everything,
+  # so a task whose turbo inputs miss a file still runs before `main` gets it.
+  # The nightly alone leaves the browser suite out.
+  changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      # A skipped detection runs everything.
+      app-build: ${{ steps.app-build.outputs.affected || 'true' }}
+      app-checks: ${{ steps.app-checks.outputs.affected || 'true' }}
+
+    steps:
+      - name: Checkout
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      # For the locked turbo version.
+      - name: Set up pnpm
+        if: github.event_name == 'pull_request'
+        uses: ./.github/actions/setup-pnpm
+
+      - name: Is the app build affected?
+        id: app-build
+        if: github.event_name == 'pull_request'
+        run: node .agents/scripts/turbo-affected.mts --base HEAD^1 --head HEAD --package @scope/web build
+
+      - name: Is any package's check affected?
+        id: app-checks
+        if: github.event_name == 'pull_request'
+        run: node .agents/scripts/turbo-affected.mts --base HEAD^1 --head HEAD lint typecheck test
+
+  # Runs on every change, so it starts without waiting for detection. `CI`
+  # still fails when `changes` does not succeed.
+  repo:
+    name: Repo
+    uses: ./.github/workflows/ci-repo.yml
+    with:
+      # What the security gate compares with: the PR's base, or `main` before
+      # the merge group. Empty on scheduled and manual runs, which skip it.
+      audit-base: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.merge_group.base_sha || '' }}
+
+  app:
+    name: App
+    needs: changes
+    if: needs.changes.outputs.app-build == 'true' || needs.changes.outputs.app-checks == 'true'
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      build: ${{ needs.changes.outputs.app-build == 'true' }}
+      affected-only: ${{ github.event_name == 'pull_request' }}
+
+  # Skipped apps pass. A failure, a cancellation or a `changes` that did not
+  # succeed fails it, so a broken detector cannot pass untested work.
+  result:
+    name: CI
+    needs: [changes, repo, app]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check every app passed or skipped
+        env:
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: |
+          if [ "$CHANGES_RESULT" != "success" ] || [ "$FAILED" = "true" ]; then
+            echo "A CI job failed, was cancelled, or change detection did not succeed; see the jobs above."
+            exit 1
+          fi
+
+      # Optional. A scheduled failure has no PR author watching it, so it goes
+      # to a channel. The payload below is a chat webhook's `content` field;
+      # adjust it to the tool, or delete the step.
+      - name: Notify on a scheduled failure
+        if: failure() && github.event_name == 'schedule'
+        env:
+          CI_NOTIFIER_WEBHOOK_URL: ${{ secrets.CI_NOTIFIER_WEBHOOK_URL }}
+        run: |
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          curl -sf -H "Content-Type: application/json" \
+            -d "{\"content\":\"Nightly CI failed on \`main\`. Run: ${run_url}\"}" \
+            "$CI_NOTIFIER_WEBHOOK_URL"

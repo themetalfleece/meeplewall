@@ -1,0 +1,173 @@
+name: "CI: App"
+
+# Template for one app, `apps/web` (`@scope/web`). The environment names
+# (development, staging, production) and the NEXT_PUBLIC_* names are examples:
+# use the project's own. Steps marked "Example" depend on files the project
+# may not have, so delete them or point them at its own.
+#
+# Called by ci.yml. No `concurrency`: it would resolve to the caller's group.
+on:
+  workflow_call:
+    inputs:
+      build:
+        description: Build the Docker images.
+        type: boolean
+        required: true
+      affected-only:
+        description: Check only the packages a PR affects (its merge commit against `HEAD^1`), not all of them.
+        type: boolean
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  NEXT_PUBLIC_ENVIRONMENT: staging
+  NEXT_PUBLIC_SITE_URL: http://localhost:3000
+  # `--affected` diffs from the PR merge commit's first parent, so the checkouts
+  # that run turbo fetch two commits.
+  TURBO_SCM_BASE: ${{ inputs.affected-only && 'HEAD^1' || '' }}
+  AFFECTED_FLAG: ${{ inputs.affected-only && '--affected' || '' }}
+
+jobs:
+  quality:
+    name: Lint & Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Set up pnpm
+        uses: ./.github/actions/setup-pnpm
+
+      - name: Lint and type check
+        run: pnpm exec turbo run lint typecheck ${AFFECTED_FLAG:+"$AFFECTED_FLAG"}
+
+      # Example: whatever config validation the app has beyond lint and types.
+      - name: Validate app configs
+        run: pnpm --filter @scope/web validate
+
+  # Every environment: NEXT_PUBLIC_* values are inlined at build time and each
+  # environment prerenders from its own config, so a production-only break
+  # would otherwise surface only in the deploy.
+  build:
+    name: Docker Build (${{ matrix.environment }})
+    if: inputs.build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [development, staging, production]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          push: false
+          load: false
+          # PRs skip `next build`'s TypeScript pass: `Lint & Typecheck` covers
+          # it, since the web app's `typecheck` runs `next typegen` first. The
+          # merge queue and nightly keep it for errors only the pruned image has.
+          build-args: |
+            NEXT_PUBLIC_ENVIRONMENT=${{ matrix.environment }}
+            NEXT_PUBLIC_SITE_URL=${{ env.NEXT_PUBLIC_SITE_URL }}
+            SKIP_BUILD_TYPECHECK=${{ github.event_name == 'pull_request' }}
+          cache-from: type=gha,scope=${{ matrix.environment }}
+          # Only the scheduled and manual runs on `main` write: a PR's entries
+          # are readable by that PR alone, the upload costs a PR leg minutes,
+          # and every write evicts something at the cache limit.
+          cache-to: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && format('type=gha,mode=max,scope={0}', matrix.environment) || '' }}
+
+      # Example: a client-JS budget, read from an export-only `bundle-artifacts`
+      # stage of the Dockerfile (cached builder layers) by a script the app
+      # owns. One environment only: pick the one whose bundle is the largest.
+      - name: Export bundle artifacts
+        if: matrix.environment == 'production'
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          target: bundle-artifacts
+          outputs: type=local,dest=bundle-out
+          build-args: |
+            NEXT_PUBLIC_ENVIRONMENT=${{ matrix.environment }}
+            NEXT_PUBLIC_SITE_URL=${{ env.NEXT_PUBLIC_SITE_URL }}
+            SKIP_BUILD_TYPECHECK=${{ github.event_name == 'pull_request' }}
+          cache-from: type=gha,scope=${{ matrix.environment }}
+
+      - name: Setup Node.js
+        if: matrix.environment == 'production'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check first-load JS budget
+        if: matrix.environment == 'production'
+        run: node apps/web/scripts/check-bundle-size.mts bundle-out/.next
+
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Set up pnpm
+        uses: ./.github/actions/setup-pnpm
+
+      - name: Test
+        run: pnpm exec turbo run test ${AFFECTED_FLAG:+"$AFFECTED_FLAG"}
+
+  # The hermetic browser suite, Chromium only: it needs no network beyond the
+  # machine, so unlike the live suites in e2e.yml it can block a merge. The
+  # script builds the app first, or the Playwright config does. The whole suite
+  # is slow, so it runs in the merge group and on demand. A PR runs the specs it
+  # changes, and the nightly none, since nothing outside the repo breaks them.
+  browser:
+    name: Browser Tests
+    if: inputs.build && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Set up pnpm
+        uses: ./.github/actions/setup-pnpm
+
+      - name: Install Chromium
+        run: pnpm -C apps/web exec playwright install --with-deps chromium
+
+      - name: Browser specs the PR changes
+        if: inputs.affected-only
+        run: pnpm test:e2e --only-changed=HEAD^1 --pass-with-no-tests
+
+      - name: Browser tests
+        if: ${{ !inputs.affected-only }}
+        run: pnpm test:e2e

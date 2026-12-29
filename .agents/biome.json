@@ -1,0 +1,77 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": ["**", "!pnpm-lock.yaml", "!evals/results"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "es5",
+      "arrowParentheses": "always"
+    }
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true,
+      "gfm": true
+    },
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on",
+        "useSortedKeys": "off"
+      }
+    }
+  },
+  "plugins": [
+    "./biome/no-switch.grit",
+    "./biome/no-conditional-spread.grit",
+    "./biome/no-chained-nullish.grit",
+    "./biome/no-underscore-members.grit",
+    "./biome/object-params.grit"
+  ],
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "noNestedTernary": "error"
+      },
+      "suspicious": {
+        "noDeprecatedImports": "error"
+      },
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noUnusedImports": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["templates/**"],
+      "linter": {
+        "enabled": false
+      }
+    }
+  ]
+}

@@ -285,7 +285,7 @@ export const BOX_FRONT: DiagramSection = {
       ready: { title: "Is a finished cover saved?", shape: "decision" },
       large: {
         title: "Is it large enough?",
-        summary: ["400 pixels or more"],
+        summary: ["300 pixels or more"],
         shape: "decision",
         code: {
           file: "apps/web/src/lib/game/game-view.ts",

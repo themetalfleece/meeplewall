@@ -1,0 +1,100 @@
+name: CI
+
+# Entry point for every check; `CI` is the only required check. A PR runs what
+# turbo selects between its merge commit and `HEAD^1`; a push to `main` and a
+# manual run check everything. See .agents/skills/ci-workflows/SKILL.md.
+#
+# No `paths` filter: a required check from a skipped workflow stays pending.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      # A skipped detection runs everything.
+      app-build: ${{ github.event_name != 'pull_request' || steps.web-build.outputs.affected == 'true' || steps.sync-worker-build.outputs.affected == 'true' || steps.image-processor-build.outputs.affected == 'true' }}
+      app-checks: ${{ steps.app-checks.outputs.affected || 'true' }}
+
+    steps:
+      - name: Checkout
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      # For the locked turbo version.
+      - name: Set up pnpm
+        if: github.event_name == 'pull_request'
+        uses: ./.github/actions/setup-pnpm
+
+      - name: Is the web build affected?
+        id: web-build
+        if: github.event_name == 'pull_request'
+        run: node .agents/scripts/turbo-affected.mts --base HEAD^1 --head HEAD --package @meeplewall/web build
+
+      - name: Is the sync worker build affected?
+        id: sync-worker-build
+        if: github.event_name == 'pull_request'
+        run: node .agents/scripts/turbo-affected.mts --base HEAD^1 --head HEAD --package @meeplewall/sync-worker build
+
+      - name: Is the image processor build affected?
+        id: image-processor-build
+        if: github.event_name == 'pull_request'
+        run: node .agents/scripts/turbo-affected.mts --base HEAD^1 --head HEAD --package @meeplewall/image-processor build
+
+      - name: Is any package's check affected?
+        id: app-checks
+        if: github.event_name == 'pull_request'
+        run: node .agents/scripts/turbo-affected.mts --base HEAD^1 --head HEAD lint typecheck test
+
+  # Runs on every change, so it starts without waiting for detection.
+  repo:
+    name: Repo
+    uses: ./.github/workflows/ci-repo.yml
+    with:
+      # What the security gate compares with: the PR's base, or the commit
+      # before a push. Empty on a manual run, which skips the gate.
+      audit-base: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event_name == 'push' && github.event.before || '' }}
+
+  app:
+    name: App
+    needs: changes
+    if: needs.changes.outputs.app-build == 'true' || needs.changes.outputs.app-checks == 'true'
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      build: ${{ needs.changes.outputs.app-build == 'true' }}
+      affected-only: ${{ github.event_name == 'pull_request' }}
+
+  # Skipped areas pass. A failure, a cancellation or a `changes` that did not
+  # succeed fails it, so a broken detector cannot pass untested work.
+  result:
+    name: CI
+    needs: [changes, repo, app]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check every area passed or skipped
+        env:
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: |
+          if [ "$CHANGES_RESULT" != "success" ] || [ "$FAILED" = "true" ]; then
+            echo "A CI job failed, was cancelled, or change detection did not succeed; see the jobs above."
+            exit 1
+          fi

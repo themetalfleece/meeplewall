@@ -1,0 +1,132 @@
+name: "CI: App"
+
+# The checks over every workspace package, and the three app images. Called by
+# ci.yml. No `concurrency`: it would resolve to the caller's group.
+on:
+  workflow_call:
+    inputs:
+      build:
+        description: Build the app images.
+        type: boolean
+        required: true
+      affected-only:
+        description: Check only the packages a PR affects (its merge commit against `HEAD^1`), not all of them.
+        type: boolean
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  # `--affected` diffs from the PR merge commit's first parent, so the checkouts
+  # that run turbo fetch two commits.
+  TURBO_SCM_BASE: ${{ inputs.affected-only && 'HEAD^1' || '' }}
+  AFFECTED_FLAG: ${{ inputs.affected-only && '--affected' || '' }}
+  # The web build renders its static pages, which need a site URL; any valid
+  # origin will do.
+  SITE_URL: https://ci.invalid
+
+jobs:
+  quality:
+    name: Lint & Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Set up pnpm
+        uses: ./.github/actions/setup-pnpm
+
+      - name: Lint and type check
+        run: pnpm exec turbo run lint typecheck ${AFFECTED_FLAG:+"$AFFECTED_FLAG"}
+
+  test:
+    name: Tests on Postgres 19
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Set up pnpm
+        uses: ./.github/actions/setup-pnpm
+
+      # The database and storage suites run against the compose services, so
+      # CI and local development share one pinned image of each, at the
+      # addresses the suites' test fixtures name. Under CI they fail rather
+      # than skip when a service is unreachable.
+      - name: Start Postgres and minio
+        run: docker compose up -d --wait postgres minio && docker compose run --rm minio-init
+
+      - name: Every schema change has a migration
+        run: pnpm --filter @meeplewall/db db:check
+
+      - name: Unit and database tests
+        run: pnpm exec turbo run test ${AFFECTED_FLAG:+"$AFFECTED_FLAG"}
+
+  # The Docker build has page views and error reports off. A route that only
+  # prerenders without them (a hook outside Suspense under the tracker, say)
+  # would first fail in the deploy image, so build once with both on. The
+  # values are placeholders that pass the env check and are never served.
+  build-measured:
+    name: Web Build with Umami and Sentry
+    if: inputs.build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: ./.github/actions/setup-pnpm
+
+      - name: Build the web app with page views and error reports on
+        run: pnpm exec turbo run build --filter=@meeplewall/web
+        env:
+          NEXT_PUBLIC_UMAMI_SCRIPT_URL: https://stats.ci.invalid/script.js
+          NEXT_PUBLIC_UMAMI_WEBSITE_ID: 00000000-0000-4000-8000-000000000000
+          NEXT_PUBLIC_SENTRY_DSN: https://public@sentry.ci.invalid/1
+
+  build:
+    name: Docker Build (${{ matrix.app }})
+    if: inputs.build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [web, sync-worker, image-processor]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build the image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: apps/${{ matrix.app }}/Dockerfile
+          push: false
+          build-args: |
+            SITE_URL=https://ci.invalid
+          cache-from: type=gha,scope=${{ matrix.app }}
+          # Only a push to `main` writes the cache PRs restore.
+          cache-to: ${{ github.event_name == 'push' && format('type=gha,mode=max,scope={0}', matrix.app) || '' }}

@@ -1,0 +1,21 @@
+name: Set up pnpm
+description: Install pnpm at the root packageManager version, set up Node from .nvmrc with the pnpm store cache, and install the workspace.
+
+# Runs after actions/checkout: a local action is read from the checked-out tree.
+# Node 26 ships no corepack, so pnpm comes from pnpm/action-setup, which reads
+# `packageManager`; it runs first because setup-node's pnpm cache needs pnpm.
+runs:
+  using: composite
+  steps:
+    - name: Install pnpm
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+    - name: Setup Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile

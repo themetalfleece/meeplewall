@@ -1,0 +1,39 @@
+{
+  "name": "@meeplewall/sync-worker",
+  "description": "A thin starter: takes the lock, connects the pieces and sets the schedules. The logic is in `collection-sync`. Also holds the `migrate` and `seed` commands.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:live": "pnpm --filter @meeplewall/boardgamegeek build && vitest run --config vitest.live.config.ts",
+    "start": "node dist/main.js",
+    "dev": "node --env-file-if-exists=.env.local src/main.ts",
+    "migrate": "node --env-file-if-exists=.env.local scripts/migrate.ts",
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
+    "dev-fetch": "node --env-file-if-exists=.env.local scripts/dev-fetch.ts"
+  },
+  "devDependencies": {
+    "@meeplewall/config": "workspace:*",
+    "@meeplewall/error-report": "workspace:*",
+    "@types/node": "catalog:dev",
+    "drizzle-orm": "catalog:",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  },
+  "dependencies": {
+    "@meeplewall/boardgamegeek": "workspace:*",
+    "@meeplewall/collection-sync": "workspace:*",
+    "@meeplewall/db": "workspace:*",
+    "@meeplewall/jobs": "workspace:*",
+    "@meeplewall/worker-runtime": "workspace:*",
+    "zod": "catalog:"
+  }
+}

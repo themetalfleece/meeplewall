@@ -2,6 +2,7 @@ import { notifyGameChanges } from "@meeplewall/db/changes";
 import type { Database } from "@meeplewall/db/database";
 import {
   finishCollectionSync,
+  markCollectionSyncBuilding,
   markCollectionSyncStarted,
   recordCollectionSyncProgress,
   startCollectionSync,
@@ -173,6 +174,16 @@ test("a page whose stream is blocked asks every 2 seconds instead", async ({
   await markCollectionSyncStarted(seededDatabase, { syncId: sync.id });
 
   await expect(status).toContainText("Syncing from BoardGameGeek", LIVE);
+
+  await markCollectionSyncBuilding(seededDatabase, {
+    syncId: sync.id,
+    since: new Date(),
+  });
+
+  await expect(status).toContainText(
+    "BoardGameGeek is preparing this collection.",
+    LIVE
+  );
 });
 
 test("a collection shows a change made straight in the database at once", async ({

@@ -16,6 +16,7 @@ const SYNC: CollectionSync = {
   queuedAt: new Date(NOW.getTime() - 1_000),
   startedAt: NOW,
   finishedAt: null,
+  bggBuildingSince: null,
   fetchedItems: null,
   awaitedBatchKeys: [],
   expectedCount: null,
@@ -71,6 +72,18 @@ describe("toSyncStatus", () => {
       stored: 20,
       expected: 120,
     });
+  });
+
+  it("says BGG is building the collection until BGG gives it", () => {
+    const building = { ...SYNC, bggBuildingSince: NOW };
+
+    expect(toSyncStatus({ sync: building }).isBggBuilding).toBe(true);
+    expect(
+      toSyncStatus({ sync: { ...building, expectedCount: 120 } }).isBggBuilding
+    ).toBe(false);
+    expect(
+      toSyncStatus({ sync: { ...building, status: "failed" } }).isBggBuilding
+    ).toBe(false);
   });
 
   it("reports a sync still waiting in the queue as checking since it was queued", () => {

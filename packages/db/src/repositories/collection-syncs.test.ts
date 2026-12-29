@@ -19,6 +19,7 @@ import {
   listRunningCollectionSyncs,
   listSyncsAwaitingBatch,
   lockCollectionSync,
+  markCollectionSyncBuilding,
   markCollectionSyncStarted,
   recordCollectionSyncProgress,
   recordFetchedCollection,
@@ -243,6 +244,37 @@ describe.skipIf(serverUrl === undefined)("collection syncs", () => {
 
       expect(first?.startedAt).toBeInstanceOf(Date);
       expect(second?.startedAt).toEqual(first?.startedAt);
+    });
+  });
+
+  describe("markCollectionSyncBuilding", () => {
+    it("keeps the first time, and leaves a finished sync alone", async () => {
+      const { sync } = await start("alice");
+      const since = new Date("2026-10-18T10:00:00.000Z");
+
+      await markCollectionSyncBuilding(database(), { syncId: sync.id, since });
+      await markCollectionSyncBuilding(database(), {
+        syncId: sync.id,
+        since: new Date("2026-10-18T10:01:00.000Z"),
+      });
+      expect(
+        (await getCollectionSync(database(), { syncId: sync.id }))
+          ?.bggBuildingSince
+      ).toEqual(since);
+
+      const { sync: finished } = await start("bob");
+      await finishCollectionSync(database(), {
+        syncId: finished.id,
+        outcome: { status: "succeeded" },
+      });
+      await markCollectionSyncBuilding(database(), {
+        syncId: finished.id,
+        since,
+      });
+      expect(
+        (await getCollectionSync(database(), { syncId: finished.id }))
+          ?.bggBuildingSince
+      ).toBeNull();
     });
   });
 

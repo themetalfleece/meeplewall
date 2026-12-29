@@ -131,3 +131,10 @@ Verdicts: **upstream** (holds for any project on this stack, send it back), **pr
 - **Change:** `docs/agents/` is ignored by git, so decision records, plans and progress files stay on the machine that wrote them. A spec's decision line states the decision alone.
 - **Why:** The repository is public, and a reader needs what was decided, not how.
 - **Verdict:** undecided: upstream if other public projects want the same.
+
+## A sync waits 30 minutes for a collection BGG is building
+
+- **Files:** `skills/boardgamegeek/SKILL.md`, `skills/vendor-graphile-worker/SKILL.md`
+- **Change:** The 202 rule gives the new limit and the growing wait, and says both halves are asked for from the start.
+- **Why:** A large collection was not ready within two minutes, partly because BGG heard of the expansions only once the base games were built.
+- **Verdict:** project only.

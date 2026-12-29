@@ -11,7 +11,7 @@ export const THING_BATCH_SIZE = 20;
 /**
  * Fetches one user's collection, base games then expansions, and queues the `thing` batches it
  * needs. `firstRequestAt` is set on a job rescheduled because BGG was still building the
- * collection, so the two-minute limit counts from the first request.
+ * collection, so the 30-minute limit counts from the first request.
  */
 export const COLLECTION_JOB = defineJob({
   name: "collection",

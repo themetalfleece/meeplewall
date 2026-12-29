@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  collectionBuildingRetrySeconds,
   isOlderThan,
   SYNC_THROTTLE_SECONDS,
   secondsUntilNextSync,
@@ -28,6 +29,16 @@ describe("isOlderThan", () => {
     expect(
       isOlderThan({ timestamp: secondsBefore(-10), now: NOW, maxAgeSeconds: 0 })
     ).toBe(false);
+  });
+});
+
+describe("collectionBuildingRetrySeconds", () => {
+  it("waits 5 seconds at first, longer as BGG takes longer, and 60 at most", () => {
+    const waits = [0, 30, 120, 360, 1_700].map((buildingSeconds) =>
+      collectionBuildingRetrySeconds({ buildingSeconds })
+    );
+
+    expect(waits).toEqual([5, 5, 20, 60, 60]);
   });
 });
 

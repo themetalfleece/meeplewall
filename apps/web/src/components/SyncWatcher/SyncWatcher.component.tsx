@@ -50,7 +50,7 @@ export function SyncWatcher({
     result: startRequest.data,
     startKind: startRequest.variables,
   });
-  const progress = describeProgress(status);
+  const progress = describeProgress({ status, fetchedAt });
   const isStopped = hasSyncStopped({
     status,
     fetchedAt,

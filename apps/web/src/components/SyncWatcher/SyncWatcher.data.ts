@@ -159,10 +159,18 @@ function updatedAt({
 }
 
 /**
- * How far a running sync has got, "20 of 60 games", or null before the collection's size is known
- * or when no sync runs. It sits outside the live region, so a screen reader is not told each batch.
+ * How far a running sync has got: "20 of 60 games", or, over a stored copy, that BGG is still
+ * preparing the list (with no copy `describeSync` says so). Null otherwise before the collection's
+ * size is known, and when no sync runs. It sits outside the live region, so a screen reader is not
+ * told each batch.
  */
-export function describeProgress(status: SyncStatus): string | null {
+export function describeProgress({
+  status,
+  fetchedAt,
+}: Pick<SyncDescription, "status" | "fetchedAt">): string | null {
+  if (status.isBggBuilding && fetchedAt !== null) {
+    return "BoardGameGeek is preparing the list.";
+  }
   if (
     status.state !== "running" ||
     status.expected === null ||
@@ -199,7 +207,7 @@ interface SyncDescription {
 
 /**
  * The status line above the grid, announced through the live region: one line when a sync starts,
- * ends, fails or is refused, never one per batch (`describeProgress` counts those).
+ * waits on BGG with nothing stored yet, ends, fails or is refused, never one per batch (`describeProgress` counts those).
  * Over a stored copy the line stays short while a sync waits or runs, so on a phone it takes the
  * one line it takes at rest and the games under it stay where they are.
  */
@@ -216,6 +224,9 @@ export function describeSync({
   }
   if (status.state === "running") {
     if (fetchedAt === null) {
+      if (status.isBggBuilding) {
+        return "BoardGameGeek is preparing this collection. A large one can take several minutes.";
+      }
       return "Syncing from BoardGameGeek.";
     }
     return `Syncing. Updated ${updatedAt({ fetchedAt, isReaderClock })}.`;

@@ -23,7 +23,7 @@ export type BggCollectionClient = {
    * expansions is left to `thing`, whose item type is the truth.
    *
    * @throws BggStillBuildingError when BGG answers 202 to either request, so the caller can ask
-   * again later.
+   * again later. Both halves have been asked for by then, so BGG builds them side by side.
    */
   fetchCollection(options: {
     username: string;
@@ -180,10 +180,7 @@ class XmlApiCollectionClient implements BggCollectionClient {
   }: {
     username: string;
   }): Promise<BggCollectionItem[] | null> {
-    const baseGames = await this.#fetchSubtype({
-      username,
-      subtype: "boardgame",
-    });
+    const baseGames = await this.#fetchBaseGames({ username });
     if (baseGames === null) {
       return null;
     }
@@ -199,7 +196,68 @@ class XmlApiCollectionClient implements BggCollectionClient {
   }
 
   /**
-   * One collection request. BGG's 202 ("still building") is thrown as `BggStillBuildingError`
+   * The base games. While BGG still builds them, it is asked for the expansions too before the
+   * error is thrown: BGG starts on a half only once asked, and a large one takes minutes.
+   */
+  async #fetchBaseGames({
+    username,
+  }: {
+    username: string;
+  }): Promise<BggCollectionItem[] | null> {
+    try {
+      return await this.#fetchSubtype({ username, subtype: "boardgame" });
+    } catch (error) {
+      if (error instanceof BggStillBuildingError) {
+        await this.#startBuildingExpansions({ username });
+      }
+      throw error;
+    }
+  }
+
+  /**
+   * Asks for the expansions only so BGG starts building them, and discards the answer. A failure
+   * is ignored and not retried, since the expansions are asked for again once the base games are
+   * ready.
+   */
+  async #startBuildingExpansions({
+    username,
+  }: {
+    username: string;
+  }): Promise<void> {
+    try {
+      const response = await this.#request({
+        url: XmlApiCollectionClient.#collectionUrl({
+          username,
+          subtype: "boardgameexpansion",
+        }),
+        maxAttempts: 1,
+      });
+      await response.body?.cancel();
+    } catch {
+      // The base games' "still building" is what the caller acts on.
+    }
+  }
+
+  /** Sends one collection request with the token, and returns BGG's answer unread. */
+  #request({
+    url,
+    maxAttempts,
+  }: {
+    url: string;
+    maxAttempts?: number;
+  }): Promise<Response> {
+    return this.#http.get({
+      url,
+      headers: {
+        Accept: "application/xml",
+        Authorization: `Bearer ${this.#token}`,
+      },
+      maxAttempts,
+    });
+  }
+
+  /**
+   * One half of the collection. BGG's 202 ("still building") is thrown as `BggStillBuildingError`
    * rather than waited out here: the sync reschedules its job, so the worker is free meanwhile.
    */
   async #fetchSubtype({
@@ -210,13 +268,7 @@ class XmlApiCollectionClient implements BggCollectionClient {
     subtype: CollectionSubtype;
   }): Promise<BggCollectionItem[] | null> {
     const url = XmlApiCollectionClient.#collectionUrl({ username, subtype });
-    const response = await this.#http.get({
-      url,
-      headers: {
-        Accept: "application/xml",
-        Authorization: `Bearer ${this.#token}`,
-      },
-    });
+    const response = await this.#request({ url });
     if (response.status === 202) {
       await response.body?.cancel();
       throw new BggStillBuildingError({ url });

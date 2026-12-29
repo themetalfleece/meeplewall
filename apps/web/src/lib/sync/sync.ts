@@ -37,6 +37,8 @@ export function toSyncStatus({
       startedAt: sync.startedAt.toISOString(),
       stored: sync.storedCount,
       expected: sync.expectedCount,
+      isBggBuilding:
+        sync.bggBuildingSince !== null && sync.expectedCount === null,
     };
   }
 

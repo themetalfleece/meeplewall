@@ -18,6 +18,7 @@ import {
   getCollectionSync,
   listSyncsAwaitingBatch,
   lockCollectionSync,
+  markCollectionSyncBuilding,
   markCollectionSyncStarted,
   type RunningCollectionSync,
   recordCollectionSyncProgress,
@@ -70,7 +71,7 @@ import {
 import { SYNC_REQUEST_LOCK_KEY } from "../requests/caps.ts";
 import {
   COLLECTION_BUILDING_LIMIT_SECONDS,
-  COLLECTION_BUILDING_RETRY_SECONDS,
+  collectionBuildingRetrySeconds,
   GAME_MARK_MAX_AGE_SECONDS,
   GAME_MAX_AGE_SECONDS,
   isOlderThan,
@@ -272,8 +273,8 @@ export class CollectionSyncService {
 
   /**
    * Runs one collection job. A sync that already finished, or whose collection was already
-   * fetched, is left alone. BGG still building the collection reschedules the job a few seconds
-   * out, up to two minutes from the first request. An unknown username deletes any stored copy
+   * fetched, is left alone. BGG still building the collection reschedules the job 5 to 60
+   * seconds out, up to 30 minutes from the first request. An unknown username deletes any stored copy
    * and leaves the not-found mark. A user whose spelling BGG has not given yet costs one request
    * more, before the collection is stored, so its page opens under BGG's spelling. Any other failure is thrown for the queue to retry, and the
    * last attempt's failure fails the sync.
@@ -295,7 +296,7 @@ export class CollectionSyncService {
       return;
     }
     await markCollectionSyncStarted(this.#database, { syncId });
-    // The two-minute limit counts from the first request BGG received, not its first 202.
+    // The 30-minute limit counts from the first request BGG received, not its first 202.
     const firstRequestAt =
       payload.firstRequestAt === undefined
         ? this.#now()
@@ -721,8 +722,9 @@ export class CollectionSyncService {
   }
 
   /**
-   * Queues the collection job again a few seconds out under the same key, carrying the time of
-   * the first request, or fails the sync once BGG has been building it for two minutes.
+   * Queues the collection job again under the same key, further out the longer BGG has been
+   * building, carrying the time of the first request, or fails the sync after 30 minutes.
+   * The page is told that BGG is building.
    */
   async #askAgainLater({
     payload,
@@ -734,10 +736,9 @@ export class CollectionSyncService {
     firstRequestAt: Date;
   }): Promise<void> {
     const now = this.#now();
-    if (
-      now.getTime() - firstRequestAt.getTime() >=
-      COLLECTION_BUILDING_LIMIT_SECONDS * MILLISECONDS_PER_SECOND
-    ) {
+    const buildingSeconds =
+      (now.getTime() - firstRequestAt.getTime()) / MILLISECONDS_PER_SECOND;
+    if (buildingSeconds >= COLLECTION_BUILDING_LIMIT_SECONDS) {
       await this.#fail({
         sync,
         username: payload.username,
@@ -748,6 +749,10 @@ export class CollectionSyncService {
       return;
     }
 
+    await markCollectionSyncBuilding(this.#database, {
+      syncId: sync.id,
+      since: firstRequestAt,
+    });
     const current = await getCollectionSync(this.#database, {
       syncId: sync.id,
     });
@@ -758,7 +763,8 @@ export class CollectionSyncService {
       priority: current === undefined ? sync.priority : current.priority,
       runAt: new Date(
         now.getTime() +
-          COLLECTION_BUILDING_RETRY_SECONDS * MILLISECONDS_PER_SECOND
+          collectionBuildingRetrySeconds({ buildingSeconds }) *
+            MILLISECONDS_PER_SECOND
       ),
       jobKeyMode: "replace",
     });

@@ -26,6 +26,8 @@ export const syncStatusSchema = z.object({
   /** While running: the games stored so far, and how many the collection lists once known. */
   stored: z.number().int().nonnegative().nullable(),
   expected: z.number().int().nonnegative().nullable(),
+  /** While running: BGG answered that it is still building the collection, and has not given it. */
+  isBggBuilding: z.boolean(),
   /** Set when the sync failed. */
   reason: syncFailureReasonSchema.nullable(),
 });
@@ -49,6 +51,7 @@ export const IDLE_SYNC_STATUS: SyncStatus = {
   finishedAt: null,
   stored: null,
   expected: null,
+  isBggBuilding: false,
   reason: null,
 };
 

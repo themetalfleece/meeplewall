@@ -1,0 +1,1 @@
+ALTER TABLE "collection_syncs" ADD COLUMN "bgg_building_since" timestamp with time zone;

@@ -77,6 +77,11 @@ export const collectionSyncs = pgTable(
     /** When its collection job first ran, or null while it waits in the queue. */
     startedAt: optionalTimestamp("started_at"),
     finishedAt: optionalTimestamp("finished_at"),
+    /**
+     * When BGG was first asked for a collection it answered it was still building, or null when
+     * it gave the collection at once. It stays set after BGG gives the collection.
+     */
+    bggBuildingSince: optionalTimestamp("bgg_building_since"),
     /** The collection as BGG listed it, from its fetch until the sync ends; null before and after. */
     fetchedItems: fetchedItemsColumn("fetched_items"),
     /** The `thing` job keys whose games the sync still waits on, its own or another sync's. */

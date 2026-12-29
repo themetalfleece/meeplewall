@@ -1,0 +1,41 @@
+{
+  "name": "@meeplewall/storage",
+  "description": "Uploads files, and builds public cover addresses.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./public-url": {
+      "types": "./dist/public-url.d.ts",
+      "default": "./dist/public-url.js"
+    },
+    "./storage": {
+      "types": "./dist/storage.d.ts",
+      "default": "./dist/storage.js"
+    },
+    "./testing/compose": {
+      "types": "./dist/testing/compose.d.ts",
+      "default": "./dist/testing/compose.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@meeplewall/config": "workspace:*",
+    "@types/node": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "catalog:",
+    "zod": "catalog:"
+  }
+}

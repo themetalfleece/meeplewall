@@ -1,0 +1,36 @@
+{
+  "name": "@meeplewall/image-pipeline",
+  "description": "One picture in; three sizes and two box colours out.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./cover-colors": {
+      "types": "./dist/cover-colors.d.ts",
+      "default": "./dist/cover-colors.js"
+    },
+    "./process-cover": {
+      "types": "./dist/process-cover.d.ts",
+      "default": "./dist/process-cover.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@meeplewall/config": "workspace:*",
+    "@types/node": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  },
+  "dependencies": {
+    "sharp": "catalog:"
+  }
+}

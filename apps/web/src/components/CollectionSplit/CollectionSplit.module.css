@@ -24,6 +24,13 @@
   min-inline-size: 0;
 }
 
+/* Closer on a phone, so the first games show on its first screen. */
+@media (max-width: 767.98px) {
+  .collection {
+    gap: 16px;
+  }
+}
+
 /*
  * While the router navigates to a game the visitor opened, the game the pane still shows dims, and
  * so does the link followed where it is in the collection (one in the pane dims with it, once),

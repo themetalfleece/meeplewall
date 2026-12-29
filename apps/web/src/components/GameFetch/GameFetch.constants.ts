@@ -12,3 +12,6 @@ export const DEFAULT_UNAVAILABLE_SECONDS = 3_600;
  * for it: the navigation's render, with room for a slow one. Past it, focus is left alone.
  */
 export const ARRIVAL_FOCUS_WINDOW_MS = 30_000;
+
+/** The bot check the waiting page asks for. */
+export const BOT_CHECK_ACTIONS = ["game"] as const;

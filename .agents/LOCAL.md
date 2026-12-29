@@ -138,3 +138,17 @@ Verdicts: **upstream** (holds for any project on this stack, send it back), **pr
 - **Change:** The 202 rule gives the new limit and the growing wait, and says both halves are asked for from the start.
 - **Why:** A large collection was not ready within two minutes, partly because BGG heard of the expansions only once the base games were built.
 - **Verdict:** project only.
+
+## The search field's icon and clear button
+
+- **Files:** `skills/shared-libraries/SKILL.md`
+- **Change:** The `TextInput` entry names its `icon` and `onClear` props.
+- **Why:** The collection's search gained them.
+- **Verdict:** project only.
+
+## A bot check shows beside what asked for it
+
+- **Files:** `skills/vendor-cloudflare-turnstile/SKILL.md`
+- **Change:** Where a challenge shows, how a component offers a place for one, and the fixed size of Cloudflare's box.
+- **Why:** A challenge at the page's end scrolled the visitor away from the button they pressed.
+- **Verdict:** project only.

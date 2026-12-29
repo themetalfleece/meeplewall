@@ -29,7 +29,8 @@ async function startBeforePage(page: Page): Promise<void> {
   await page.evaluate(() => {
     const start = document.createElement("span");
     start.tabIndex = -1;
-    (document.querySelector("dialog:modal") ?? document.body).prepend(start);
+    const modal = [...document.querySelectorAll("dialog:modal")].at(-1);
+    (modal ?? document.body).prepend(start);
     start.focus();
   });
   // Focus leaving a list closes it, and one still fading out has no stop.
@@ -39,7 +40,8 @@ async function startBeforePage(page: Page): Promise<void> {
 /** Names every control Tab should reach, those of an open modal dialog alone, writing its place in the list on the element. */
 async function markTabStops(page: Page): Promise<string[]> {
   return page.evaluate(() => {
-    const root = document.querySelector("dialog:modal") ?? document;
+    const root =
+      [...document.querySelectorAll("dialog:modal")].at(-1) ?? document;
     const candidates = root.querySelectorAll<HTMLElement>(
       "a[href], button, input, select, textarea, summary, [tabindex]"
     );

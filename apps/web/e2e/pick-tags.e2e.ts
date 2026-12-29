@@ -101,7 +101,10 @@ test("keeps the tags dialog on screen when a phone is turned upright", async ({
 
   await expect(dialog).toBeInViewport({ ratio: 1 });
   await dialog.getByRole("button", { name: "Done" }).click();
-  await expect(opener).toBeFocused();
+  // The button it opened from is in the phone's closed filters now.
+  await expect(
+    page.getByRole("button", { name: /^Sort and filter/ })
+  ).toBeFocused();
 });
 
 test("filters by a category as by a mechanic, and copies the collection's link without it", async ({

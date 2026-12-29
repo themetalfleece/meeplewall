@@ -175,7 +175,9 @@ export const PAGE_STATES: PageState[] = [
         await page.getByRole("button", { name: /^Sort and filter/ }).click();
       }
       await opener.click();
-      await expect(page.getByRole("dialog")).toBeVisible();
+      await expect(
+        page.getByRole("dialog", { name: "Select tags" })
+      ).toBeVisible();
     },
   },
   {

@@ -1,5 +1,6 @@
 import { Button } from "@meeplewall/ui/molecules/Button";
 import { TextInput } from "@meeplewall/ui/molecules/TextInput";
+import { clsx } from "clsx";
 import { RAIL_IDS, TAG_DIALOG_LABEL } from "./CollectionBrowser.constants";
 import { describeTagCount, describeTagPicks } from "./CollectionBrowser.data";
 import { useTagSearch } from "./CollectionBrowser.hooks";
@@ -21,6 +22,7 @@ export function TagDialog({
   gameCount,
   onToggle,
   onClose,
+  onClosed,
 }: TagDialogProps) {
   const {
     titleRef,
@@ -30,22 +32,22 @@ export function TagDialog({
     announcement,
     handleSearchChange,
     handleToggle,
-    handleReset,
-  } = useTagSearch({ tags, picked, onToggle });
+    handleClosed,
+  } = useTagSearch({ dialogRef, tags, picked, onToggle, onClosed });
 
   return (
     <dialog
       ref={dialogRef}
-      className={styles.tagDialog}
+      className={clsx(styles.dialog, styles.tagDialog)}
       aria-labelledby={RAIL_IDS.tagDialogTitle}
       closedby="any"
-      onClose={handleReset}
+      onClose={handleClosed}
     >
       <div className={styles.tagDialogBody}>
-        {/* Takes the first focus on a touch screen, in place of the field (`useTagFilter`). */}
+        {/* Takes the first focus on a touch screen, in place of the field (`useTagDialog`). */}
         <h2
           ref={titleRef}
-          className={styles.tagDialogTitle}
+          className={styles.dialogTitle}
           id={RAIL_IDS.tagDialogTitle}
           tabIndex={-1}
         >

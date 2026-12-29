@@ -7,16 +7,31 @@
   padding: 40px var(--ds-page-padding-inline) 80px;
 }
 
+/* The words and the form, with the shelf under them, or beside them where both fit. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   gap: 20px;
   max-width: 720px;
 }
 
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: end;
+  }
+}
+
 /* A large text size grows it only as far as its longest word still fits a phone's line. */
 .title {
-  font-size: clamp(min(2rem, 13vw), 5vw, 3.25rem);
+  font-size: clamp(min(2rem, 13vw), 5vw, min(3rem, 80px));
 }
 
 .lede {

@@ -1,9 +1,12 @@
-/* Never wider than the window: a word longer than the line, at a large text size, breaks. */
+/*
+ * A reading column that starts where the header's wordmark does. Never wider than the window: a
+ * word longer than the line, at a large text size, breaks.
+ */
 .main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 688px);
   gap: 24px;
-  max-width: 720px;
+  max-width: var(--ds-frame-max-inline-size);
   margin: 0 auto;
   padding: 40px var(--ds-page-padding-inline) 80px;
   overflow-wrap: break-word;

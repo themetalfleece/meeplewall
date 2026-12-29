@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { waitForMotionEnd } from "./browser";
 
 // What the coverage suites read off a laid-out page that axe does not: text cut off or run past
 // the window, controls covered by something else, targets too small, and the page's outline.
@@ -19,8 +20,13 @@ export interface PageInspection {
   landmarks: { banner: number; main: number; contentinfo: number };
 }
 
-/** Reads `PageInspection` off the page. It scrolls the page, and leaves it at the top. */
+/**
+ * Reads `PageInspection` off the page once nothing on it moves, since a sheet still sliding stands
+ * nowhere it stays. It scrolls the page, and leaves it at the top.
+ */
 export async function inspectPage(page: Page): Promise<PageInspection> {
+  await waitForMotionEnd(page);
+
   return page.evaluate(() => {
     const TARGET_PX = 24;
     // A glyph's own box may stand a pixel past the line box that holds it.
@@ -230,6 +236,11 @@ export async function inspectPage(page: Page): Promise<PageInspection> {
           if (!target.isSmall || isInSentence(target.control)) {
             return false;
           }
+          // One under what stays in place over the page, such as a sheet, takes no press there.
+          const isInWindow = target.y >= 0 && target.y < window.innerHeight;
+          if (isInWindow && !isReachable(target.control)) {
+            return false;
+          }
           // Spaced: a 24 px circle on its middle meets no other target, nor a small one's circle.
           return targets.some((other) => {
             if (
@@ -266,8 +277,9 @@ export async function inspectPage(page: Page): Promise<PageInspection> {
       return [...document.querySelectorAll(selector)].filter(isShown).length;
     }
 
-    // A modal dialog blocks the page behind it, so only its own controls are to be reached.
-    const modal = document.querySelector("dialog:modal");
+    // A modal dialog blocks the page behind it, so only its own controls are to be reached. Of two,
+    // the later in the page is the one opened from the other.
+    const modal = [...document.querySelectorAll("dialog:modal")].at(-1);
     const controls = [
       ...(modal ?? document).querySelectorAll(CONTROL_SELECTOR),
     ].filter(

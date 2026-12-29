@@ -7,7 +7,7 @@ import { WallSwitchSkeleton } from "@/components/CollectionWall/WallSwitchSkelet
 import { DEFAULT_COLLECTION_QUERY } from "@/lib/collection/collection-state";
 import { shelfLabel } from "@/lib/collection/shelves";
 import styles from "./CollectionBrowser.module.css";
-import type { FilterDisclosure, RailHandlers } from "./CollectionBrowser.types";
+import type { RailHandlers } from "./CollectionBrowser.types";
 import { Rail } from "./Rail.component";
 import { ViewPicker } from "./ViewPicker.component";
 
@@ -18,6 +18,7 @@ function ignore(): void {
 const INERT_HANDLERS: RailHandlers = {
   handleShelfToggle: ignore,
   handleSearchChange: ignore,
+  handleSearchClear: ignore,
   handleSearchKeyDown: ignore,
   handleSortChange: ignore,
   handleDirectionClick: ignore,
@@ -28,12 +29,6 @@ const INERT_HANDLERS: RailHandlers = {
   handleWeightChange: ignore,
   handleRatingChange: ignore,
   handleClearFilters: ignore,
-};
-
-const CLOSED_FILTERS: FilterDisclosure = {
-  isOpen: false,
-  handleToggle: ignore,
-  open: ignore,
 };
 
 const SKELETON_SHELVES = COLLECTION_SHELVES.map((shelf) => ({
@@ -64,7 +59,6 @@ export function CollectionBrowserSkeleton() {
         gameCount={0}
         isInteractive={false}
         handlers={INERT_HANDLERS}
-        filters={CLOSED_FILTERS}
       />
       <div className={styles.view}>
         <div className={styles.viewBar}>

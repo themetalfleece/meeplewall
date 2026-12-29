@@ -200,24 +200,28 @@ export function gameTitleId(bggId: number): string {
 }
 
 /**
- * The window's scroll that puts an entry in its middle, kept from 0 to where the split's end meets
+ * The window's scroll that puts an entry in the middle of what shows under a bar covering the top
+ * `coveredTop` pixels, its own top first where it is taller than that. It is kept from 0 to where the split's end meets
  * the window's foot, so the pane that sticks to the window's top never scrolls above it. Boxes are
  * as `getBoundingClientRect` gives them, at the scroll `scrollY`; with no split, only from 0.
  */
 export function centredScrollTop({
   scrollY,
   viewportHeight,
+  coveredTop,
   entryTop,
   entryHeight,
   splitBottom,
 }: {
   scrollY: number;
   viewportHeight: number;
+  coveredTop: number;
   entryTop: number;
   entryHeight: number;
   splitBottom: number | null;
 }): number {
-  const centred = scrollY + entryTop + entryHeight / 2 - viewportHeight / 2;
+  const spare = viewportHeight - coveredTop - entryHeight;
+  const centred = scrollY + entryTop - coveredTop - Math.max(0, spare / 2);
   if (splitBottom === null) {
     return Math.max(0, centred);
   }

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Surface } from "@meeplewall/ui/atoms/Surface";
+import { RefreshCwIcon } from "@meeplewall/ui/Icon";
 import { Button } from "@meeplewall/ui/molecules/Button";
 import { clsx } from "clsx";
 import browserStyles from "@/components/CollectionBrowser/CollectionBrowser.module.css";
@@ -48,7 +48,7 @@ export function CollectionSectionSkeleton() {
         </header>
       </div>
       <div className={styles.skeleton} inert aria-hidden="true">
-        <Surface className={syncStyles.bar}>
+        <div className={syncStyles.bar}>
           <div className={syncStyles.status}>
             <p className={syncStyles.message}>
               <span className={clsx(styles.bar, styles.syncFiller)} />
@@ -59,11 +59,12 @@ export function CollectionSectionSkeleton() {
             appearance="secondary"
             size="sm"
           >
+            <RefreshCwIcon className={syncStyles.buttonIcon} size={16} />
             <span className={syncStyles.buttonLabel}>
               <span className={styles.buttonFiller} />
             </span>
           </Button>
-        </Surface>
+        </div>
       </div>
       <CollectionBrowserSkeleton />
     </>

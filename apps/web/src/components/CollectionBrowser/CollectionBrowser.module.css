@@ -1,17 +1,12 @@
 .header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: var(--ds-space-1) var(--ds-space-4);
 }
 
 .title {
   font-size: clamp(1.75rem, 4vw, 2.5rem);
-}
-
-/* Off the text's baseline, so the taller button does not make the title's line taller. */
-.copyLink {
-  align-self: center;
 }
 
 /* Both labels in one place, the resting one's room held, so nothing beside the button moves. */
@@ -41,18 +36,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The rail above the view on a phone, beside it from 768 px. */
+/*
+ * The rail above the view on a phone, beside it from 768 px. On a phone the rail and its controls
+ * are laid straight into this column, so the search bar can stay at the window's top down the
+ * whole list: a sticky element stops at the end of the box that holds it.
+ */
 .layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--ds-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
 }
 
-/* Without JavaScript the collection never takes the skeleton's place. */
-@media (scripting: none) {
-  .skeleton {
-    display: none;
+@media (max-width: 767.98px) {
+  .rail,
+  .controls {
+    display: contents;
   }
 }
 
@@ -89,36 +87,49 @@
   gap: var(--ds-space-1);
 }
 
-/* A `search` element, drawn as a block where a browser does not know it yet. */
-.rail {
-  display: block;
-  min-inline-size: 0;
-}
-
-.controls {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-4);
-}
-
 @media (min-width: 768px) {
   .layout {
+    display: grid;
     grid-template-columns: var(--ds-rail-inline-size) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--ds-space-6);
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-4);
   }
 
   /* The rail stays in reach as the games scroll, and scrolls itself when it is the taller. */
   .rail {
+    /* A `search` element, drawn as a block where a browser does not know it yet. */
+    display: block;
+    min-inline-size: 0;
     position: sticky;
     inset-block-start: var(--ds-space-4);
     max-block-size: calc(100svh - 2 * var(--ds-space-4));
     overflow-y: auto;
-    /* Room for the focus rings the scroll box would otherwise clip. */
+    /* A slim bar in room of its own, so the fields keep their width as the rail grows past it. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--ds-border-strong) transparent;
+    scrollbar-gutter: stable;
+    /* Room for the focus rings the scroll box would otherwise clip, outside the page's edge. */
+    margin: calc(-1 * var(--ds-space-1));
+    margin-inline-end: 0;
     padding: var(--ds-space-1);
     /*
      * A field reached by keyboard stops below the pinned "Filters" line, not under it. The line
      * wraps to two rows as text grows, so its room is in `rem`, never less than one row's.
      */
     scroll-padding-block-start: max(48px, 3.5rem);
+  }
+}
+
+/* Without JavaScript the collection never takes the skeleton's place. */
+@media (scripting: none) {
+  .skeleton {
+    display: none;
   }
 }
 
@@ -314,6 +325,8 @@
  * itself has no padding, since a press on it would count as one on the page behind.
  */
 .tagDialog {
+  --dialog-away: scale(0.97);
+
   inline-size: min(480px, calc(100vw - 2 * var(--ds-space-4)));
   /* Clear of a phone's rounded corners and home bar at either end. */
   block-size: min(
@@ -326,12 +339,16 @@
       env(safe-area-inset-bottom, 0px)
     )
   );
-  max-inline-size: none;
   max-block-size: none;
   margin: auto;
+  border-radius: var(--ds-radius-surface);
+}
+
+/* What both dialogs share. `--dialog-away` is where one comes from and goes to. */
+.dialog {
+  max-inline-size: none;
   padding: 0;
   border: var(--ds-border-width) solid var(--ds-border-strong);
-  border-radius: var(--ds-radius-surface);
   background: var(--ds-surface);
   color: var(--ds-text);
   box-shadow: var(--ds-shadow-overlay);
@@ -341,19 +358,19 @@
     transform var(--ds-duration-dialog) var(--ds-ease);
 }
 
-.tagDialog::backdrop {
+.dialog::backdrop {
   background: var(--ds-scrim);
   transition: opacity var(--ds-duration-dialog) var(--ds-ease);
 }
 
 /* It grows in a little as it opens, over a page that dims with it. */
 @starting-style {
-  .tagDialog[open] {
+  .dialog[open] {
     opacity: 0;
-    transform: scale(0.97);
+    transform: var(--dialog-away);
   }
 
-  .tagDialog[open]::backdrop {
+  .dialog[open]::backdrop {
     opacity: 0;
   }
 }
@@ -364,9 +381,9 @@
  * it goes at once.
  */
 @supports (overlay: auto) {
-  .tagDialog:not([open]) {
+  .dialog:not([open]) {
     opacity: 0;
-    transform: scale(0.97);
+    transform: var(--dialog-away);
     pointer-events: none;
     transition:
       opacity var(--ds-duration-fast) var(--ds-ease),
@@ -375,7 +392,7 @@
       overlay var(--ds-duration-fast) allow-discrete;
   }
 
-  .tagDialog:not([open])::backdrop {
+  .dialog:not([open])::backdrop {
     opacity: 0;
     transition:
       opacity var(--ds-duration-fast) var(--ds-ease),
@@ -389,9 +406,120 @@
  * room: elsewhere the bar would go and the page shift, or its empty room show beside the backdrop.
  */
 @media (hover: none) {
-  :global(html):has(.tagDialog[open]) {
+  :global(html):has(.dialog[open]) {
     overflow: hidden;
   }
+}
+
+/*
+ * The phone's sort and filters: a sheet from the window's foot, short of its top so the page
+ * shows behind, its controls scrolling between its title and its foot. It slides, and its
+ * backdrop fades with it.
+ */
+.filterDialog {
+  --dialog-away: translateY(100%);
+
+  inline-size: 100%;
+  max-block-size: calc(
+    100dvh -
+    var(--ds-space-8) -
+    env(safe-area-inset-top, 0px)
+  );
+  margin: auto 0 0;
+  border-width: var(--ds-border-width) 0 0;
+  border-radius: var(--ds-radius-surface) var(--ds-radius-surface) 0 0;
+  transition-duration: var(--ds-duration-sheet);
+}
+
+.filterDialog[open] {
+  display: flex;
+}
+
+.filterDialog:not([open]) {
+  transition-duration: var(--ds-duration-sheet-exit);
+}
+
+.filterDialogBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.filterDialogHead,
+.filterDialogFoot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-2) var(--ds-page-padding-inline);
+}
+
+.filterDialogHead {
+  border-block-end: var(--ds-border-width) solid var(--ds-border);
+}
+
+.filterDialogFoot {
+  flex-wrap: wrap;
+  padding-block: var(--ds-space-3)
+    calc(var(--ds-space-3) + env(safe-area-inset-bottom, 0px));
+  border-block-start: var(--ds-border-width) solid var(--ds-border);
+}
+
+.filterDialogControls {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ds-space-6);
+  min-block-size: 0;
+  padding: var(--ds-space-4) var(--ds-page-padding-inline);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The controls are one column, so each keeps its height as the sheet scrolls. */
+.filterDialogControls > * {
+  flex-shrink: 0;
+}
+
+.dialogClose {
+  composes: ds-pressable from global;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--ds-button-md-height);
+  block-size: var(--ds-button-md-height);
+  margin-inline-end: calc(-1 * var(--ds-space-2));
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .dialogClose:hover {
+    background: var(--ds-surface-hover);
+  }
+}
+
+/* Quieter than the button beside it, which is the way on. */
+.dialogClear {
+  padding-block: var(--ds-space-2);
+  color: var(--ds-text);
+  font: var(--ds-text-label);
+}
+
+.dialogClose:focus-visible,
+.dialogClear:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+  outline-offset: calc(-1 * var(--ds-focus-ring-width));
+}
+
+.dialogShow {
+  margin-inline-start: auto;
 }
 
 .tagDialogBody {
@@ -403,7 +531,7 @@
   padding: var(--ds-space-4);
 }
 
-.tagDialogTitle {
+.dialogTitle {
   margin: 0;
   font: var(--ds-text-heading);
 }
@@ -453,28 +581,79 @@
 }
 
 /* Shown only on a phone. */
-.filtersToggle {
+.filterOpener {
   display: none;
 }
 
+/*
+ * On a phone the search and the button that opens the filters are one row, which stays at the
+ * window's top as the games scroll under it, opaque from edge to edge. The filters themselves are
+ * in the button's dialog; until the page hydrates they are hidden here.
+ */
 @media (max-width: 767.98px) {
-  .filtersToggle {
-    display: inline-flex;
-    align-self: flex-start;
+  .searchBar {
+    position: sticky;
+    inset-block-start: 0;
+    /* Over what the views raise, such as a spine's open list, which passes under it. */
+    z-index: calc(var(--ds-layer-overlay) + 1);
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    margin-inline: calc(-1 * var(--ds-page-padding-inline));
+    padding: calc(var(--ds-space-2) + env(safe-area-inset-top, 0px))
+      var(--ds-page-padding-inline) var(--ds-space-2);
+    background: var(--ds-page);
   }
 
-  .filters[data-open="false"] {
+  .search {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  /* The bar has one line, where the icon and the placeholder stand for the label on screen. */
+  .search > label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .filterOpener {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--ds-space-2);
+  }
+
+  .filters,
+  .filtersHead {
     display: none;
+  }
+
+  /* A game or a control brought into view stops below the bar, not under it. */
+  :global(html):has(.searchBar) {
+    scroll-padding-block-start: calc(
+      max(var(--ds-button-md-height), 2.5rem) +
+      2 *
+      var(--ds-space-2) +
+      env(safe-area-inset-top, 0px)
+    );
   }
 }
 
-/* Over the search and filters it clears, as tall with the button hidden as shown. */
-.filtersHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ds-space-1) var(--ds-space-2);
+/* How many filters are set, beside the button's word. */
+.filterCount {
+  min-inline-size: 20px;
+  padding-inline: var(--ds-space-1);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+  font: var(--ds-text-label-sm);
+  line-height: 20px;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
 }
 
 .filtersTitle {
@@ -483,15 +662,23 @@
 }
 
 /*
- * Stays at the rail's top as it scrolls, over the fields passing beneath, and as wide as the
+ * Over the search and filters it clears, as tall with the button hidden as shown. It stays at the
+ * rail's top as that scrolls, over the fields passing beneath, and as wide as the
  * rail's own padding so their focus rings do not show beside it.
  */
 @media (min-width: 768px) {
   .filtersHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-space-1) var(--ds-space-2);
     position: sticky;
     inset-block-start: calc(-1 * var(--ds-space-1));
     z-index: calc(var(--ds-layer-raised) + 1);
     margin-inline: calc(-1 * var(--ds-space-1));
+    /* Nearer the fields it heads than they are to each other. */
+    margin-block-end: calc(-1 * var(--ds-space-3));
     padding: var(--ds-space-1);
     background: var(--ds-page);
   }

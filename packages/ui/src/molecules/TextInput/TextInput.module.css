@@ -8,6 +8,49 @@
   font: var(--ds-text-label);
 }
 
+.box {
+  position: relative;
+}
+
+/* Over the field's start, a press on it reaching the field under it. */
+.icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--ds-space-3);
+  display: flex;
+  align-items: center;
+  color: var(--ds-text-muted);
+  pointer-events: none;
+}
+
+.clear {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--ds-button-md-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  background: none;
+  color: var(--ds-text-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+    outline-offset: calc(-2 * var(--ds-focus-ring-width));
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--ds-text);
+    }
+  }
+}
+
 /* The row's width, never its text's, so a long value cannot push it past its container. */
 .input {
   inline-size: 100%;
@@ -22,6 +65,7 @@
 
   &::placeholder {
     color: var(--ds-text-muted);
+    text-overflow: ellipsis;
   }
 
   /* The message beside it says what is wrong; the edge only points at the field. */
@@ -32,5 +76,17 @@
   &:focus-visible {
     outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
     outline-offset: var(--ds-focus-ring-offset);
+  }
+
+  .box[data-has-icon] > & {
+    padding-inline-start: calc(var(--ds-space-8) + var(--ds-space-2));
+  }
+
+  .box[data-has-clear] > & {
+    padding-inline-end: var(--ds-button-md-height);
+  }
+
+  .box[data-has-clear] > &::-webkit-search-cancel-button {
+    display: none;
   }
 }

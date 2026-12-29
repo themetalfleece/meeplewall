@@ -12,6 +12,7 @@ type NativeButtonAttributes = Pick<
   | "aria-describedby"
   | "aria-disabled"
   | "aria-expanded"
+  | "aria-haspopup"
   | "aria-label"
   | "aria-pressed"
   | "id"

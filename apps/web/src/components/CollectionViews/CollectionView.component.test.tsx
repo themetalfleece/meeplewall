@@ -403,16 +403,16 @@ describe("CollectionView's column", () => {
     );
   });
 
-  it("lists a base game's expansions beside its box by name, not linked, with their shelf badges alone", () => {
+  it("lists a base game's expansions beside its box by name, not linked, with no badge repeated from its own", () => {
     render(null);
 
     expect(expansionsOf("CATAN")).toEqual([
       {
-        text: "Catan: Cities & KnightsOwned",
+        text: "Catan: Cities & Knights",
         href: "",
       },
       {
-        text: "Catan: SeafarersOwned",
+        text: "Catan: Seafarers",
         href: "",
       },
     ]);
@@ -610,8 +610,8 @@ describe("CollectionView's grid", () => {
     render("grid");
 
     expect(expansionsOf("CATAN")).toEqual([
-      { text: "Catan: Cities & KnightsOwned", href: "" },
-      { text: "Catan: SeafarersOwned", href: "" },
+      { text: "Catan: Cities & Knights", href: "" },
+      { text: "Catan: Seafarers", href: "" },
     ]);
     expect(
       wears(entry("Dune").querySelector(`.${styles.front}`), "context")

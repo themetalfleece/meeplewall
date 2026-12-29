@@ -4,11 +4,18 @@
   justify-items: start;
   max-width: var(--ds-frame-max-inline-size);
   margin: 0 auto;
-  padding: 32px var(--ds-page-padding-inline)
+  padding: 0 var(--ds-page-padding-inline)
     calc(40px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--ds-border);
   color: var(--ds-text-muted);
   font-size: 0.85rem;
+}
+
+/* The line over it, as wide as the page's content. */
+.footer::before {
+  content: "";
+  justify-self: stretch;
+  margin-block-end: 20px;
+  border-block-start: 1px solid var(--ds-border);
 }
 
 .logo {

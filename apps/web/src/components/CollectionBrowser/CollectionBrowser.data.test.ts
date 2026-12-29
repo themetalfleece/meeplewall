@@ -8,12 +8,12 @@ import {
 import type { BaseGameCard, ExpansionCard } from "@/lib/collection/collections";
 import {
   collectionAddress,
+  countFilters,
   describeGameCount,
   describeRange,
   emptyStateOf,
-  filtersToggleLabel,
+  filterOpenerLabel,
   formatScaleValue,
-  hasSortOrFilter,
   isPlainClick,
   isShelfListed,
   knownPicks,
@@ -23,6 +23,7 @@ import {
   pressTag,
   rangeFilter,
   reversedDirection,
+  showGamesLabel,
   sliderRange,
   sortFromValue,
   toggleShelf,
@@ -302,29 +303,6 @@ describe("formatScaleValue", () => {
   });
 });
 
-describe("hasSortOrFilter", () => {
-  it("is false for the defaults, and for a search, which sits outside", () => {
-    expect(hasSortOrFilter(query())).toBe(false);
-    expect(hasSortOrFilter(query({ search: "cat" }))).toBe(false);
-  });
-
-  it.each<[string, Partial<CollectionQuery>]>([
-    ["a sort", { sort: "year" }],
-    ["a turned direction", { direction: "desc" }],
-    ["players", { players: 3 }],
-    ["a weight", { weight: { min: 2, max: 3 } }],
-    ["a rating", { rating: 6 }],
-  ])("is true for %s", (_label, overrides) => {
-    expect(hasSortOrFilter(query(overrides))).toBe(true);
-  });
-
-  it("is false for a sort in its own direction", () => {
-    expect(hasSortOrFilter(query({ sort: "name", direction: "asc" }))).toBe(
-      false
-    );
-  });
-});
-
 describe("isPlainClick", () => {
   const plain = {
     button: 0,
@@ -454,13 +432,11 @@ describe("knownPicks", () => {
   });
 });
 
-describe("filtersToggleLabel", () => {
+describe("countFilters", () => {
   it("counts each filter that is set and each picked tag, and no sort or search", () => {
-    expect(filtersToggleLabel(query({ sort: "year", search: "cat" }))).toBe(
-      "Sort and filter"
-    );
+    expect(countFilters(query({ sort: "year", search: "cat" }))).toBe(0);
     expect(
-      filtersToggleLabel(
+      countFilters(
         query({
           players: 4,
           optimalPlayers: 3,
@@ -470,6 +446,20 @@ describe("filtersToggleLabel", () => {
           tags: [2023, 2072],
         })
       )
-    ).toBe("Sort and filter (7)");
+    ).toBe(7);
+  });
+});
+
+describe("showGamesLabel", () => {
+  it("says how many games show, and no count before any is stored", () => {
+    expect(showGamesLabel(1)).toBe("Show 1 game");
+    expect(showGamesLabel(null)).toBe("Show games");
+  });
+});
+
+describe("filterOpenerLabel", () => {
+  it("says how many filters are set, and nothing of none", () => {
+    expect(filterOpenerLabel(0)).toBe("Sort and filter");
+    expect(filterOpenerLabel(2)).toBe("Sort and filter, 2 set");
   });
 });

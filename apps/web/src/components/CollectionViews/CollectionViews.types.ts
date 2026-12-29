@@ -96,10 +96,8 @@ export interface EntryFactsProps {
 export interface ExpansionListProps {
   username: string;
   query: CollectionQuery;
-  /** The base game they are listed under, which names the list. */
-  baseGameName: string;
-  /** Never empty. */
-  expansions: CollectionCard[];
+  /** The base game they are listed under, which names the list, with at least one expansion. */
+  entry: CollectionEntry<CollectionCard>;
   /** The game open beside the collection where it is one of these expansions, else null. */
   openGameId: number | null;
   /** Whether each name links to its page, as by default. Not inside a card that is one link. */

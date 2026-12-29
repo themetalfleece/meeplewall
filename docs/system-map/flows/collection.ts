@@ -799,16 +799,16 @@ export const COLLECTION_FLOWS: FlowGroup = {
           after: 0,
           steps: [
             {
-              text: "The choices are folded away to leave room for the games. The user presses “Sort and filter” to open them.",
+              text: "The search and a “Filter” button stay at the top of the screen as the games scroll. The button opens the other choices in a window over the games.",
               boxes: ["browser"],
               proof: [
                 {
                   file: "apps/web/src/components/CollectionBrowser/CollectionBrowser.data.ts",
-                  from: "export function filtersToggleLabel(",
+                  from: "export function filterOpenerLabel(",
                 },
                 {
                   file: "apps/web/src/components/CollectionBrowser/CollectionBrowser.hooks.ts",
-                  from: "function useFilterDisclosure(",
+                  from: "export function useFilterDialog(",
                 },
               ],
             },

@@ -9,6 +9,7 @@ import {
   describeSync,
   finishedAfterPage,
   hasSyncStopped,
+  isRetryLabel,
   refreshGapMs,
   requestSyncStart,
   startSync,
@@ -480,7 +481,7 @@ describe("finishedAfterPage", () => {
 });
 
 describe("syncButtonLabel", () => {
-  it("shows no label but those the stylesheet holds the button's room with, or a shorter one", () => {
+  it("holds the button's room with the label it shows while busy", () => {
     const css = readFileSync(
       join(import.meta.dirname, "SyncWatcher.module.css"),
       "utf8"
@@ -491,11 +492,6 @@ describe("syncButtonLabel", () => {
 
     expect(held).toEqual([
       syncButtonLabel({ status: RUNNING, result: undefined, isBusy: true }),
-      syncButtonLabel({
-        status: SUCCEEDED,
-        result: { kind: "refused", refusal: "verify_failed" },
-        isBusy: false,
-      }),
     ]);
   });
 
@@ -529,6 +525,17 @@ describe("syncButtonLabel", () => {
     expect(
       syncButtonLabel({ status: SUCCEEDED, result: undefined, isBusy: false })
     ).toBe("Refresh from BGG");
+  });
+});
+
+describe("isRetryLabel", () => {
+  it("is true for a label that offers another try, which a phone shows in words", () => {
+    expect(["Try again", "Verify and try again"].every(isRetryLabel)).toBe(
+      true
+    );
+    expect(["Refresh from BGG", "Refreshing from BGG"].some(isRetryLabel)).toBe(
+      false
+    );
   });
 });
 

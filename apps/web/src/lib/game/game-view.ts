@@ -26,7 +26,7 @@ export const FALLBACK_EDGE_COLOR = "#1a1a1d";
 export const PLACEHOLDER_COVER_PATH = "/placeholder-cover.png";
 
 /** A processed cover shorter than this on its long side is replaced by the title card. */
-export const MIN_COVER_LONG_SIDE_PX = 400;
+export const MIN_COVER_LONG_SIDE_PX = 300;
 
 /** Where a game's images come from right now. */
 export interface GameImages {
@@ -188,7 +188,7 @@ export function coverSrcSetOf({
 }
 
 /**
- * Picks the front: a processed cover at least 400 px on its long side; the placeholder while BGG's
+ * Picks the front: a processed cover at least 300 px on its long side; the placeholder while BGG's
  * image waits for the image processor; otherwise the title card, at once for an image the
  * processor has given up on. Never BGG's own image. A cover stored before the processor gave up on
  * a later try still shows.

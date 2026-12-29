@@ -1,0 +1,46 @@
+/*
+ * No challenge shows: out of the flow, so the region adds neither room nor a gap to what is around
+ * it. Never `display: none`, which would stop the widget.
+ */
+.idle {
+  position: absolute;
+}
+
+/* The words beside Cloudflare's box, or over it where the two do not fit on one line. */
+.shown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3) var(--ds-space-6);
+  padding: var(--ds-space-4);
+  border-radius: var(--ds-radius-inner);
+  background: var(--ds-surface-raised);
+}
+
+.title {
+  font-size: var(--ds-font-size-md);
+}
+
+.text {
+  margin: 0;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-font-size-sm);
+}
+
+/*
+ * The size of Cloudflare's box, held before it loads, so nothing under it moves twice. Its width
+ * never counts towards the page's, which a narrow phone's would otherwise grow by.
+ */
+.shown > .host {
+  contain: inline-size;
+  inline-size: min(300px, 100%);
+  min-block-size: 65px;
+}
+
+/* Cloudflare's box is 300 px wide whatever holds it: the padding gives way so it stays on screen. */
+@media (max-width: 363.98px) {
+  .shown {
+    padding-inline: 0;
+    background: none;
+  }
+}

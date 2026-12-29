@@ -77,6 +77,9 @@ export const RATING_OPTIONS = [
   })),
 ];
 
+/** What the phone's dialog of the sort and the filters is called. */
+export const FILTER_DIALOG_LABEL = "Sort and filter";
+
 /** What the tag filter's dialog and its button are called. */
 export const TAG_DIALOG_LABEL = "Select tags";
 
@@ -94,7 +97,7 @@ export const RAIL_IDS = {
   weight: "rail-weight",
   rating: "rail-rating",
   ratingHint: "rail-rating-hint",
-  filters: "rail-filters",
+  filterDialogTitle: "rail-filter-dialog-title",
 };
 
 /**

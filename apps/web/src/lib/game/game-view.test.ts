@@ -296,20 +296,20 @@ describe("toGameBoxView", () => {
     });
   });
 
-  it("shows a processed cover 400 px or more on its long side", () => {
-    const view = boxView({ assets: [asset({ width: 300, height: 400 })] });
+  it("shows a processed cover 300 px or more on its long side", () => {
+    const view = boxView({ assets: [asset({ width: 200, height: 300 })] });
 
     expect(view.front).toEqual({
       kind: "cover",
       url: "https://cdn.example.com/bucket/covers/13.abc.webp",
-      aspect: 300 / 400,
+      aspect: 200 / 300,
       srcSet: undefined,
     });
   });
 
-  it("shows the title card for a processed cover under 400 px on its long side", () => {
+  it("shows the title card for a processed cover under 300 px on its long side", () => {
     expect(
-      boxView({ assets: [asset({ width: 399, height: 300 })] }).front
+      boxView({ assets: [asset({ width: 299, height: 200 })] }).front
     ).toEqual({ kind: "card" });
   });
 

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { Button } from "@meeplewall/ui/molecules/Button";
 import { clsx } from "clsx";
+import { BotCheck } from "@/components/Turnstile/Turnstile.component";
+import { BOT_CHECK_ACTIONS } from "./GameFetch.constants";
 import { useGameFetch } from "./GameFetch.hooks";
 import styles from "./GameFetch.module.css";
 import type { GameFetchProps } from "./GameFetch.types";
@@ -60,6 +62,7 @@ export function GameFetch({ bggId }: GameFetchProps) {
           {view.link.label}
         </Link>
       </div>
+      <BotCheck actions={BOT_CHECK_ACTIONS} />
     </div>
   );
 }

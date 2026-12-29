@@ -479,7 +479,7 @@ for (const [width, isWrapped] of [
   });
 }
 
-for (const width of [320, 375]) {
+for (const width of [320, 375, 1920]) {
   test(`breaks no word of the home page's heading at ${width} px with text at 200%`, async ({
     page,
   }) => {

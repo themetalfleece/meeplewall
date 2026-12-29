@@ -9,7 +9,6 @@ import {
   type CollectionSort,
   type CollectionView,
   collectionQueryString,
-  DEFAULT_COLLECTION_QUERY,
   defaultDirection,
   type FilterRange,
   PLAY_TIME_RANGES,
@@ -19,7 +18,10 @@ import {
 } from "@/lib/collection/collection-state";
 import type { CollectionCard } from "@/lib/collection/collections";
 import { type CountedNoun, formatCounted } from "@/lib/display/format";
-import { ANY_PLAYERS } from "./CollectionBrowser.constants";
+import {
+  ANY_PLAYERS,
+  FILTER_DIALOG_LABEL,
+} from "./CollectionBrowser.constants";
 import type {
   ClickModifiers,
   EmptyStateKind,
@@ -234,11 +236,20 @@ export function countFilters(query: CollectionQuery): number {
   return single.length + query.tags.length;
 }
 
-/** What the phone's button that opens the filters says, with how many are set. */
-export function filtersToggleLabel(query: CollectionQuery): string {
-  const count = countFilters(query);
+/** What the phone's button that opens the filters is called, with how many are set. */
+export function filterOpenerLabel(filterCount: number): string {
+  return filterCount === 0
+    ? FILTER_DIALOG_LABEL
+    : `${FILTER_DIALOG_LABEL}, ${filterCount} set`;
+}
 
-  return count === 0 ? "Sort and filter" : `Sort and filter (${count})`;
+/** What the button that closes the phone's filters says: `Show 14 games`, no count while unknown. */
+export function showGamesLabel(gameCount: number | null): string {
+  if (gameCount === null) {
+    return "Show games";
+  }
+
+  return `Show ${describeGameCount(gameCount)}`;
 }
 
 /** What the tag dialog says of its picks: `2 selected, 14 games`. */
@@ -250,15 +261,6 @@ export function describeTagPicks({
   gameCount: number;
 }): string {
   return `${pickedCount} selected, ${describeGameCount(gameCount)}`;
-}
-
-/** Whether the query sets a sort, a direction or a filter of its own, beyond the defaults. */
-export function hasSortOrFilter(query: CollectionQuery): boolean {
-  return (
-    query.sort !== DEFAULT_COLLECTION_QUERY.sort ||
-    query.direction !== defaultDirection(query.sort) ||
-    countFilters(query) > 0
-  );
 }
 
 /**

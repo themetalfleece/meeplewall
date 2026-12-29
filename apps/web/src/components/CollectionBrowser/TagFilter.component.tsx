@@ -1,26 +1,22 @@
-"use client";
-
 import { Button } from "@meeplewall/ui/molecules/Button";
 import { RAIL_IDS, TAG_DIALOG_LABEL } from "./CollectionBrowser.constants";
-import { useTagFilter } from "./CollectionBrowser.hooks";
+import { useTagRemover } from "./CollectionBrowser.hooks";
 import styles from "./CollectionBrowser.module.css";
 import type { TagFilterProps } from "./CollectionBrowser.types";
 import { PickedTag } from "./PickedTag.component";
-import { TagDialog } from "./TagDialog.component";
 
 /**
- * The rail's filter by tag: the picked ones, each with a button that removes it, and
- * a button that opens the dialog to pick them in.
+ * The filter by tag: the picked ones, each with a button that removes it, and the button that
+ * opens the dialog to pick them in, which the rail holds (`TagDialog`).
  */
 export function TagFilter({
   tags,
   picked,
-  gameCount,
   onToggle,
+  openerRef,
   onOpen,
 }: TagFilterProps) {
-  const { dialogRef, openerRef, handleOpen, handleClose, handleRemove } =
-    useTagFilter({ onToggle, onOpen });
+  const handleRemove = useTagRemover({ onToggle, openerRef });
   const pickedTags = tags.filter(({ id }) => picked.includes(id));
 
   return (
@@ -41,18 +37,10 @@ export function TagFilter({
         className={styles.tagOpener}
         appearance="secondary"
         aria-haspopup="dialog"
-        onClick={handleOpen}
+        onClick={onOpen}
       >
         {TAG_DIALOG_LABEL}
       </Button>
-      <TagDialog
-        dialogRef={dialogRef}
-        tags={tags}
-        picked={picked}
-        gameCount={gameCount}
-        onToggle={onToggle}
-        onClose={handleClose}
-      />
     </div>
   );
 }

@@ -90,7 +90,7 @@ describe("collectionBoxOf", () => {
     expect(
       collectionBoxOf({
         game: game(),
-        cover: { width: 300, height: 399, ...COLORS },
+        cover: { width: 200, height: 299, ...COLORS },
         coverUrl: COVER_URL,
         smaller: [THUMB, MEDIUM],
       }).front

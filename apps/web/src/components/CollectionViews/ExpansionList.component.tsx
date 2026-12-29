@@ -3,28 +3,30 @@ import { clsx } from "clsx";
 import { Badges } from "@/components/Badges/Badges.component";
 import { gameLinkAttributes } from "@/lib/game/game-link";
 import { routes } from "@/lib/navigation/route-params";
-import { shelfBadgesOf } from "./CollectionViews.data";
+import { expansionBadgesOf, shelfBadgesOf } from "./CollectionViews.data";
 import styles from "./CollectionViews.module.css";
 import type { ExpansionListProps } from "./CollectionViews.types";
 
 /**
  * A base game's expansions on a chosen shelf, by name, each linked to its page within the
- * collection and followed by its shelf badges, or named alone where the card around it is one link
- * (`isLinked`). The one open beside the collection is the current
- * page, marked by a soft ground behind its name. Each line names its game, so the open one can be found.
+ * collection and followed by its shelf badges. Where the card around it is one link (`isLinked`),
+ * each is named alone, with its badges only where they differ from those the card shows of its
+ * base game. The one open beside the collection is the current page, marked by a soft ground
+ * behind its name. Each line names its game, so the open one can be found.
  */
 export function ExpansionList({
   username,
   query,
-  baseGameName,
-  expansions,
+  entry,
   openGameId,
   isLinked = true,
 }: ExpansionListProps) {
+  const { record, expansions } = entry;
+
   return (
     <ul
       className={styles.expansions}
-      aria-label={`Expansions of ${baseGameName}`}
+      aria-label={`Expansions of ${record.name}`}
     >
       {expansions.map((expansion) => (
         <li
@@ -60,7 +62,14 @@ export function ExpansionList({
               {expansion.name}
             </span>
           )}
-          <Badges badges={shelfBadgesOf(expansion.badges)} size="small" />
+          <Badges
+            badges={
+              isLinked
+                ? shelfBadgesOf(expansion.badges)
+                : expansionBadgesOf({ expansion, entry })
+            }
+            size="small"
+          />
         </li>
       ))}
     </ul>

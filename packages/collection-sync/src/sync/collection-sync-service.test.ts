@@ -600,6 +600,29 @@ describe.skipIf(serverUrl === undefined)("CollectionSyncService", () => {
       ).toEqual([AZUL.bggId]);
     });
 
+    it("moves the time the collection was updated when BGG has nothing new", async () => {
+      const first = new Date("2026-01-01T12:00:00Z");
+      const second = new Date("2026-01-01T14:00:00Z");
+      const clock = { now: first };
+      const service = createService({
+        collections: { alice: [collected(AZUL.bggId)] },
+        now: () => clock.now,
+      });
+      await startAndRun(service, "alice");
+      const before = await storedItems("alice");
+      await passThrottle("alice");
+      clock.now = second;
+
+      const { outcome } = await startAndRun(service, "alice");
+
+      expect(outcome).toEqual({ status: "succeeded" });
+      expect(await storedItems("alice")).toEqual(before);
+      const stored = await getCollectionByUsername(database(), {
+        username: "alice",
+      });
+      expect(stored?.collection.fetchedAt).toEqual(second);
+    });
+
     it("runs its collection job once, however often the job is delivered", async () => {
       const provider = new FakeCollectionProvider({
         collections: { alice: [collected(AZUL.bggId)] },

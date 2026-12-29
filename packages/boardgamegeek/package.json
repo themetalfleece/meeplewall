@@ -1,0 +1,50 @@
+{
+  "name": "@meeplewall/boardgamegeek",
+  "description": "Asks BGG politely, reads its XML and checks every field. Works out a box's size from its editions. Its folders: endpoints and transport.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./box-dimensions": {
+      "types": "./dist/box-dimensions.d.ts",
+      "default": "./dist/box-dimensions.js"
+    },
+    "./collection": {
+      "types": "./dist/endpoints/collection.d.ts",
+      "default": "./dist/endpoints/collection.js"
+    },
+    "./http": {
+      "types": "./dist/transport/http.d.ts",
+      "default": "./dist/transport/http.js"
+    },
+    "./thing": {
+      "types": "./dist/endpoints/thing.d.ts",
+      "default": "./dist/endpoints/thing.js"
+    },
+    "./user": {
+      "types": "./dist/endpoints/user.d.ts",
+      "default": "./dist/endpoints/user.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@meeplewall/config": "workspace:*",
+    "@types/node": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  },
+  "dependencies": {
+    "fast-xml-parser": "catalog:",
+    "fast-xml-validator": "catalog:",
+    "zod": "catalog:"
+  }
+}

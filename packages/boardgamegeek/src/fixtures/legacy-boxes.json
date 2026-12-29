@@ -1,0 +1,57 @@
+{
+  "40832": {
+    "agreement": 1,
+    "size": {
+      "d": 1.8,
+      "h": 12,
+      "w": 9.3
+    },
+    "source": "bgg-greek-edition",
+    "title": "Κέλτες",
+    "versionsWithDimensions": 4
+  },
+  "178900": {
+    "agreement": 0.98,
+    "size": {
+      "d": 5,
+      "h": 23.2,
+      "w": 16.2
+    },
+    "source": "bgg-median",
+    "title": "Codenames",
+    "versionsWithDimensions": 33
+  },
+  "324937": {
+    "agreement": 0,
+    "size": {
+      "d": 5.5,
+      "h": 26.5,
+      "w": 26.5
+    },
+    "source": "estimated",
+    "title": "Wiz-War (9th Edition)",
+    "versionsWithDimensions": 0
+  },
+  "363289": {
+    "agreement": 0.71,
+    "size": {
+      "d": 13.4,
+      "h": 19.3,
+      "w": 9.4
+    },
+    "source": "bgg-variant:deluxe",
+    "title": "Fantasy Realms: Deluxe Edition",
+    "versionsWithDimensions": 2
+  },
+  "423432": {
+    "agreement": 0.75,
+    "size": {
+      "d": 4.3,
+      "h": 16,
+      "w": 11
+    },
+    "source": "bgg-median",
+    "title": "Skull Queen",
+    "versionsWithDimensions": 2
+  }
+}

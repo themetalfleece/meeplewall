@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<items totalitems="155" termsofuse="https://boardgamegeek.com/xmlapi/termsofuse" pubdate="Wed, 16 Dec 2026 21:42:06 +0000">
+		<item objecttype="thing" objectid="316382" subtype="boardgameexpansion" collid="128603265">
+	<name sortindex="1">7 Wonders (Second Edition): Armada</name>
+		<yearpublished>2020</yearpublished>			<image>https://cf.geekdo-images.com/JINa9Jb2y5cfRiT2jXojzg__original/img/e3ACVfu0m0q9KEKdnYHGcR-JMBU=/0x0/filters:format(png)/pic5792049.png</image>
+		<thumbnail>https://cf.geekdo-images.com/JINa9Jb2y5cfRiT2jXojzg__small/img/RIDNcfauf7aa0bcJcYn50Oomblc=/fit-in/200x150/filters:strip_icc()/pic5792049.png</thumbnail>
+		<stats minplayers="3"																	maxplayers="7"																	minplaytime="40"																	maxplaytime="40"																	playingtime="40"																	numowned="3746" >
+				<rating value="N/A">			<usersrated value="751" />			<average value="8.11011" />
+			<bayesaverage value="6.07112" />			<stddev value="1.22508" />
+			<median value="0" />			<ranks>
+												<rank type="subtype" id="1" name="boardgame" friendlyname="Board Game Rank" value="Not Ranked" bayesaverage="6.07112" />
+											</ranks>		</rating>
+			</stats>	<status own="1" prevowned="0" fortrade="0" want="0" wanttoplay="0" wanttobuy="0" wishlist="0"  preordered="0" lastmodified="2025-01-25 17:03:01" />
+	<numplays>0</numplays>							</item>
+		<item objecttype="thing" objectid="465851" subtype="boardgameexpansion" collid="147865673">
+	<name sortindex="1">Codenames: Critical Role Adventures – Vox Machina Expansion Pack</name>
+		<yearpublished>2026</yearpublished>			<image>https://cf.geekdo-images.com/LJ1rhc0NK8f_gZmcniuqAA__original/img/-eTQP72xVbHJY6nQoiLEGI0mvOA=/0x0/filters:format(png)/pic9461372.png</image>
+		<thumbnail>https://cf.geekdo-images.com/LJ1rhc0NK8f_gZmcniuqAA__small/img/YCY6t6GZuws9LYb2ASW6DzuXZ-w=/fit-in/200x150/filters:strip_icc()/pic9461372.png</thumbnail>
+		<stats minplayers="2"																	maxplayers="4"																	minplaytime="15"																	maxplaytime="15"																	playingtime="15"																	numowned="506" >
+				<rating value="N/A">			<usersrated value="27" />			<average value="8.25" />
+			<bayesaverage value="0" />			<stddev value="1.3523" />
+			<median value="0" />			<ranks>
+												<rank type="subtype" id="1" name="boardgame" friendlyname="Board Game Rank" value="Not Ranked" bayesaverage="Not Ranked" />
+											</ranks>		</rating>
+			</stats>	<status own="0" prevowned="0" fortrade="0" want="0" wanttoplay="0" wanttobuy="0" wishlist="1" wishlistpriority="3" preordered="0" lastmodified="2026-07-28 09:14:35" />
+	<numplays>0</numplays>							</item>
+		<item objecttype="thing" objectid="454971" subtype="boardgameexpansion" collid="147282435">
+	<name sortindex="1">Slay the Spire: The Board Game – Downfall</name>
+		<yearpublished>2027</yearpublished>			<image>https://cf.geekdo-images.com/6hxVUNPb8yDYn2mS_GfN7Q__original/img/S4avmSvZMnc02nRVga_L_R6DsG4=/0x0/filters:format(png)/pic9126329.png</image>
+		<thumbnail>https://cf.geekdo-images.com/6hxVUNPb8yDYn2mS_GfN7Q__small/img/0RVVV07syvCpO1hmcK0MZxfL5Ko=/fit-in/200x150/filters:strip_icc()/pic9126329.png</thumbnail>
+		<stats minplayers="1"																	maxplayers="4"																	minplaytime="60"																	maxplaytime="90"																	playingtime="90"																	numowned="361" >
+				<rating value="N/A">			<usersrated value="41" />			<average value="8.48634" />
+			<bayesaverage value="5.53796" />			<stddev value="1.72495" />
+			<median value="0" />			<ranks>
+												<rank type="subtype" id="1" name="boardgame" friendlyname="Board Game Rank" value="Not Ranked" bayesaverage="5.53796" />
+											</ranks>		</rating>
+			</stats>	<status own="0" prevowned="0" fortrade="0" want="0" wanttoplay="0" wanttobuy="0" wishlist="0"  preordered="0" lastmodified="2026-07-19 06:29:30" />
+	<numplays>0</numplays>							</item>
+		<item objecttype="thing" objectid="395698" subtype="boardgameexpansion" collid="131571351">
+	<name sortindex="1">Mindbug: First Contact – Promo Pack 2022</name>
+		<yearpublished>2023</yearpublished>			<image>https://cf.geekdo-images.com/_AJrdkXtJtra0-VLQVra2A__original/img/4Rz6gUtD4D9pzP_8ae7JCTiErD4=/0x0/filters:format(png)/pic9569807.png</image>
+		<thumbnail>https://cf.geekdo-images.com/_AJrdkXtJtra0-VLQVra2A__small/img/u4r9nKaMi6sg85uMVPsVtO1VQ7s=/fit-in/200x150/filters:strip_icc()/pic9569807.png</thumbnail>
+		<stats minplayers="2"																	maxplayers="2"																	minplaytime="15"																	maxplaytime="25"																	playingtime="25"																	numowned="1856" >
+				<rating value="8">			<usersrated value="218" />			<average value="7.8328" />
+			<bayesaverage value="5.68525" />			<stddev value="1.26384" />
+			<median value="0" />			<ranks>
+												<rank type="subtype" id="1" name="boardgame" friendlyname="Board Game Rank" value="Not Ranked" bayesaverage="5.68525" />
+											</ranks>		</rating>
+			</stats>	<status own="1" prevowned="0" fortrade="0" want="0" wanttoplay="0" wanttobuy="0" wishlist="0"  preordered="0" lastmodified="2026-07-12 16:32:13" />
+	<numplays>0</numplays>							</item>
+		
+</items>

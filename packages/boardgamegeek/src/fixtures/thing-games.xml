@@ -1,0 +1,1567 @@
+<?xml version="1.0" encoding="utf-8"?><items termsofuse="https://boardgamegeek.com/xmlapi/termsofuse"><item type="boardgame" id="178900">
+<thumbnail>https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__small/img/1iZav_8ZqurrDbvkZA9GcFhB5x0=/fit-in/200x150/filters:strip_icc()/pic8907965.jpg</thumbnail>
+<image>https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__original/img/Id-jjIer_61ZbvI2_RVRCeBZFY4=/0x0/filters:format(jpeg)/pic8907965.jpg</image>
+<name type="primary" sortindex="1" value="Codenames" />
+<description>This text is a stand-in for the game's own description. Two teams sit across a table full of word cards &amp;mdash; ordinary words such as "harbor", "Norway", and "turnip". Yes, turnip. It's a perfectly good word. One player on each team can see which words belong to whom, and everyone else has to work it out from hints...without touching the one word that ends everything.
+
+A round of this sample goes like this: the hint giver looks over the grid, picks a link between a few of the words, and says one word with a count beside it. The rest of the team talks it through and touches a card. A right answer lets them go on, up to one card past the count; a wrong one passes the turn, or worse, helps the other side; and if they land on the forbidden card, the evening is over for them at once. Nobody may point, wink, hum, or sigh in a meaningful way, though somebody always does. The grid shrinks as the cards are covered, so late hints have fewer words to choose from but far more ways to go wrong.
+
+The teams keep trading hints until one side has nothing left to find, or until the forbidden card settles the matter for everyone at the table.
+
+</description>
+<yearpublished value="2015" />
+<minplayers value="2" />
+<maxplayers value="8" />
+<poll name="suggested_numplayers" title="User Suggested Number of Players" totalvotes="1473">
+<results numplayers="1">
+<result value="Best" numvotes="1" />
+<result value="Recommended" numvotes="2" />
+<result value="Not Recommended" numvotes="1103" />
+</results>
+<results numplayers="2">
+<result value="Best" numvotes="12" />
+<result value="Recommended" numvotes="165" />
+<result value="Not Recommended" numvotes="1006" />
+</results>
+<results numplayers="3">
+<result value="Best" numvotes="9" />
+<result value="Recommended" numvotes="161" />
+<result value="Not Recommended" numvotes="994" />
+</results>
+<results numplayers="4">
+<result value="Best" numvotes="443" />
+<result value="Recommended" numvotes="762" />
+<result value="Not Recommended" numvotes="155" />
+</results>
+<results numplayers="5">
+<result value="Best" numvotes="42" />
+<result value="Recommended" numvotes="814" />
+<result value="Not Recommended" numvotes="329" />
+</results>
+<results numplayers="6">
+<result value="Best" numvotes="1128" />
+<result value="Recommended" numvotes="232" />
+<result value="Not Recommended" numvotes="15" />
+</results>
+<results numplayers="7">
+<result value="Best" numvotes="147" />
+<result value="Recommended" numvotes="785" />
+<result value="Not Recommended" numvotes="230" />
+</results>
+<results numplayers="8">
+<result value="Best" numvotes="784" />
+<result value="Recommended" numvotes="411" />
+<result value="Not Recommended" numvotes="82" />
+</results>
+<results numplayers="8+">
+<result value="Best" numvotes="160" />
+<result value="Recommended" numvotes="494" />
+<result value="Not Recommended" numvotes="356" />
+</results>
+</poll>
+<poll-summary name="suggested_numplayers"  title="User Suggested Number of Players">
+<result name="bestwith" value="Best with 6, 8 players" />
+<result name="recommmendedwith" value="Recommended with 4–8+ players" />
+</poll-summary>
+<playingtime value="15" />
+<minplaytime value="15" />
+<maxplaytime value="15" />
+<minage value="10" />
+<poll name="suggested_playerage" title="User Suggested Player Age" totalvotes="309">
+<results>
+<result value="2" numvotes="0" />
+<result value="3" numvotes="0" />
+<result value="4" numvotes="0" />
+<result value="5" numvotes="0" />
+<result value="6" numvotes="9" />
+<result value="8" numvotes="72" />
+<result value="10" numvotes="126" />
+<result value="12" numvotes="79" />
+<result value="14" numvotes="19" />
+<result value="16" numvotes="2" />
+<result value="18" numvotes="1" />
+<result value="21 and up" numvotes="1" />
+</results>
+</poll>
+<poll name="language_dependence" title="Language Dependence" totalvotes="179">
+<results>
+<result level="1" value="No necessary in-game text" numvotes="1" />
+<result level="2" value="Some necessary text - easily memorized or small crib sheet" numvotes="1" />
+<result level="3" value="Moderate in-game text - needs crib sheet or paste ups" numvotes="7" />
+<result level="4" value="Extensive use of text - massive conversion needed to be playable" numvotes="27" />
+<result level="5" value="Unplayable in another language" numvotes="143" />
+</results>
+</poll>
+<link type="boardgamecategory" id="1002" value="Card Game" />
+<link type="boardgamecategory" id="1039" value="Deduction" />
+<link type="boardgamecategory" id="1030" value="Party Game" />
+<link type="boardgamecategory" id="1081" value="Spies / Secret Agents" />
+<link type="boardgamecategory" id="1025" value="Word Game" />
+<link type="boardgamemechanic" id="2893" value="Communication Limits" />
+<link type="boardgamemechanic" id="3002" value="Deduction" />
+<link type="boardgamemechanic" id="2047" value="Memory" />
+<link type="boardgamemechanic" id="2876" value="Race" />
+<link type="boardgamemechanic" id="2019" value="Team-Based Game" />
+<link type="boardgamefamily" id="39749" value="Components: 5 x 5 Grids" />
+<link type="boardgamefamily" id="118771" value="Components: Oversized Editions" />
+<link type="boardgamefamily" id="75031" value="Components: Sand Timers" />
+<link type="boardgamefamily" id="104952" value="Digital Implementations: Apple App Store" />
+<link type="boardgamefamily" id="78432" value="Digital Implementations: Google Play" />
+<link type="boardgamefamily" id="81575" value="Digital Implementations: VASSAL" />
+<link type="boardgamefamily" id="37062" value="Game: Codenames" />
+<link type="boardgamefamily" id="66334" value="Mechanism: Give a Clue / Get a Clue" />
+<link type="boardgamefamily" id="78198" value="Misc: Watch It Played How To Videos" />
+<link type="boardgamefamily" id="118687" value="Versions &amp; Editions: Bigger Versions of Regular-Size Games" />
+<link type="boardgamefamily" id="62861" value="Word Games: Guess the Word" />
+<link type="boardgameexpansion" id="256951" value="Brettspiel Adventskalender 2018" />
+<link type="boardgameexpansion" id="421137" value="Codenames: 10 jarig Jubileum bonus set 2020 NL" />
+<link type="boardgameexpansion" id="213294" value="Codenames: Authors &amp; Games" />
+<link type="boardgameexpansion" id="224198" value="Codenames: Bonus Pack – Board Gaming (English)" />
+<link type="boardgameexpansion" id="221824" value="Codenames: Bonus Pack – Board Gaming (German)" />
+<link type="boardgameexpansion" id="215603" value="Codenames: Bonus Pack – CGE Games" />
+<link type="boardgameexpansion" id="295466" value="Codenames: Bonus Pack – Literatur" />
+<link type="boardgameexpansion" id="387517" value="Codenames: Bonus Pack – Schweiz" />
+<link type="boardgameexpansion" id="293928" value="Codenames: Bonus Pack – Through the Ages" />
+<link type="boardgameexpansion" id="367802" value="Codenames: Bonus Pack – Webhallen" />
+<link type="boardgameexpansion" id="225039" value="Codenames: Bonuskaarten 2016" />
+<link type="boardgameexpansion" id="262581" value="Codenames: Bonuskaarten 2018" />
+<link type="boardgameexpansion" id="319890" value="Codenames: Bonuskaarten 2019" />
+<link type="boardgameexpansion" id="319891" value="Codenames: Bonuskaarten 2020" />
+<link type="boardgameexpansion" id="448679" value="Codenames: Brazil Promotional Expansion" />
+<link type="boardgameexpansion" id="234198" value="Codenames: Cartes promo – Personnalités" />
+<link type="boardgameexpansion" id="264856" value="Codenames: Cartes promo – Univers Geek" />
+<link type="boardgameexpansion" id="464602" value="Codenames: Fairy Tales Expansion Pack" />
+<link type="boardgameexpansion" id="227990" value="Codenames: Mini-Erweiterung – Weihnachten" />
+<link type="boardgameexpansion" id="464604" value="Codenames: Sci-Fi Expansion Pack" />
+<link type="boardgameexpansion" id="363088" value="Código Secreto: Expansão promocional Brasil" />
+<link type="boardgameexpansion" id="363092" value="Código Secreto: Expansão promocional Portugal" />
+<link type="boardgameexpansion" id="350213" value="Código Secreto: Expansión promocional Américas" />
+<link type="boardgameexpansion" id="292037" value="Código secreto: Expansión promocional Andalucía" />
+<link type="boardgameexpansion" id="342140" value="Código Secreto: Expansión promocional Argentina" />
+<link type="boardgameexpansion" id="318899" value="Código Secreto: Expansión promocional Chile" />
+<link type="boardgameexpansion" id="485055" value="Código Secreto: Expansión Promocional MegaXP" />
+<link type="boardgameexpansion" id="316876" value="Código Secreto: Expansión Promocional México" />
+<link type="boardgameexpansion" id="205611" value="Deutscher Spielepreis 2016 Goodie Box" />
+<link type="boardgameexpansion" id="240994" value="Fedőnevek: Magyar bónusz csomag" />
+<link type="boardgameexpansion" id="428507" value="Krycí jména: Bonusové karty – 10 let MINDOK" />
+<link type="boardgameexpansion" id="353668" value="Nome in Codice: Carte Bonus Comics and Games 2016" />
+<link type="boardgameexpansion" id="310511" value="Nome in Codice: Carte Bonus da Torneo" />
+<link type="boardgameexpansion" id="347651" value="Tajniacy: Agenci na kwarantannie" />
+<link type="boardgameexpansion" id="307032" value="Tajniacy: Fantastyczne Światy" />
+<link type="boardgameexpansion" id="234643" value="Tajniacy: Nowi Agenci" />
+<link type="boardgameexpansion" id="253443" value="Tajniacy: Obcy Agenci" />
+<link type="boardgameexpansion" id="234644" value="Tajniacy: Sami Nieswoi" />
+<link type="boardgameexpansion" id="377424" value="コードネーム　ボーナスパック　COOL JAPAN (Codenames: Bonus Pack – COOL JAPAN)" />
+<link type="boardgameexpansion" id="377425" value="コードネーム　ボーナスパック　JAPAN2020 (Codenames: Bonus Pack 2 – Japan 2020)" />
+<link type="boardgameexpansion" id="461847" value="코드네임: 미니획장1 – 합성어 동물 (Codenames: Mini-Expansion 1 – Compound Animals" />
+<link type="boardgameaccessory" id="345093" value="Codenames: Broken Token Organizer" />
+<link type="boardgameaccessory" id="462816" value="Codenames: Card Organizer" />
+<link type="boardgameaccessory" id="221005" value="Codenames: Character Meeples" />
+<link type="boardgameaccessory" id="410635" value="Codenames: GeekMod Insert" />
+<link type="boardgameaccessory" id="464061" value="Codenames: InMyBox Organizer" />
+<link type="boardgameaccessory" id="271940" value="Codenames: Insert Here Insert" />
+<link type="boardgameaccessory" id="268232" value="Codenames: Meeple Realty Insert" />
+<link type="boardgameaccessory" id="264050" value="Codenames: Special Christmas Bonus" />
+<link type="boardgameaccessory" id="319074" value="Codenames: The Game Doctors Insert" />
+<link type="boardgameintegration" id="205158" value="Codenames: Deep Undercover" />
+<link type="boardgameintegration" id="220775" value="Codenames: Disney – Family Edition" />
+<link type="boardgameintegration" id="224037" value="Codenames: Duet" />
+<link type="boardgameintegration" id="249821" value="Codenames: Harry Potter" />
+<link type="boardgameintegration" id="220774" value="Codenames: Marvel" />
+<link type="boardgameintegration" id="198773" value="Codenames: Pictures" />
+<link type="boardgameintegration" id="366383" value="Codenames: Singapore Edition" />
+<link type="boardgameintegration" id="290028" value="Codenames: The Simpsons" />
+<link type="boardgamecompilation" id="272910" value="Codenames: Malaysia Edition" />
+<link type="boardgameimplementation" id="450782" value="Codenames: Back to Hogwarts" />
+<link type="boardgameimplementation" id="301628" value="Codenames: Blizzard Edition" />
+<link type="boardgamedesigner" id="789" value="Vlaada Chvátil" />
+<link type="boardgameartist" id="789" value="Vlaada Chvátil" />
+<link type="boardgameartist" id="12402" value="Stéphane Gantiez" />
+<link type="boardgameartist" id="119981" value="Dávid Jablonovský" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<link type="boardgameartist" id="114458" value="Filip Murmak" />
+<link type="boardgameartist" id="119983" value="František Sedláček" />
+<link type="boardgamepublisher" id="7345" value="Czech Games Edition (CGE)" />
+<link type="boardgamepublisher" id="157" value="asmodee" />
+<link type="boardgamepublisher" id="34501" value="Boardgame Space" />
+<link type="boardgamepublisher" id="46980" value="Brädspel.se" />
+<link type="boardgamepublisher" id="7162" value="Brain Games" />
+<link type="boardgamepublisher" id="9068" value="Broadway Toys LTD" />
+<link type="boardgamepublisher" id="10768" value="Cranio Creations" />
+<link type="boardgamepublisher" id="38045" value="Cuaca Cerah Games" />
+<link type="boardgamepublisher" id="2366" value="Devir" />
+<link type="boardgamepublisher" id="23205" value="DiceTree Games" />
+<link type="boardgamepublisher" id="6784" value="Enigma (Bergsala Enigma)" />
+<link type="boardgamepublisher" id="22560" value="Fantasmagoria" />
+<link type="boardgamepublisher" id="36981" value="Feelindigo" />
+<link type="boardgamepublisher" id="29194" value="GaGa Games" />
+<link type="boardgamepublisher" id="56725" value="Gaming Library" />
+<link type="boardgamepublisher" id="8820" value="Gémklub" />
+<link type="boardgamepublisher" id="57696" value="Goblin Gaming" />
+<link type="boardgamepublisher" id="22763" value="Golden Egg Games" />
+<link type="boardgamepublisher" id="38505" value="HeidelBÄR Games" />
+<link type="boardgamepublisher" id="264" value="Heidelberger Spieleverlag" />
+<link type="boardgamepublisher" id="1391" value="Hobby Japan" />
+<link type="boardgamepublisher" id="8923" value="IELLO" />
+<link type="boardgamepublisher" id="6214" value="Kaissa Chess &amp; Games" />
+<link type="boardgamepublisher" id="40841" value="Land of Beautiful Mind (سرزمین ذهن زیبا)" />
+<link type="boardgamepublisher" id="3218" value="Lautapelit.fi" />
+<link type="boardgamepublisher" id="25203" value="Lex Games" />
+<link type="boardgamepublisher" id="41676" value="Liam Games" />
+<link type="boardgamepublisher" id="7992" value="MINDOK" />
+<link type="boardgamepublisher" id="51614" value="MIPL" />
+<link type="boardgamepublisher" id="22973" value="More Fun Co., Ltd." />
+<link type="boardgamepublisher" id="44407" value="Nordic Games ehf" />
+<link type="boardgamepublisher" id="30552" value="One Moment Games" />
+<link type="boardgamepublisher" id="31904" value="Ponva d.o.o." />
+<link type="boardgamepublisher" id="36366" value="Pridemage Games" />
+<link type="boardgamepublisher" id="7466" value="Rebel Sp. z o.o." />
+<link type="boardgamepublisher" id="9215" value="TWOPLUS Games" />
+<link type="boardgamepublisher" id="4932" value="White Goblin Games" />
+<versions>
+<item type="boardgameversion" id="318197">
+<canonicalname value="Кодови имена"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Bulgarian edition" />
+<yearpublished value="2016" />
+<productcode value="53565" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="1.9685" />
+<weight value="1.23459" />
+</item>
+<item type="boardgameversion" id="306539">
+<canonicalname value="Codi secret"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Catalan edition" />
+<yearpublished value="2016" />
+<productcode value="" />
+<width value="7.08661" />
+<length value="9.05512" />
+<depth value="1.9685" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="317550">
+<canonicalname value="行动代号"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Chinese first edition" />
+<yearpublished value="2016" />
+<productcode value="" />
+<width value="9.05512" />
+<length value="6.29921" />
+<depth value="1.9685" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="431317">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Croatian edition" />
+<yearpublished value="2018" />
+<productcode value="" />
+<width value="6.38" />
+<length value="9.13" />
+<depth value="2" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="285519">
+<canonicalname value="Krycí jména"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Czech edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2015" />
+<productcode value="" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="2.24409" />
+<weight value="1.23459" />
+</item>
+<item type="boardgameversion" id="600519">
+<canonicalname value="Krycí jména XXL"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Czech XXL edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2015" />
+<productcode value="" />
+<width value="9.05512" />
+<length value="12.5984" />
+<depth value="3.14961" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="697238">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Dutch edition 2021" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<link type="boardgameartist" id="114458" value="Filip Murmak" />
+<yearpublished value="2021" />
+<productcode value="1523-08" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="2.04724" />
+<weight value="1.16845" />
+</item>
+<item type="boardgameversion" id="769392">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Dutch edition 2025" />
+<link type="boardgameartist" id="119981" value="Dávid Jablonovský" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<link type="boardgameartist" id="119983" value="František Sedláček" />
+<yearpublished value="2025" />
+<productcode value="WGG2533" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="1.9685" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="448718">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Dutch second edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<link type="boardgameartist" id="114458" value="Filip Murmak" />
+<yearpublished value="2018" />
+<productcode value="1523-06" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="2.04724" />
+<weight value="1.16845" />
+</item>
+<item type="boardgameversion" id="786812">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="English Amazon edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2024" />
+<productcode value="CGE00031" />
+<width value="6.3" />
+<length value="9.06" />
+<depth value="1.63" />
+<weight value="1.3" />
+</item>
+<item type="boardgameversion" id="675967">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="English demo edition" />
+<yearpublished value="2023" />
+<productcode value="" />
+<width value="1.88976" />
+<length value="2.75591" />
+<depth value="0.708661" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="739998">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="English edition with “The Best Selling Party Game”" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2015" />
+<productcode value="CGE00031" />
+<width value="6.3" />
+<length value="9.065" />
+<depth value="2" />
+<weight value="1.09" />
+</item>
+<item type="boardgameversion" id="340024">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="English edition with Golden Geek award" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="CGE 00031" />
+<width value="6.3" />
+<length value="9.06" />
+<depth value="2" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="628943">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="English edition with SdJ Award" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="CGE00031" />
+<width value="6.3" />
+<length value="9.06" />
+<depth value="2" />
+<weight value="1.31175" />
+</item>
+<item type="boardgameversion" id="334247">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="English edition with SdJ nomination" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="CGE00031" />
+<width value="6.3" />
+<length value="9.06" />
+<depth value="2" />
+<weight value="1.31175" />
+</item>
+<item type="boardgameversion" id="275858">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="English first edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2015" />
+<productcode value="CGE00031" />
+<width value="6.3" />
+<length value="9.06" />
+<depth value="2" />
+<weight value="1.31" />
+</item>
+<item type="boardgameversion" id="297040">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="English first edition with &quot;#1 Party Game on BoardGameGeek&quot;" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2015" />
+<productcode value="CGE 00031" />
+<width value="6.3" />
+<length value="9.06" />
+<depth value="2" />
+<weight value="1.09129" />
+</item>
+<item type="boardgameversion" id="760576">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="English second edition" />
+<link type="boardgameartist" id="119981" value="Dávid Jablonovský" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<link type="boardgameartist" id="119983" value="František Sedláček" />
+<yearpublished value="2025" />
+<productcode value="" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="1.9685" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="766654">
+<canonicalname value="Codenames XXL"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="English second edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2025" />
+<productcode value="" />
+<width value="7.51969" />
+<length value="10.8268" />
+<depth value="2.55906" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="400262">
+<canonicalname value="Codenames XXL"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="English XXL edition" />
+<yearpublished value="2018" />
+<productcode value="CGE00046" />
+<width value="9.06" />
+<length value="12.6" />
+<depth value="2.76" />
+<weight value="3.3" />
+</item>
+<item type="boardgameversion" id="784177">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Estonian edition 2025" />
+<yearpublished value="2025" />
+<productcode value="" />
+<width value="6.49606" />
+<length value="9.25197" />
+<depth value="2.16535" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="302570">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Finnish first edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="" />
+<width value="6.33858" />
+<length value="9.13386" />
+<depth value="2.00787" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="661044">
+<canonicalname value="Codenames XXL"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="French edition" />
+<yearpublished value="2018" />
+<productcode value="515699" />
+<width value="9.05512" />
+<length value="12.5984" />
+<depth value="2.75591" />
+<weight value="3.02033" />
+</item>
+<item type="boardgameversion" id="778907">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="French edition 2025" />
+<link type="boardgameartist" id="119981" value="Dávid Jablonovský" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<link type="boardgameartist" id="119983" value="František Sedláček" />
+<yearpublished value="2025" />
+<productcode value="" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="1.9685" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="296602">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="French first edition" />
+<link type="boardgameartist" id="12402" value="Stéphane Gantiez" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="51285" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="2.00787" />
+<weight value="1.25884" />
+</item>
+<item type="boardgameversion" id="363317">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="French third edition" />
+<link type="boardgameartist" id="12402" value="Stéphane Gantiez" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2017" />
+<productcode value="51285" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="2.00787" />
+<weight value="1.25884" />
+</item>
+<item type="boardgameversion" id="803120">
+<canonicalname value="Codenames XXL"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="German edition 2026" />
+<yearpublished value="2026" />
+<productcode value="" />
+<width value="19.1" />
+<length value="27.5" />
+<depth value="6.5" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="285517">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="German first edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2015" />
+<productcode value="CZ066" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="2.00787" />
+<weight value="1.25884" />
+</item>
+<item type="boardgameversion" id="536708">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="German fourth edition with SdJ and DSP logos" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2018" />
+<productcode value="HDB0001" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="2.00787" />
+<weight value="1.12436" />
+</item>
+<item type="boardgameversion" id="760714">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="German mini edition" />
+<yearpublished value="0" />
+<productcode value="CZ209" />
+<width value="1.88976" />
+<length value="2.75591" />
+<depth value="0.708661" />
+<weight value="0.110231" />
+</item>
+<item type="boardgameversion" id="768922">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="German second edition" />
+<yearpublished value="2025" />
+<productcode value="" />
+<width value="6.38" />
+<length value="9.13" />
+<depth value="1.97" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="316206">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="German second edition with SdJ nominee" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="" />
+<width value="6.38" />
+<length value="9.13" />
+<depth value="2.01" />
+<weight value="1.26" />
+</item>
+<item type="boardgameversion" id="330032">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="German third edition cover with SdJ and DSP logos" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="162CZ066" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="2.00787" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="794788">
+<canonicalname value="Κωδική Ονομασία"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Greek second edition" />
+<yearpublished value="2025" />
+<productcode value="KA115692" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="2.04724" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="303673">
+<canonicalname value="Fedőnevek"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Hungarian first edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="" />
+<width value="6.38" />
+<length value="9.13" />
+<depth value="2.01" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="782073">
+<canonicalname value="Fedőnevek"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Hungarian second edition" />
+<link type="boardgameartist" id="789" value="Vlaada Chvátil" />
+<link type="boardgameartist" id="12402" value="Stéphane Gantiez" />
+<link type="boardgameartist" id="119981" value="Dávid Jablonovský" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<link type="boardgameartist" id="114458" value="Filip Murmak" />
+<link type="boardgameartist" id="119983" value="František Sedláček" />
+<yearpublished value="2025" />
+<productcode value="" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="1.9685" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="389381">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Icelandic edition" />
+<yearpublished value="0" />
+<productcode value="49-6035" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="1.9685" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="385885">
+<canonicalname value="Codenames Edisi Indonesia"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Indonesian edition" />
+<yearpublished value="2017" />
+<productcode value="" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="2.00787" />
+<weight value="1.32277" />
+</item>
+<item type="boardgameversion" id="684379">
+<canonicalname value="Nome in Codice XXL"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Italian edition" />
+<yearpublished value="2018" />
+<productcode value="CC108" />
+<width value="9.13386" />
+<length value="12.6772" />
+<depth value="2.87402" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="559670">
+<canonicalname value="Nome in Codice"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Italian first edition with SdJ" />
+<yearpublished value="2018" />
+<productcode value="" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="1.9685" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="763543">
+<canonicalname value="Nome in Codice"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Italian/Ukrainian edition" />
+<link type="boardgameartist" id="789" value="Vlaada Chvátil" />
+<yearpublished value="2024" />
+<productcode value="CC468" />
+<width value="5.27559" />
+<length value="5.27559" />
+<depth value="1.69291" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="306540">
+<canonicalname value="コードネーム"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Japanese edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="" />
+<width value="6.38" />
+<length value="9.13" />
+<depth value="2.01" />
+<weight value="1.26" />
+</item>
+<item type="boardgameversion" id="784178">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Latvian edition 2025" />
+<yearpublished value="2025" />
+<productcode value="" />
+<width value="6.49606" />
+<length value="9.25197" />
+<depth value="2.16535" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="350592">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Lithuanian first edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="2.00787" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="389408">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Lithuanian second edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="" />
+<width value="6.37795" />
+<length value="9.09449" />
+<depth value="2.08661" />
+<weight value="1.32718" />
+</item>
+<item type="boardgameversion" id="291464">
+<canonicalname value="Tajniacy"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Polish first edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2015" />
+<productcode value="NOB 210586" />
+<width value="6.37795" />
+<length value="9.17323" />
+<depth value="2.08661" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="779135">
+<canonicalname value="Tajniacy"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Polish second edition" />
+<yearpublished value="2025" />
+<productcode value="" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="1.9685" />
+<weight value="1.16845" />
+</item>
+<item type="boardgameversion" id="331224">
+<canonicalname value="Código secreto"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Portuguese second edition" />
+<yearpublished value="2016" />
+<productcode value="" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="1.9685" />
+<weight value="1.25663" />
+</item>
+<item type="boardgameversion" id="297842">
+<canonicalname value="Nume de Cod"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Romanian edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="" />
+<width value="6.38" />
+<length value="9.13" />
+<depth value="2.01" />
+<weight value="1.26" />
+</item>
+<item type="boardgameversion" id="797171">
+<canonicalname value="Nume de Cod"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Romanian second edition" />
+<yearpublished value="2025" />
+<productcode value="NOK250199" />
+<width value="6.49606" />
+<length value="9.25197" />
+<depth value="2.16535" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="312853">
+<canonicalname value="Кодовые Имена"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Russian edition" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2016" />
+<productcode value="" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="1.9685" />
+<weight value="1.10231" />
+</item>
+<item type="boardgameversion" id="683697">
+<canonicalname value="Codenames: Кодовые Имена XXL"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Russian edition" />
+<yearpublished value="2019" />
+<productcode value="" />
+<width value="9.05512" />
+<length value="12.5984" />
+<depth value="3.14961" />
+<weight value="2.86601" />
+</item>
+<item type="boardgameversion" id="352369">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Serbian first edition" />
+<yearpublished value="2017" />
+<productcode value="" />
+<width value="6.33858" />
+<length value="9.13386" />
+<depth value="2.04724" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="336589">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Slovenian edition" />
+<yearpublished value="2016" />
+<productcode value="DRCGE00031SLO" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="1.9685" />
+<weight value="1.32277" />
+</item>
+<item type="boardgameversion" id="285520">
+<canonicalname value="Código secreto"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Spanish edition 2015" />
+<link type="boardgameartist" id="28450" value="Tomáš Kučerovský" />
+<yearpublished value="2015" />
+<productcode value="BGCOSE" />
+<width value="6.29921" />
+<length value="9.05512" />
+<depth value="2.08661" />
+<weight value="1.17065" />
+</item>
+<item type="boardgameversion" id="786783">
+<canonicalname value="Codenames"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Turkish second edition (2025)" />
+<yearpublished value="2025" />
+<productcode value="" />
+<width value="6.37795" />
+<length value="9.13386" />
+<depth value="1.9685" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="451700">
+<canonicalname value="Кодові імена: гра слів"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Ukrainian edition" />
+<yearpublished value="2019" />
+<productcode value="FI17021" />
+<width value="9.13386" />
+<length value="6.37795" />
+<depth value="2.08661" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="671971">
+<canonicalname value="Кодові імена"></canonicalname>
+<link type="boardgameversion" id="178900" value="Codenames" inbound="true"/>
+<name type="primary" sortindex="1" value="Ukrainian/Czech edition" />
+<yearpublished value="2022" />
+<productcode value="" />
+<width value="5.11811" />
+<length value="5.11811" />
+<depth value="1.5748" />
+<weight value="0" />
+</item>
+</versions>
+<statistics page="1">
+<ratings >
+<usersrated value="106874" />
+<average value="7.52193" />
+<bayesaverage value="7.42564" />
+<ranks>
+<rank type="subtype" id="1" name="boardgame" friendlyname="Board Game Rank" value="162" bayesaverage="7.42564" />
+<rank type="family" id="5498" name="partygames" friendlyname="Party Game Rank" value="7" bayesaverage="7.43316" />
+</ranks>
+<stddev value="1.30007" />
+<median value="0" />
+<owned value="186400" />
+<trading value="1503" />
+<wanting value="374" />
+<wishing value="8192" />
+<numcomments value="13893" />
+<numweights value="2651" />
+<averageweight value="1.2516" />
+</ratings>
+</statistics>
+</item>
+<item type="boardgame" id="324937">
+<thumbnail>https://cf.geekdo-images.com/bMcEMM5qurvnJxcosswjWg__small/img/Tjj681UWYL-zhdmd6KaUSvguHQY=/fit-in/200x150/filters:strip_icc()/pic5799068.jpg</thumbnail>
+<image>https://cf.geekdo-images.com/bMcEMM5qurvnJxcosswjWg__original/img/Qpbm-L1d7fSMkfZaTX-5bLdchcg=/0x0/filters:format(jpeg)/pic5799068.jpg</image>
+<name type="primary" sortindex="1" value="Wiz-War (9th Edition)" />
+<description>In this stand-in description, rival magicians share a crooked labyrinth and nobody is polite about it.
+
+Each magician holds a hand of cards that can be thrown as spells, spent to make another spell stronger, or burned for a few extra steps. A turn covers three squares at most (or more when a card pays for the distance). The labyrinth is never the same twice, and the other players' corners hold what everybody wants, so somebody has to walk in there and carry it home. Two prizes brought home, or no rivals left standing, and the labyrinth has its winner.
+
+</description>
+<yearpublished value="2023" />
+<minplayers value="2" />
+<maxplayers value="6" />
+<poll name="suggested_numplayers" title="User Suggested Number of Players" totalvotes="3">
+<results numplayers="1">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="0" />
+<result value="Not Recommended" numvotes="2" />
+</results>
+<results numplayers="2">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="0" />
+<result value="Not Recommended" numvotes="2" />
+</results>
+<results numplayers="3">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="2" />
+<result value="Not Recommended" numvotes="0" />
+</results>
+<results numplayers="4">
+<result value="Best" numvotes="2" />
+<result value="Recommended" numvotes="1" />
+<result value="Not Recommended" numvotes="0" />
+</results>
+<results numplayers="5">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="2" />
+<result value="Not Recommended" numvotes="1" />
+</results>
+<results numplayers="6">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="0" />
+<result value="Not Recommended" numvotes="1" />
+</results>
+<results numplayers="6+">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="0" />
+<result value="Not Recommended" numvotes="1" />
+</results>
+</poll>
+<poll-summary name="suggested_numplayers"  title="User Suggested Number of Players">
+<result name="bestwith" value="Best with 4 players" />
+<result name="recommmendedwith" value="Recommended with 3–5 players" />
+</poll-summary>
+<playingtime value="60" />
+<minplaytime value="60" />
+<maxplaytime value="60" />
+<minage value="10" />
+<poll name="suggested_playerage" title="User Suggested Player Age" totalvotes="1">
+<results>
+<result value="2" numvotes="0" />
+<result value="3" numvotes="0" />
+<result value="4" numvotes="0" />
+<result value="5" numvotes="0" />
+<result value="6" numvotes="0" />
+<result value="8" numvotes="0" />
+<result value="10" numvotes="0" />
+<result value="12" numvotes="1" />
+<result value="14" numvotes="0" />
+<result value="16" numvotes="0" />
+<result value="18" numvotes="0" />
+<result value="21 and up" numvotes="0" />
+</results>
+</poll>
+<poll name="language_dependence" title="Language Dependence" totalvotes="1">
+<results>
+<result level="1" value="No necessary in-game text" numvotes="0" />
+<result level="2" value="Some necessary text - easily memorized or small crib sheet" numvotes="0" />
+<result level="3" value="Moderate in-game text - needs crib sheet or paste ups" numvotes="0" />
+<result level="4" value="Extensive use of text - massive conversion needed to be playable" numvotes="1" />
+<result level="5" value="Unplayable in another language" numvotes="0" />
+</results>
+</poll>
+<link type="boardgamecategory" id="1010" value="Fantasy" />
+<link type="boardgamecategory" id="1046" value="Fighting" />
+<link type="boardgamemechanic" id="2676" value="Grid Movement" />
+<link type="boardgamemechanic" id="2961" value="Map Deformation" />
+<link type="boardgamemechanic" id="2011" value="Modular Board" />
+<link type="boardgamemechanic" id="2685" value="Player Elimination" />
+<link type="boardgamefamily" id="77906" value="Misc: DIZED Tutorial" />
+<link type="boardgamefamily" id="113560" value="Theme: Wizards" />
+<link type="boardgameimplementation" id="589" value="Wiz-War" inbound="true"/>
+<link type="boardgameimplementation" id="104710" value="Wiz-War (Eighth Edition)" inbound="true"/>
+<link type="boardgamedesigner" id="222" value="Tom Jolly" />
+<link type="boardgameartist" id="616" value="Phil Foglio" />
+<link type="boardgamepublisher" id="19" value="Steve Jackson Games" />
+<versions><item type="boardgameversion" id="537230">
+<canonicalname value="Wiz-War (9th Edition)"></canonicalname>
+<link type="boardgameversion" id="324937" value="Wiz-War (9th Edition)" inbound="true"/>
+<name type="primary" sortindex="1" value="English edition" />
+<link type="boardgameartist" id="616" value="Phil Foglio" />
+<yearpublished value="2023" />
+<productcode value="" />
+<width value="0" />
+<length value="0" />
+<depth value="0" />
+<weight value="0" />
+</item>
+</versions>
+<statistics page="1">
+<ratings >
+<usersrated value="154" />
+<average value="6.85877" />
+<bayesaverage value="5.57346" />
+<ranks>
+<rank type="subtype" id="1" name="boardgame" friendlyname="Board Game Rank" value="11405" bayesaverage="5.57346" />
+</ranks>
+<stddev value="2.00263" />
+<median value="0" />
+<owned value="502" />
+<trading value="20" />
+<wanting value="22" />
+<wishing value="127" />
+<numcomments value="70" />
+<numweights value="3" />
+<averageweight value="2" />
+</ratings>
+</statistics>
+</item>
+<item type="boardgame" id="363289">
+<thumbnail>https://cf.geekdo-images.com/qPDpO-FbdhpD-CMIR6TtyQ__small/img/vmv_21hstpLTJIv5zIpFuV564kI=/fit-in/200x150/filters:strip_icc()/pic6936185.jpg</thumbnail>
+<image>https://cf.geekdo-images.com/qPDpO-FbdhpD-CMIR6TtyQ__original/img/AHCjJZwV_p0L6ERgZeL5i7k6BVU=/0x0/filters:format(jpeg)/pic6936185.jpg</image>
+<name type="primary" sortindex="1" value="Fantasy Realms: Deluxe Edition" />
+<description>This sample text describes the players&amp;rsquo; kingdoms in general terms, and a second printing with a bigger box, rounder corners and a clearer layout on every card. The pictures were changed as well, to sit better beside the ones in the expansion that shares the box, and this sentence is only here to reach the length of a real one!
+
+In the box:
+
+
+     Every card of the smaller edition in the new layout!
+     One expansion, split into two parts that can be used apart!
+     Two extra cards that were once given away at fairs!
+     120+ sleeves, enough for all the cards, with a handful left over!
+
+
+A kingdom in this sample grows a card at a time, from creatures, soldiers, spell casters, and so on! What a card is worth depends on its neighbours in the same hand. Everyone begins with seven, and on a turn you&amp;rsquo;ll take one from the pile or the table, then give one back, so the hand stays the same size while it slowly gets better! When the table is full the hands are added up, and the player who&amp;rsquo;s ahead takes the round!
+
+&amp;mdash;description from the publisher
+
+</description>
+<yearpublished value="2022" />
+<minplayers value="2" />
+<maxplayers value="7" />
+<poll name="suggested_numplayers" title="User Suggested Number of Players" totalvotes="40">
+<results numplayers="1">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="3" />
+<result value="Not Recommended" numvotes="17" />
+</results>
+<results numplayers="2">
+<result value="Best" numvotes="19" />
+<result value="Recommended" numvotes="15" />
+<result value="Not Recommended" numvotes="2" />
+</results>
+<results numplayers="3">
+<result value="Best" numvotes="21" />
+<result value="Recommended" numvotes="13" />
+<result value="Not Recommended" numvotes="0" />
+</results>
+<results numplayers="4">
+<result value="Best" numvotes="19" />
+<result value="Recommended" numvotes="10" />
+<result value="Not Recommended" numvotes="0" />
+</results>
+<results numplayers="5">
+<result value="Best" numvotes="5" />
+<result value="Recommended" numvotes="10" />
+<result value="Not Recommended" numvotes="7" />
+</results>
+<results numplayers="6">
+<result value="Best" numvotes="1" />
+<result value="Recommended" numvotes="12" />
+<result value="Not Recommended" numvotes="12" />
+</results>
+<results numplayers="7">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="4" />
+<result value="Not Recommended" numvotes="10" />
+</results>
+<results numplayers="7+">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="1" />
+<result value="Not Recommended" numvotes="2" />
+</results>
+</poll>
+<poll-summary name="suggested_numplayers"  title="User Suggested Number of Players">
+<result name="bestwith" value="Best with 2–4 players" />
+<result name="recommmendedwith" value="Recommended with 2–6 players" />
+</poll-summary>
+<playingtime value="20" />
+<minplaytime value="20" />
+<maxplaytime value="20" />
+<minage value="14" />
+<poll name="suggested_playerage" title="User Suggested Player Age" totalvotes="2">
+<results>
+<result value="2" numvotes="0" />
+<result value="3" numvotes="0" />
+<result value="4" numvotes="0" />
+<result value="5" numvotes="0" />
+<result value="6" numvotes="0" />
+<result value="8" numvotes="0" />
+<result value="10" numvotes="2" />
+<result value="12" numvotes="0" />
+<result value="14" numvotes="0" />
+<result value="16" numvotes="0" />
+<result value="18" numvotes="0" />
+<result value="21 and up" numvotes="0" />
+</results>
+</poll>
+<poll name="language_dependence" title="Language Dependence" totalvotes="1">
+<results>
+<result level="1" value="No necessary in-game text" numvotes="0" />
+<result level="2" value="Some necessary text - easily memorized or small crib sheet" numvotes="0" />
+<result level="3" value="Moderate in-game text - needs crib sheet or paste ups" numvotes="0" />
+<result level="4" value="Extensive use of text - massive conversion needed to be playable" numvotes="1" />
+<result level="5" value="Unplayable in another language" numvotes="0" />
+</results>
+</poll>
+<link type="boardgamecategory" id="1002" value="Card Game" />
+<link type="boardgamecategory" id="1010" value="Fantasy" />
+<link type="boardgamemechanic" id="2875" value="End Game Bonuses" />
+<link type="boardgamemechanic" id="2040" value="Hand Management" />
+<link type="boardgamemechanic" id="2041" value="Open Drafting" />
+<link type="boardgamemechanic" id="2004" value="Set Collection" />
+<link type="boardgamefamily" id="24439" value="Card Games: Draw and Discard" />
+<link type="boardgamefamily" id="7005" value="Creatures: Dragons" />
+<link type="boardgamecompilation" id="223040" value="Fantasy Realms" inbound="true"/>
+<link type="boardgamecompilation" id="232120" value="Fantasy Realms: Jester Promo Card" inbound="true"/>
+<link type="boardgamecompilation" id="347476" value="Fantasy Realms: Phoenix Promo Card" inbound="true"/>
+<link type="boardgamecompilation" id="315200" value="Fantasy Realms: The Cursed Hoard" inbound="true"/>
+<link type="boardgamedesigner" id="3440" value="Bruce Glassco" />
+<link type="boardgameartist" id="16503" value="Anthony Cournoyer" />
+<link type="boardgamepublisher" id="221" value="WizKids (I)" />
+<link type="boardgamepublisher" id="9068" value="Broadway Toys LTD" />
+<link type="boardgamepublisher" id="27389" value="Don&#039;t Panic Games" />
+<versions><item type="boardgameversion" id="779100">
+<canonicalname value="幻想國度豪華版"></canonicalname>
+<link type="boardgameversion" id="363289" value="Fantasy Realms: Deluxe Edition" inbound="true"/>
+<name type="primary" sortindex="1" value="Chinese edition" />
+<yearpublished value="2025" />
+<productcode value="" />
+<width value="0" />
+<length value="0" />
+<depth value="0" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="615654">
+<canonicalname value="Fantasy Realms: Deluxe Edition"></canonicalname>
+<link type="boardgameversion" id="363289" value="Fantasy Realms: Deluxe Edition" inbound="true"/>
+<name type="primary" sortindex="1" value="English edition" />
+<link type="boardgameartist" id="16503" value="Anthony Cournoyer" />
+<yearpublished value="2022" />
+<productcode value="87537" />
+<width value="6.5" />
+<length value="1.5" />
+<depth value="9" />
+<weight value="2" />
+</item>
+<item type="boardgameversion" id="742651">
+<canonicalname value="Fantasy Realms: Deluxe Edition"></canonicalname>
+<link type="boardgameversion" id="363289" value="Fantasy Realms: Deluxe Edition" inbound="true"/>
+<name type="primary" sortindex="1" value="French edition" />
+<yearpublished value="2024" />
+<productcode value="" />
+<width value="5.90551" />
+<length value="8.66142" />
+<depth value="1.5748" />
+<weight value="1.05822" />
+</item>
+</versions>
+<statistics page="1">
+<ratings >
+<usersrated value="1473" />
+<average value="7.69502" />
+<bayesaverage value="6.32308" />
+<ranks>
+<rank type="subtype" id="1" name="boardgame" friendlyname="Board Game Rank" value="Not Ranked" bayesaverage="6.32308" />
+<rank type="family" id="5496" name="thematic" friendlyname="Thematic Rank" value="Not Ranked" bayesaverage="6.61349" />
+<rank type="family" id="5499" name="familygames" friendlyname="Family Game Rank" value="Not Ranked" bayesaverage="6.50699" />
+</ranks>
+<stddev value="1.1678" />
+<median value="0" />
+<owned value="3105" />
+<trading value="42" />
+<wanting value="101" />
+<wishing value="564" />
+<numcomments value="278" />
+<numweights value="26" />
+<averageweight value="2.0385" />
+</ratings>
+</statistics>
+</item>
+<item type="boardgame" id="40832">
+<thumbnail>https://cf.geekdo-images.com/EPyNE4kIQu-hYQYmUpnlmw__small/img/PYr2JcCLcSkFsKt9CLMKEESbvgI=/fit-in/200x150/filters:strip_icc()/pic588210.jpg</thumbnail>
+<image>https://cf.geekdo-images.com/EPyNE4kIQu-hYQYmUpnlmw__original/img/NKVIQvjboE9EA7R0oQxSSNjGEoY=/0x0/filters:format(jpeg)/pic588210.jpg</image>
+<name type="primary" sortindex="1" value="Keltis: Das Kartenspiel" />
+<description>Invented for this fixture:
+Celts: The Sample Text has 110 cards in five colors and keeps to one simple habit: on a turn, a player adds one card to a row or gives one up, then takes a new one. Rows run up or down but never turn around. Two cards in every color are 'closing cards', which may be put on a row of their color whenever it suits, and which shut that row for good; the end comes when enough rows are shut, or when there is nothing left to draw, whichever is first.
+
+Celts: The Sample Text belongs to a family of games with much in common: a board game, an older card game, and this one. But note, the names are close and the rules are not: check the box before teaching it to anybody.
+
+</description>
+<yearpublished value="2009" />
+<minplayers value="2" />
+<maxplayers value="4" />
+<poll name="suggested_numplayers" title="User Suggested Number of Players" totalvotes="45">
+<results numplayers="1">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="0" />
+<result value="Not Recommended" numvotes="25" />
+</results>
+<results numplayers="2">
+<result value="Best" numvotes="10" />
+<result value="Recommended" numvotes="27" />
+<result value="Not Recommended" numvotes="6" />
+</results>
+<results numplayers="3">
+<result value="Best" numvotes="24" />
+<result value="Recommended" numvotes="9" />
+<result value="Not Recommended" numvotes="2" />
+</results>
+<results numplayers="4">
+<result value="Best" numvotes="10" />
+<result value="Recommended" numvotes="17" />
+<result value="Not Recommended" numvotes="4" />
+</results>
+<results numplayers="4+">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="3" />
+<result value="Not Recommended" numvotes="20" />
+</results>
+</poll>
+<poll-summary name="suggested_numplayers"  title="User Suggested Number of Players">
+<result name="bestwith" value="Best with 3 players" />
+<result name="recommmendedwith" value="Recommended with 2–4 players" />
+</poll-summary>
+<playingtime value="20" />
+<minplaytime value="20" />
+<maxplaytime value="20" />
+<minage value="8" />
+<poll name="suggested_playerage" title="User Suggested Player Age" totalvotes="10">
+<results>
+<result value="2" numvotes="0" />
+<result value="3" numvotes="0" />
+<result value="4" numvotes="0" />
+<result value="5" numvotes="0" />
+<result value="6" numvotes="2" />
+<result value="8" numvotes="8" />
+<result value="10" numvotes="0" />
+<result value="12" numvotes="0" />
+<result value="14" numvotes="0" />
+<result value="16" numvotes="0" />
+<result value="18" numvotes="0" />
+<result value="21 and up" numvotes="0" />
+</results>
+</poll>
+<poll name="language_dependence" title="Language Dependence" totalvotes="18">
+<results>
+<result level="1" value="No necessary in-game text" numvotes="18" />
+<result level="2" value="Some necessary text - easily memorized or small crib sheet" numvotes="0" />
+<result level="3" value="Moderate in-game text - needs crib sheet or paste ups" numvotes="0" />
+<result level="4" value="Extensive use of text - massive conversion needed to be playable" numvotes="0" />
+<result level="5" value="Unplayable in another language" numvotes="0" />
+</results>
+</poll>
+<link type="boardgamecategory" id="1002" value="Card Game" />
+<link type="boardgamecategory" id="1098" value="Number" />
+<link type="boardgamemechanic" id="2040" value="Hand Management" />
+<link type="boardgamemechanic" id="2004" value="Set Collection" />
+<link type="boardgamefamily" id="22783" value="Admin: Better Description Needed!" />
+<link type="boardgamefamily" id="149" value="Game: Lost Cities" />
+<link type="boardgamefamily" id="62258" value="Versions &amp; Editions: Card Versions of Non-Card Games" />
+<link type="boardgameimplementation" id="34585" value="Keltis" inbound="true"/>
+<link type="boardgamedesigner" id="2" value="Reiner Knizia" />
+<link type="boardgameartist" id="11968" value="Martin Hoffmann" />
+<link type="boardgameartist" id="11902" value="Claus Stephan" />
+<link type="boardgamepublisher" id="37" value="KOSMOS" />
+<link type="boardgamepublisher" id="6214" value="Kaissa Chess &amp; Games" />
+<link type="boardgamepublisher" id="5597" value="Laser plus" />
+<link type="boardgamepublisher" id="22" value="Piatnik" />
+<link type="boardgamepublisher" id="9235" value="Stupor Mundi" />
+<link type="boardgamepublisher" id="8759" value="Wargames Club Publishing" />
+<versions><item type="boardgameversion" id="178607">
+<canonicalname value="圣石之路 纸牌版 (聖石之路 紙牌版)"></canonicalname>
+<link type="boardgameversion" id="40832" value="Keltis: Das Kartenspiel" inbound="true"/>
+<name type="primary" sortindex="1" value="Chinese edition" />
+<link type="boardgameartist" id="11968" value="Martin Hoffmann" />
+<link type="boardgameartist" id="11902" value="Claus Stephan" />
+<yearpublished value="0" />
+<productcode value="" />
+<width value="0" />
+<length value="0" />
+<depth value="0" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="40684">
+<canonicalname value="Κέλτες: Το Παιχνίδι με Κάρτες"></canonicalname>
+<link type="boardgameversion" id="40832" value="Keltis: Das Kartenspiel" inbound="true"/>
+<name type="primary" sortindex="1" value="Greek edition" />
+<link type="boardgameartist" id="11968" value="Martin Hoffmann" />
+<link type="boardgameartist" id="11902" value="Claus Stephan" />
+<yearpublished value="2009" />
+<productcode value="KA110567" />
+<width value="4.72" />
+<length value="3.66" />
+<depth value="0.7" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="77272">
+<canonicalname value="Keltis: A kártyajáték"></canonicalname>
+<link type="boardgameversion" id="40832" value="Keltis: Das Kartenspiel" inbound="true"/>
+<name type="primary" sortindex="1" value="Hungarian edition" />
+<link type="boardgameartist" id="11968" value="Martin Hoffmann" />
+<link type="boardgameartist" id="11902" value="Claus Stephan" />
+<yearpublished value="2009" />
+<productcode value="763991" />
+<width value="3.7" />
+<length value="4.7" />
+<depth value="0.8" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="178606">
+<canonicalname value="Keltis: gioco di carte"></canonicalname>
+<link type="boardgameversion" id="40832" value="Keltis: Das Kartenspiel" inbound="true"/>
+<name type="primary" sortindex="1" value="Italian edition" />
+<link type="boardgameartist" id="11968" value="Martin Hoffmann" />
+<link type="boardgameartist" id="11902" value="Claus Stephan" />
+<yearpublished value="0" />
+<productcode value="SM341" />
+<width value="0" />
+<length value="0" />
+<depth value="0" />
+<weight value="0" />
+</item>
+<item type="boardgameversion" id="25352">
+<canonicalname value="Keltis: Das Kartenspiel"></canonicalname>
+<link type="boardgameversion" id="40832" value="Keltis: Das Kartenspiel" inbound="true"/>
+<name type="primary" sortindex="1" value="KOSMOS German edition" />
+<link type="boardgameartist" id="11968" value="Martin Hoffmann" />
+<link type="boardgameartist" id="11902" value="Claus Stephan" />
+<yearpublished value="2009" />
+<productcode value="UPC 4 0025051 740160" />
+<width value="3.7" />
+<length value="4.7" />
+<depth value="0.8" />
+<weight value="0.44375" />
+</item>
+<item type="boardgameversion" id="133112">
+<canonicalname value="Keltis: Igra s kartami / Kartaška igra"></canonicalname>
+<link type="boardgameversion" id="40832" value="Keltis: Das Kartenspiel" inbound="true"/>
+<name type="primary" sortindex="1" value="Slovenian/Croatian edition" />
+<link type="boardgameartist" id="11968" value="Martin Hoffmann" />
+<link type="boardgameartist" id="11902" value="Claus Stephan" />
+<yearpublished value="2010" />
+<productcode value="DRU00XXX" />
+<width value="3.7" />
+<length value="4.7" />
+<depth value="0.8" />
+<weight value="0" />
+</item>
+</versions>
+<statistics page="1">
+<ratings >
+<usersrated value="1860" />
+<average value="6.68988" />
+<bayesaverage value="6.00701" />
+<ranks>
+<rank type="subtype" id="1" name="boardgame" friendlyname="Board Game Rank" value="3203" bayesaverage="6.00701" />
+<rank type="family" id="5499" name="familygames" friendlyname="Family Game Rank" value="1034" bayesaverage="6.11963" />
+</ranks>
+<stddev value="1.26404" />
+<median value="0" />
+<owned value="3049" />
+<trading value="74" />
+<wanting value="59" />
+<wishing value="199" />
+<numcomments value="490" />
+<numweights value="127" />
+<averageweight value="1.4882" />
+</ratings>
+</statistics>
+</item>
+<item type="boardgame" id="423432">
+<thumbnail>https://cf.geekdo-images.com/BoCihTmlH9SQLT51BEOl_A__small/img/rcx6ciVZx4Yh6aEYrpAok2dibF8=/fit-in/200x150/filters:strip_icc()/pic8268132.jpg</thumbnail>
+<image>https://cf.geekdo-images.com/BoCihTmlH9SQLT51BEOl_A__original/img/Ylu6kHDpE6yZ6Q0eNMuMoaWqjJM=/0x0/filters:format(jpeg)/pic8268132.jpg</image>
+<name type="primary" sortindex="1" value="Skull Queen" />
+<description>Heave ho, sailors! Polish the brass, find a dry pair of boots and come aboard! Who wants to be rich by supper?
+
+This stand-in text describes a game of tricks in which every player says up front how each color will go for them, well or badly. Those who know their own cards, and keep to the plan they made, do best in the end.
+
+You&amp;rsquo;re in charge of a small ship with a loud crew, and somebody up the mast has started shouting. The crew has to be in the
+right places before the two ships meet. To begin, each sailor is put on one of five marked places. When you&amp;rsquo;ve no cards left, every sailor who is still aboard earns the number printed under their feet, and the rest earn nothing at all.
+
+There is one round for each player at the table. Add up the rounds, and whoever has the most is the richest sailor in the harbor.
+
+</description>
+<yearpublished value="2024" />
+<minplayers value="2" />
+<maxplayers value="6" />
+<poll name="suggested_numplayers" title="User Suggested Number of Players" totalvotes="19">
+<results numplayers="1">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="0" />
+<result value="Not Recommended" numvotes="10" />
+</results>
+<results numplayers="2">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="2" />
+<result value="Not Recommended" numvotes="9" />
+</results>
+<results numplayers="3">
+<result value="Best" numvotes="1" />
+<result value="Recommended" numvotes="12" />
+<result value="Not Recommended" numvotes="1" />
+</results>
+<results numplayers="4">
+<result value="Best" numvotes="13" />
+<result value="Recommended" numvotes="1" />
+<result value="Not Recommended" numvotes="0" />
+</results>
+<results numplayers="5">
+<result value="Best" numvotes="6" />
+<result value="Recommended" numvotes="7" />
+<result value="Not Recommended" numvotes="1" />
+</results>
+<results numplayers="6">
+<result value="Best" numvotes="1" />
+<result value="Recommended" numvotes="7" />
+<result value="Not Recommended" numvotes="3" />
+</results>
+<results numplayers="6+">
+<result value="Best" numvotes="0" />
+<result value="Recommended" numvotes="0" />
+<result value="Not Recommended" numvotes="7" />
+</results>
+</poll>
+<poll-summary name="suggested_numplayers"  title="User Suggested Number of Players">
+<result name="bestwith" value="Best with 4 players" />
+<result name="recommmendedwith" value="Recommended with 3–6 players" />
+</poll-summary>
+<playingtime value="30" />
+<minplaytime value="30" />
+<maxplaytime value="30" />
+<minage value="8" />
+<poll name="suggested_playerage" title="User Suggested Player Age" totalvotes="1">
+<results>
+<result value="2" numvotes="0" />
+<result value="3" numvotes="0" />
+<result value="4" numvotes="0" />
+<result value="5" numvotes="0" />
+<result value="6" numvotes="0" />
+<result value="8" numvotes="0" />
+<result value="10" numvotes="1" />
+<result value="12" numvotes="0" />
+<result value="14" numvotes="0" />
+<result value="16" numvotes="0" />
+<result value="18" numvotes="0" />
+<result value="21 and up" numvotes="0" />
+</results>
+</poll>
+<poll name="language_dependence" title="Language Dependence" totalvotes="5">
+<results>
+<result level="1" value="No necessary in-game text" numvotes="5" />
+<result level="2" value="Some necessary text - easily memorized or small crib sheet" numvotes="0" />
+<result level="3" value="Moderate in-game text - needs crib sheet or paste ups" numvotes="0" />
+<result level="4" value="Extensive use of text - massive conversion needed to be playable" numvotes="0" />
+<result level="5" value="Unplayable in another language" numvotes="0" />
+</results>
+</poll>
+<link type="boardgamecategory" id="1002" value="Card Game" />
+<link type="boardgamecategory" id="1090" value="Pirates" />
+<link type="boardgamemechanic" id="2014" value="Betting and Bluffing" />
+<link type="boardgamemechanic" id="2040" value="Hand Management" />
+<link type="boardgamemechanic" id="3006" value="Predictive Bid" />
+<link type="boardgamemechanic" id="2686" value="Take That" />
+<link type="boardgamemechanic" id="2009" value="Trick-taking" />
+<link type="boardgamefamily" id="76458" value="Digital Implementations: BrettspielWelt" />
+<link type="boardgamefamily" id="74823" value="Theme: Pirates" />
+<link type="boardgamefamily" id="900001" value="Containers: Tins" />
+<link type="boardgamedesigner" id="13" value="Stefan Dorra" />
+<link type="boardgameartist" id="77480" value="Cinthya Álvarez" />
+<link type="boardgamepublisher" id="38" value="Schmidt Spiele" />
+<link type="boardgamepublisher" id="50209" value="Playte" />
+<link type="boardgamepublisher" id="41167" value="Popcorn Games" />
+<versions><item type="boardgameversion" id="718406">
+<canonicalname value="Skull Queen"></canonicalname>
+<link type="boardgameversion" id="423432" value="Skull Queen" inbound="true"/>
+<name type="primary" sortindex="1" value="EN/FR/GE/IT edition" />
+<link type="boardgameartist" id="77480" value="Cinthya Álvarez" />
+<yearpublished value="2024" />
+<productcode value="49456" />
+<width value="4.72441" />
+<length value="7.08661" />
+<depth value="1.5748" />
+<weight value="0.74296" />
+</item>
+<item type="boardgameversion" id="765295">
+<canonicalname value="스컬퀸"></canonicalname>
+<link type="boardgameversion" id="423432" value="Skull Queen" inbound="true"/>
+<name type="primary" sortindex="1" value="Korean edition" />
+<link type="boardgameartist" id="77480" value="Cinthya Álvarez" />
+<yearpublished value="2025" />
+<productcode value="" />
+<width value="3.93701" />
+<length value="5.51181" />
+<depth value="1.85039" />
+<weight value="0.45856" />
+</item>
+</versions>
+<statistics page="1">
+<ratings >
+<usersrated value="701" />
+<average value="7.27313" />
+<bayesaverage value="5.90532" />
+<ranks>
+<rank type="subtype" id="1" name="boardgame" friendlyname="Board Game Rank" value="3914" bayesaverage="5.90532" />
+<rank type="family" id="5499" name="familygames" friendlyname="Family Game Rank" value="1201" bayesaverage="6.0358" />
+</ranks>
+<stddev value="1.21899" />
+<median value="0" />
+<owned value="1459" />
+<trading value="15" />
+<wanting value="88" />
+<wishing value="301" />
+<numcomments value="147" />
+<numweights value="16" />
+<averageweight value="1.6875" />
+</ratings>
+</statistics>
+</item>
+</items>

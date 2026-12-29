@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><items termsofuse="https://boardgamegeek.com/xmlapi/termsofuse"><item type="boardgameaccessory" id="221005">
+<name type="primary" sortindex="1" value="Codenames: Character Meeples" />
+<description>Wooden meeples standing in for the agents of Codenames.</description>
+<yearpublished value="2017" />
+<link type="boardgameaccessory" id="178900" value="Codenames" inbound="true"/>
+<versions>
+<item type="boardgameaccessoryversion" id="900201">
+<name type="primary" sortindex="1" value="English edition" />
+<yearpublished value="2017" />
+</item>
+</versions>
+<statistics page="1">
+<ratings>
+<usersrated value="12" />
+<average value="7.1" />
+</ratings>
+</statistics>
+</item></items>

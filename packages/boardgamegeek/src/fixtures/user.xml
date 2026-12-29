@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<user id="1234567" name="ExampleMeeple" termsofuse="https://boardgamegeek.com/xmlapi/termsofuse">
+	<firstname value="Invented" />
+	<lastname value="Person" />
+	<avatarlink value="https://example.invalid/avatar.png" />
+	<yearregistered value="2001" />
+	<lastlogin value="2026-01-02" />
+	<stateorprovince value="Nowhere" />
+	<country value="Atlantis" />
+	<webaddress value="https://example.invalid/" />
+	<xboxaccount value="invented-xbox" />
+	<wiiaccount value="" />
+	<psnaccount value="invented-psn" />
+	<battlenetaccount value="" />
+	<steamaccount value="invented-steam" />
+	<traderating value="0" />
+</user>

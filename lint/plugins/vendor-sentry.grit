@@ -1,0 +1,11 @@
+language js
+
+or {
+  JsModuleSource(),
+  JsStringLiteralExpression(),
+  JsTemplateExpression(),
+  TsStringLiteralType()
+} as $specifier where {
+  $specifier <: r"[\"'`]@sentry/[^\"'`]*[\"'`]",
+  register_diagnostic(span=$specifier, message="The Sentry SDK is imported only where an app starts it: in apps/web, src/lib/errors/error-reporting.ts and src/instrumentation.ts on the server, src/lib/errors/browser-error-sdk.ts in the browser, and next.config.ts; in the workers, @meeplewall/worker-runtime's src/error-reporting.ts. Report an error through logError, or a worker's reportError, or add what you need there. The scrub policy is @meeplewall/error-report. A string naming the module counts as an import. See lint/plugins/vendor-sentry.md.", severity="error")
+}

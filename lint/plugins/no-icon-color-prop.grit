@@ -1,0 +1,9 @@
+language js
+
+or {
+  JsxSelfClosingElement(),
+  JsxOpeningElement()
+} as $element where {
+  $element <: r"(?s)<[A-Za-z0-9.]*Icon(?:\s[^>]*)?\scolor=.*",
+  register_diagnostic(span=$element, message="Color an icon from CSS: give it a `className` whose rule sets `color` to a token, and the stroke follows through `currentColor`. The icon library's `color` prop takes any string, so a tone name compiles and draws a broken stroke. See lint/plugins/no-icon-color-prop.md.", severity="error")
+}

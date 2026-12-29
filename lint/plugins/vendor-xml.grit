@@ -1,0 +1,11 @@
+language js
+
+or {
+  JsModuleSource(),
+  JsStringLiteralExpression(),
+  JsTemplateExpression(),
+  TsStringLiteralType()
+} as $specifier where {
+  $specifier <: r"[\"'`](?:fast-xml-parser)(?:/[^\"'`]*)?[\"'`]",
+  register_diagnostic(span=$specifier, message="fast-xml-parser is imported only by @meeplewall/boardgamegeek. Use what that package exports, or add the export there. A string naming the module counts as an import. See lint/plugins/vendor-xml.md.", severity="error")
+}

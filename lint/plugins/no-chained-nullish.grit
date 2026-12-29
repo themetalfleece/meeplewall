@@ -1,0 +1,5 @@
+language js
+
+`$first ?? $second ?? $third` as $chain where {
+  register_diagnostic(span=$chain, message="No chained `??`. Name each candidate and return it behind an early guard. Guard with `!= null` where 0, an empty string or false is a valid value. See lint/plugins/no-chained-nullish.md.", severity="error")
+}

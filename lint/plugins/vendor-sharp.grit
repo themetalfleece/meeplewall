@@ -1,0 +1,11 @@
+language js
+
+or {
+  JsModuleSource(),
+  JsStringLiteralExpression(),
+  JsTemplateExpression(),
+  TsStringLiteralType()
+} as $specifier where {
+  $specifier <: r"[\"'`](?:sharp)(?:/[^\"'`]*)?[\"'`]",
+  register_diagnostic(span=$specifier, message="sharp is imported only by @meeplewall/image-pipeline. Use what that package exports, or add the export there. A string naming the module counts as an import. See lint/plugins/vendor-sharp.md.", severity="error")
+}

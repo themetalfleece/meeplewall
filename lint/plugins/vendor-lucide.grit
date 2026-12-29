@@ -1,0 +1,11 @@
+language js
+
+or {
+  JsModuleSource(),
+  JsStringLiteralExpression(),
+  JsTemplateExpression(),
+  TsStringLiteralType()
+} as $specifier where {
+  $specifier <: r"[\"'`](?:lucide-react)(?:/[^\"'`]*)?[\"'`]",
+  register_diagnostic(span=$specifier, message="lucide-react is imported only by @meeplewall/ui/Icon, which lists the icons in use. Add the icon there. A string naming the module counts as an import. See lint/plugins/vendor-lucide.md.", severity="error")
+}

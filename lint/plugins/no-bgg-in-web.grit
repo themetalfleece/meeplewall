@@ -1,0 +1,11 @@
+language js
+
+or {
+  JsModuleSource(),
+  JsStringLiteralExpression(),
+  JsTemplateExpression(),
+  TsStringLiteralType()
+} as $specifier where {
+  $specifier <: r"[\"'`](?:@meeplewall/boardgamegeek|@meeplewall/collection-sync/(?:collection-sync-service|collection-provider))(?:/[^\"'`]*)?[\"'`]",
+  register_diagnostic(span=$specifier, message="apps/web never calls BGG: only the sync worker does. Queue a sync with @meeplewall/collection-sync/request-sync and read the stored copy from @meeplewall/db. A string naming the module counts as an import. See lint/plugins/no-bgg-in-web.md.", severity="error")
+}

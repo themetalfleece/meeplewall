@@ -1,0 +1,8 @@
+language js
+
+or {
+  `{ $..., ...($test ? $yes : $no), $... }`,
+  `{ $..., ...($test && $value), $... }`
+} as $object where {
+  register_diagnostic(span=$object, message="No conditional object spread. Set the field to `undefined`, or build the object explicitly. Choosing between two whole objects is fine: name the chosen one first, then spread it. See lint/plugins/no-conditional-spread.md.", severity="error")
+}

@@ -1,0 +1,9 @@
+language js
+
+or {
+  JsxSelfClosingElement(),
+  JsxOpeningElement()
+} as $element where {
+  $element <: r"(?s)<[A-Z][A-Za-z0-9.]*(?:\s[^>]*)?\s(?:display|direction|justifyContent|alignItems|wrap|gap)=.*",
+  register_diagnostic(span=$element, message="Layout belongs in the element's CSS module rule, not on component props. Use the spacing tokens for gap. See lint/plugins/no-layout-props.md.", severity="error")
+}

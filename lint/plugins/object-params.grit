@@ -1,0 +1,17 @@
+language js
+
+or {
+  JsFormalParameter(type_annotation=TsTypeAnnotation(ty=TsBooleanType())),
+  JsParameters(items=[
+    ..., JsFormalParameter(type_annotation=TsTypeAnnotation(ty=TsStringType())),
+    ..., JsFormalParameter(type_annotation=TsTypeAnnotation(ty=TsStringType())),
+    ...
+  ]),
+  JsParameters(items=[
+    ..., JsFormalParameter(type_annotation=TsTypeAnnotation(ty=TsNumberType())),
+    ..., JsFormalParameter(type_annotation=TsTypeAnnotation(ty=TsNumberType())),
+    ...
+  ])
+} as $signature where {
+  register_diagnostic(span=$signature, message="Take one options object: a boolean parameter, or two parameters of the same type, is unreadable or swappable at the call site. See typescript-style's `object-params` rule. See lint/plugins/object-params.md.", severity="error")
+}

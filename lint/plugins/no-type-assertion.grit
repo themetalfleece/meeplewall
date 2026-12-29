@@ -1,0 +1,8 @@
+language js
+
+or {
+  TsAsExpression(ty=$type) as $cast where { not $type <: r"const" },
+  TsTypeAssertionExpression() as $cast
+} where {
+  register_diagnostic(span=$cast, message="No type assertions. Parse external data with a schema at the boundary and use its inferred type, or narrow with a type guard. `as const` is allowed. See lint/plugins/no-type-assertion.md.", severity="error")
+}

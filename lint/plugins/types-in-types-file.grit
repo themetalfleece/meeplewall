@@ -1,0 +1,8 @@
+language js
+
+or {
+  TsTypeAliasDeclaration(),
+  TsInterfaceDeclaration()
+} as $declaration where {
+  register_diagnostic(span=$declaration, message="Declare types in the sibling `.types.ts` file, not in a component or hooks file. See typescript-style. See lint/plugins/types-in-types-file.md.", severity="error")
+}

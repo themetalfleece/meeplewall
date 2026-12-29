@@ -1,0 +1,5 @@
+language js
+
+JsSwitchStatement() as $statement where {
+  register_diagnostic(span=$statement, message="Dispatch with an `if`/`return` chain: one `if` per member, then a `never` assertion so a new member fails compilation. `switch` is not used in this codebase. See lint/plugins/no-switch.md.", severity="error")
+}

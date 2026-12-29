@@ -1,0 +1,11 @@
+language js
+
+or {
+  JsPropertyClassMember(),
+  JsMethodClassMember(),
+  TsPropertyParameter()
+} as $member where {
+  $member <: r"(?s)(?:(?:public|private|protected|static|readonly|override|abstract|declare|async)\s+)*_[A-Za-z0-9][A-Za-z0-9_$]*\s*[!?:=(;].*",
+  ! $member <: r"(?s)(?:(?:public|private|protected|static|readonly|override|abstract|declare|async)\s+)*_id\s*[!?:=(;].*",
+  register_diagnostic(span=$member, message="No underscore-prefixed members. Drop the underscore: privacy comes from `private` or `#`. A name an outside system fixes, such as a database's `_id`, is exempt. See lint/plugins/no-underscore-members.md.", severity="error")
+}

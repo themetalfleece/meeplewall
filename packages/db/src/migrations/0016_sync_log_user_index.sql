@@ -1,0 +1,1 @@
+CREATE INDEX "collection_syncs_user_id_queued_at_id_index" ON "collection_syncs" USING btree ("user_id","queued_at","id");

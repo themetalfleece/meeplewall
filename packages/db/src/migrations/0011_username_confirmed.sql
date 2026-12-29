@@ -1,0 +1,1 @@
+ALTER TABLE "bgg_users" ADD COLUMN "username_confirmed" boolean DEFAULT false NOT NULL;

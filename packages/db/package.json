@@ -1,0 +1,188 @@
+{
+  "name": "@meeplewall/db",
+  "description": "The Drizzle tables, their migrations, and one file of queries per subject. Nothing else writes SQL for the site's data.",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./changes": {
+      "types": "./dist/changes.d.ts",
+      "default": "./dist/changes.js"
+    },
+    "./database": {
+      "types": "./dist/database.d.ts",
+      "default": "./dist/database.js"
+    },
+    "./dev/seed": {
+      "types": "./dist/dev/seed.d.ts",
+      "default": "./dist/dev/seed.js"
+    },
+    "./dev/seed-library": {
+      "types": "./dist/dev/seed-library.d.ts",
+      "default": "./dist/dev/seed-library.js"
+    },
+    "./locks": {
+      "types": "./dist/locks.d.ts",
+      "default": "./dist/locks.js"
+    },
+    "./migrate": {
+      "types": "./dist/migrate.d.ts",
+      "default": "./dist/migrate.js"
+    },
+    "./repositories/blocked-usernames": {
+      "types": "./dist/repositories/blocked-usernames.d.ts",
+      "default": "./dist/repositories/blocked-usernames.js"
+    },
+    "./repositories/box-estimate-runs": {
+      "types": "./dist/repositories/box-estimate-runs.d.ts",
+      "default": "./dist/repositories/box-estimate-runs.js"
+    },
+    "./repositories/collection-syncs": {
+      "types": "./dist/repositories/collection-syncs.d.ts",
+      "default": "./dist/repositories/collection-syncs.js"
+    },
+    "./repositories/collections": {
+      "types": "./dist/repositories/collections.d.ts",
+      "default": "./dist/repositories/collections.js"
+    },
+    "./repositories/games": {
+      "types": "./dist/repositories/games.d.ts",
+      "default": "./dist/repositories/games.js"
+    },
+    "./repositories/image-assets": {
+      "types": "./dist/repositories/image-assets.d.ts",
+      "default": "./dist/repositories/image-assets.js"
+    },
+    "./repositories/ip-game-requests": {
+      "types": "./dist/repositories/ip-game-requests.d.ts",
+      "default": "./dist/repositories/ip-game-requests.js"
+    },
+    "./repositories/ip-sync-requests": {
+      "types": "./dist/repositories/ip-sync-requests.d.ts",
+      "default": "./dist/repositories/ip-sync-requests.js"
+    },
+    "./repositories/tags": {
+      "types": "./dist/repositories/tags.d.ts",
+      "default": "./dist/repositories/tags.js"
+    },
+    "./repositories/not-found-games": {
+      "types": "./dist/repositories/not-found-games.d.ts",
+      "default": "./dist/repositories/not-found-games.js"
+    },
+    "./repositories/not-found-usernames": {
+      "types": "./dist/repositories/not-found-usernames.d.ts",
+      "default": "./dist/repositories/not-found-usernames.js"
+    },
+    "./repositories/users": {
+      "types": "./dist/repositories/users.d.ts",
+      "default": "./dist/repositories/users.js"
+    },
+    "./schema/bgg-game-links": {
+      "types": "./dist/schema/bgg-game-links.d.ts",
+      "default": "./dist/schema/bgg-game-links.js"
+    },
+    "./schema/bgg-games": {
+      "types": "./dist/schema/bgg-games.d.ts",
+      "default": "./dist/schema/bgg-games.js"
+    },
+    "./schema/bgg-tags": {
+      "types": "./dist/schema/bgg-tags.d.ts",
+      "default": "./dist/schema/bgg-tags.js"
+    },
+    "./schema/bgg-users": {
+      "types": "./dist/schema/bgg-users.d.ts",
+      "default": "./dist/schema/bgg-users.js"
+    },
+    "./schema/blocked-usernames": {
+      "types": "./dist/schema/blocked-usernames.d.ts",
+      "default": "./dist/schema/blocked-usernames.js"
+    },
+    "./schema/box-estimate-runs": {
+      "types": "./dist/schema/box-estimate-runs.d.ts",
+      "default": "./dist/schema/box-estimate-runs.js"
+    },
+    "./schema/collection-items": {
+      "types": "./dist/schema/collection-items.d.ts",
+      "default": "./dist/schema/collection-items.js"
+    },
+    "./schema/collection-syncs": {
+      "types": "./dist/schema/collection-syncs.d.ts",
+      "default": "./dist/schema/collection-syncs.js"
+    },
+    "./schema/enums": {
+      "types": "./dist/schema/enums.d.ts",
+      "default": "./dist/schema/enums.js"
+    },
+    "./schema/image-assets": {
+      "types": "./dist/schema/image-assets.d.ts",
+      "default": "./dist/schema/image-assets.js"
+    },
+    "./schema/ip-game-requests": {
+      "types": "./dist/schema/ip-game-requests.d.ts",
+      "default": "./dist/schema/ip-game-requests.js"
+    },
+    "./schema/ip-sync-requests": {
+      "types": "./dist/schema/ip-sync-requests.d.ts",
+      "default": "./dist/schema/ip-sync-requests.js"
+    },
+    "./schema/not-found-games": {
+      "types": "./dist/schema/not-found-games.d.ts",
+      "default": "./dist/schema/not-found-games.js"
+    },
+    "./schema/not-found-usernames": {
+      "types": "./dist/schema/not-found-usernames.d.ts",
+      "default": "./dist/schema/not-found-usernames.js"
+    },
+    "./schema/package-shape": {
+      "types": "./dist/schema/package-shape.d.ts",
+      "default": "./dist/schema/package-shape.js"
+    },
+    "./schema/player-count-poll": {
+      "types": "./dist/schema/player-count-poll.d.ts",
+      "default": "./dist/schema/player-count-poll.js"
+    },
+    "./schema/user-collections": {
+      "types": "./dist/schema/user-collections.d.ts",
+      "default": "./dist/schema/user-collections.js"
+    },
+    "./shelves": {
+      "types": "./dist/shelves.d.ts",
+      "default": "./dist/shelves.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/test-database.d.ts",
+      "default": "./dist/testing/test-database.js"
+    },
+    "./testing/vitest": {
+      "types": "./dist/testing/vitest.d.ts",
+      "default": "./dist/testing/vitest.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src/migrations"
+  ],
+  "scripts": {
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "generate": "drizzle-kit generate",
+    "db:check": "node scripts/check-drift.ts"
+  },
+  "devDependencies": {
+    "@meeplewall/config": "workspace:*",
+    "@types/node": "catalog:dev",
+    "drizzle-kit": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  },
+  "dependencies": {
+    "@meeplewall/jobs": "workspace:*",
+    "@types/pg": "catalog:",
+    "drizzle-orm": "catalog:",
+    "pg": "catalog:",
+    "zod": "catalog:"
+  }
+}

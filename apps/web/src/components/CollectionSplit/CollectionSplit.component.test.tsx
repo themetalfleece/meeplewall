@@ -48,7 +48,7 @@ const { CollectionGamePageSkeleton } = await import(
 const { GamePane } = await import("./GamePane.component");
 const { GameArrival } = await import("./GameArrival.component");
 const { GameSettled } = await import("./GameSettled.component");
-const { SHEET_QUERY } = await import(
+const { CLOSE_GAME_LABEL, SHEET_QUERY } = await import(
   "@/components/GameSheet/GameSheet.constants"
 );
 const { GameOpening } = await import("./GameOpening");
@@ -361,6 +361,18 @@ function buttonNamed(name: string): HTMLButtonElement {
   );
   if (button === undefined) {
     throw new Error(`No button named ${name}`);
+  }
+
+  return button;
+}
+
+/** The X in the pane's corner. */
+function closeButton(): HTMLButtonElement {
+  const button = container.querySelector<HTMLButtonElement>(
+    `[data-open] button[aria-label="${CLOSE_GAME_LABEL}"]`
+  );
+  if (button === null) {
+    throw new Error("No button that closes the game");
   }
 
   return button;
@@ -2127,6 +2139,30 @@ describe("CollectionSplit's opening from the collection", () => {
 
     expect(status()?.textContent).toBe("");
   });
+
+  it("says nothing more of the game on its way when the X closes the one the pane shows", async () => {
+    const arrival = new Promise<void>(() => undefined);
+    navigation.push.mockImplementation(() => goTo("there"));
+    render({ probe: <RouteProbe arrival={arrival} /> });
+    await act(async () => {
+      linkNamed("Next").dispatchEvent(
+        new MouseEvent("click", {
+          bubbles: true,
+          cancelable: true,
+          button: 0,
+          detail: 1,
+        })
+      );
+    });
+    const status = () => container.querySelector('[role="status"]');
+    expect(status()?.textContent).toBe("Loading Charlie\u2026");
+
+    // The router navigates in a transition of its own, so the close never waits for it.
+    navigation.push.mockImplementation(() => undefined);
+    click({ target: closeButton() });
+
+    expect(status()?.textContent).toBe("");
+  });
 });
 
 describe("CollectionSplit's sheet closing", () => {
@@ -2253,6 +2289,46 @@ describe("CollectionSplit's closing, before the router has the collection", () =
     press({ target: input(), key: "Escape" });
 
     expect(document.activeElement?.id).toBe("collection-view");
+  });
+
+  it("closes from the X in the pane's corner as the way back does, focus moving to the entry", () => {
+    render();
+
+    click({ target: closeButton() });
+
+    expect(pane().hasAttribute("data-game-closing")).toBe(true);
+    expect(document.activeElement).toBe(linkNamed("Bravo"));
+    expect(navigation.push).toHaveBeenCalledExactlyOnceWith(
+      "/u/ann?sort=year",
+      { scroll: false }
+    );
+  });
+
+  it("slides the sheet out for a press on the X, and closes it with no slide for a key", () => {
+    isWide = false;
+    vi.useFakeTimers();
+    document.documentElement.style.setProperty(
+      "--ds-duration-sheet-exit",
+      "200ms"
+    );
+    render();
+
+    click({ target: closeButton() });
+    expect(pane().style.transform).toBe("translateY(100%)");
+    expect(navigation.push).not.toHaveBeenCalled();
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    expect(navigation.push).toHaveBeenCalledOnce();
+
+    act(() => {
+      root.unmount();
+    });
+    root = createRoot(container);
+    navigation.push.mockReset();
+    render();
+    click({ target: closeButton(), isByKeyboard: true });
+    expect(navigation.push).toHaveBeenCalledOnce();
   });
 
   it("closes once until the router has the collection", () => {

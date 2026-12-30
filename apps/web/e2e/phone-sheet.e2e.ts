@@ -6,7 +6,10 @@ import {
   SHOW_FLAT_LABEL,
   TURN_BUTTONS,
 } from "../src/components/GameBoxViewer/GameBoxViewer.constants";
-import { SHEET_HANDLE_LABEL } from "../src/components/GameSheet/GameSheet.constants";
+import {
+  CLOSE_GAME_LABEL,
+  SHEET_HANDLE_LABEL,
+} from "../src/components/GameSheet/GameSheet.constants";
 import { routes } from "../src/lib/navigation/route-params";
 import {
   expect as browserExpect,
@@ -400,3 +403,37 @@ test("takes a sheet caught as it moves from where it stands, sliding in, steppin
   });
   expect(Math.abs((await topOfSheet()) - standing)).toBeLessThanOrEqual(24);
 });
+
+for (const viewport of [
+  SMALLEST_PHONE,
+  { width: 768, height: 1024 },
+  { width: 1200, height: 800 },
+  { width: 1600, height: 900 },
+]) {
+  test(`closes the game from the X in its corner, clear of the way back and in reach as the game scrolls, at ${viewport.width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(gamePath);
+    const pane = page.locator("[data-game-pane][data-open]");
+    const close = pane.getByRole("button", { name: CLOSE_GAME_LABEL });
+    const back = pane.getByRole("link", { name: /^Back to/ });
+    await waitForHydratedEffects(back);
+
+    const button = await boxOf(close);
+    expect(button.x + button.width).toBeLessThanOrEqual(viewport.width);
+    const link = await boxOf(back);
+    expect(
+      link.x + link.width <= button.x || link.y >= button.y + button.height
+    ).toBe(true);
+
+    await pane.evaluate((element) => {
+      element.scrollTop = element.scrollHeight;
+    });
+    await expect(close).toBeInViewport({ ratio: 1 });
+    await close.click();
+
+    await expect(pane).toHaveCount(0);
+    await expect(page).toHaveURL(new RegExp(`${collectionPath}$`));
+  });
+}

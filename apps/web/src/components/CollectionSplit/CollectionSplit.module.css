@@ -129,7 +129,8 @@
     );
     overflow-y: auto;
     overscroll-behavior: contain;
-    scroll-padding-block-start: var(--sheet-bar-block-size);
+    /* Past the button that closes the game, which hangs below the bar. */
+    scroll-padding-block-start: 56px;
     scroll-padding-block-end: calc(100dvh - var(--sheet-shown));
     border-start-start-radius: var(--ds-radius-surface);
     border-start-end-radius: var(--ds-radius-surface);
@@ -190,6 +191,11 @@
 }
 
 @media (min-width: 1200px) {
+  /* The nav above the game keeps clear of the button that closes it, in the pane's corner. */
+  .region > nav:first-child {
+    padding-inline-end: 48px;
+  }
+
   /* With a game open, the frame widens to the window, up to 1600 px, header and footer too. */
   :global(body):has(.pane[data-open]:not([data-game-closing])) {
     --ds-frame-max-inline-size: 1600px;
@@ -229,6 +235,8 @@
     block-size: 100svh;
     overflow-y: auto;
     scrollbar-gutter: stable;
+    /* Keeps a focused control clear of the button that closes the game. */
+    scroll-padding-block-start: 48px;
     padding-inline-start: var(--ds-space-2);
     /*
      * An overlay scroll bar, as Edge draws, takes no gutter and lies over the pane's edge, so the

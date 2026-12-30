@@ -99,6 +99,8 @@ export interface GameLoading {
   isOpening: boolean;
   /** Ends the wait once the pane shows what was opened (`GameArrivedContext`). */
   arrive: () => void;
+  /** Forgets it as the game the pane shows closes (`ForgetOpeningContext`). */
+  forget: () => void;
   /** Gives up the game still on its way (`CancelOpeningContext`), saying whether there was one. */
   cancel: (options?: CancelOptions) => boolean;
 }

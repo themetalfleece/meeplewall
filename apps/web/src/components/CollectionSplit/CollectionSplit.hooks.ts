@@ -148,6 +148,9 @@ export const GameAwaitedContext = createContext(false);
  */
 export const GameArrivedContext = createContext<() => void>(() => undefined);
 
+/** Forgets a game on its way as the one the pane shows closes, the status line with it. */
+export const ForgetOpeningContext = createContext<() => void>(() => undefined);
+
 /** How far, in px, a pane's top may sit from the window's and still be at its top. */
 const PANE_AT_TOP_PX = 1;
 
@@ -349,6 +352,12 @@ export function useCollectionLinks(): GameLoading {
   const [arrive] = useState(() => () => {
     held.arrive();
     setIsAwaiting(false);
+  });
+  const [forget] = useState(() => () => {
+    arrive();
+    setPendingName(null);
+    setPendingLink(null);
+    setIsFromCollection(false);
   });
   // A game is on its way while the router's navigation to it is: a close, or an Escape that
   // cancelled the game, holds no link, so neither marks anything busy.
@@ -631,6 +640,7 @@ export function useCollectionLinks(): GameLoading {
     pathname: pendingLink?.pathname ?? null,
     isOpening: (isLoading && isFromCollection) || isSkeletonLeaving,
     arrive,
+    forget,
     cancel,
   };
 }
@@ -894,6 +904,7 @@ export function useGamePane() {
   const isLoading = use(GameLoadingContext);
   const arrive = use(GameArrivedContext);
   const cancelOpening = use(CancelOpeningContext);
+  const forgetOpening = use(ForgetOpeningContext);
   const held = use(HeldNavigationsContext);
 
   useLayoutEffect(() => {
@@ -976,8 +987,12 @@ export function useGamePane() {
     if (pane?.hasAttribute(GAME_CLOSING_ATTRIBUTE) === false) {
       noteNavigation();
     }
-    // A game still streaming in is no longer awaited.
-    arrive();
+    // Neither this game, still streaming in, nor another on its way is awaited any more.
+    if (path === null || path.gameSegment === null) {
+      arrive();
+    } else {
+      forgetOpening();
+    }
     if (pane !== null) {
       closePane({
         pane,

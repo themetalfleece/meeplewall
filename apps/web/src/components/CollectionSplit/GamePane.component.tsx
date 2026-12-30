@@ -1,6 +1,7 @@
 "use client";
 
 import { use, useId } from "react";
+import { CloseGameButton } from "@/components/GameSheet/CloseGameButton.component";
 import { SHEET_HEIGHTS } from "@/components/GameSheet/GameSheet.constants";
 import { useSheetIndex } from "@/components/GameSheet/GameSheet.hooks";
 import { SheetHandle } from "@/components/GameSheet/SheetHandle.component";
@@ -20,7 +21,7 @@ import { SplitDivider } from "./SplitDivider.component";
 /**
  * The open game beside the collection: the divider, then the pane, which scrolls on its own below
  * the header and closes on Escape from anywhere on the page, except a text field or an Escape
- * something else took. Below 1200 px it is a sheet over the collection, at the height the visit
+ * something else took, or on the X in its corner. Below 1200 px it is a sheet over the collection, at the height the visit
  * keeps, under a handle that drags and steps it. It is busy while a game the visitor opened is
  * on its way, until the pane shows it, and dims only while the router navigates to it. A game
  * opened from the pane that could not be loaded is told above the one it still shows.
@@ -53,7 +54,9 @@ export function GamePane({ children, isOpening = false }: GamePaneProps) {
         }
         onKeyDown={handleKeyDown}
       >
-        <SheetHandle sheetRef={paneRef} sheetId={paneId} onClose={closeGame} />
+        <SheetHandle sheetRef={paneRef} sheetId={paneId} onClose={closeGame}>
+          <CloseGameButton onClose={closeGame} />
+        </SheetHandle>
         <ClosePaneContext value={closeGame}>
           {isToldAbove && (
             <GameFailureNotice failure={failure} isAlone={false} />

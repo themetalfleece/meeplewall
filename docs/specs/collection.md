@@ -224,6 +224,6 @@ The bot check's place under Rules: `apps/web/src/components/Turnstile/Turnstile.
 
 The _View on BoardGameGeek_ rule under Rules: `apps/web/src/components/CollectionBrowser/CollectionBrowser.component.test.tsx`: "leads from beside the title to the same collection on BGG".
 
-Its hiding beside an open game: `apps/web/e2e/close-scroll.e2e.ts`: "leaves one link to BoardGameGeek, the game's, until it closes".
+Its hiding beside an open game, in Chromium by `apps/web/e2e/close-scroll.e2e.ts`: _leaves one link to BoardGameGeek, the game's, until it closes_.
 
 The _Copy link_ rule under Rules: `apps/web/src/components/CollectionBrowser/CollectionBrowser.component.test.tsx`: "copies the collection's plain address whatever is picked, and says so for a moment"; "shows the link to copy by hand where the browser refuses". The one name for a term BGG files twice: `packages/db/src/repositories/tags.test.ts`: "lists a name BGG spells two ways once, as its category does"; "lists a name BGG files as a category and a mechanic once, under one id on every game"; `apps/web/src/components/GameDetail/GameDetail.data.test.ts`: "lists categories and mechanics by name as one, each term once, one to filter by with its id".

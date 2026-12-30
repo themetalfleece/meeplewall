@@ -20,6 +20,13 @@ Verdicts: **upstream** (holds for any project on this stack, send it back), **pr
 - **Why:** A skill for something absent only costs reading.
 - **Verdict:** project-only.
 
+## Sentry's request counts are switched off
+
+- **Files:** `skills/vendor-sentry/SKILL.md`
+- **Change:** The `Http` integration counts requests as sessions by default, and does so only with a release.
+- **Why:** The count left the web server although no sessions are meant to, and made a test fail in CI alone.
+- **Verdict:** project only.
+
 ## No pointers to the pruned skills
 
 - **Files:** `skills/caching/SKILL.md`, `skills/agent-vendor-skills/SKILL.md`, `skills/performance/SKILL.md`, `skills/privacy/SKILL.md`, `skills/system-design/SKILL.md`, `skills/ui-marketing/SKILL.md`, `skills/typescript-style/rules/import-boundaries.md`, `skills/react-performance/rules/bundle-conditional.md`, `skills/react-performance/rules/bundle-defer-third-party.md`, `skills/react-performance/rules/bundle-dynamic-imports.md`

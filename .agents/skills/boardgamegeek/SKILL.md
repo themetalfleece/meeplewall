@@ -28,7 +28,7 @@ The `/about` and `/privacy` pages in `apps/web` say what we fetch from BGG and w
 ## Quirks
 
 - **Numbers arrive as strings, and `0` or `""` means unknown.** The schemas map those to `null`.
-- **Version dimensions are contributor-entered with no unit.** Some editions are in inches, some in centimetres. A version whose largest side is over 15 is read as centimetres, otherwise as inches (no boxed game is over about 15in).
+- **Version dimensions are contributor-entered with no unit.** Some editions are in inches, some in centimetres. A version whose largest side is at most 15 is read as inches, up to 50 as centimetres, and over that as millimetres: whole numbers as they are, others as millimetres BGG divided by 2.54. One no game box could have in any of them counts as having no dimensions.
 
 ## What is blocked
 

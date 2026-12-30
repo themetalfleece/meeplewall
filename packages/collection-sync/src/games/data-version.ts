@@ -4,7 +4,7 @@
  * refetches every game stored by an earlier version, in the background. A change to the box size
  * estimate alone needs no BGG request and raises `BOX_ESTIMATE_VERSION` instead.
  */
-export const GAME_DATA_VERSION = 1;
+export const GAME_DATA_VERSION = 2;
 
 /**
  * The version of what is stored of a collection's items from BGG's `collection` answer. Raise it by

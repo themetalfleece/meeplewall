@@ -27,8 +27,8 @@ SIGTERM or SIGINT stops the runner after the job in hand (re-renders and the rec
 
 - **One runs at a time, by the lock.** Its BGG throttle (the boardgamegeek skill's "Rate limit") lives in the process, so a second one running would double the load.
 - **`src/env.ts` is the worker's only `process.env` reader.** No defaults. Scripts read through `scripts/read-variable.ts`.
-- **`/healthz` is 200 only while the runner runs and Postgres answers in 2 seconds.** It starts after the lock, so deploy stop-first: a new worker waiting behind the old one never turns healthy.
+- **`/healthz` is 200 only while the runner runs and Postgres answers in 2 seconds.** So is a worker waiting for the lock (`onStandby`), so a deploy may start the new one first.
 
 ## Tests
 
-`bgg-collection.e2e.test.ts` and `bgg-thing.e2e.test.ts` call XMLAPI2 live and run only through `pnpm test:live`, never in `pnpm test` (the testing skill's "Live suites"). The lock is tested in `packages/db`, the jobs in `packages/collection-sync`.
+`bgg-collection.e2e.test.ts` and `bgg-thing.e2e.test.ts` call XMLAPI2 live and run only through `pnpm test:live`, never in `pnpm test` (the testing skill's "Live suites"). `handover.test.ts` has a second real worker take over from the first. The lock is tested in `packages/db`, the jobs in `packages/collection-sync`.

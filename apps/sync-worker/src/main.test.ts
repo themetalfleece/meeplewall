@@ -44,6 +44,7 @@ describe("the sync worker's entry", () => {
       throw new Error("The silent ingest has no port");
     }
     const databasePort = await closedPort();
+    const healthPort = await closedPort();
 
     const child = spawn(process.execPath, ["src/main.ts"], {
       cwd: appDirectory,
@@ -54,7 +55,7 @@ describe("the sync worker's entry", () => {
         BGG_API_TOKEN: "a-bgg-token",
         WEB_INTERNAL_URL: "http://127.0.0.1:1",
         INTERNAL_REVALIDATE_SECRET: "a-revalidate-secret-of-at-least-32-chars",
-        SYNC_WORKER_HEALTH_PORT: "1",
+        SYNC_WORKER_HEALTH_PORT: String(healthPort),
         LOG_LEVEL: "error",
         SENTRY_DSN: `http://e2epublickey@127.0.0.1:${address.port}/1`,
       },
@@ -88,6 +89,7 @@ describe("the sync worker's entry", () => {
     });
 
     expect(output).toContain('"message":"Sync worker crashed"');
+    expect(output).toContain(`ECONNREFUSED 127.0.0.1:${databasePort}`);
     expect(requests).toBe(1);
     expect(exit.code).toBe(1);
     expect(

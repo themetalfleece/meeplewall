@@ -1,0 +1,31 @@
+.hint {
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+  border-radius: var(--ds-radius-surface);
+  background: var(--ds-surface-raised);
+}
+
+.text {
+  margin: 0;
+}
+
+.example {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--ds-text-muted);
+}
+
+.old {
+  text-decoration-thickness: 2px;
+}
+
+.address {
+  color: var(--ds-text);
+}
+
+.new {
+  font-weight: 500;
+  text-decoration: underline 2px var(--ds-accent);
+  text-underline-offset: 4px;
+}

@@ -118,6 +118,7 @@ export const AROUND_THE_SITE_FLOWS: FlowGroup = {
           "/u/[uId]",
           "/collection/user/[uId]",
           "/profile/[uId]/[[...section]]",
+          "/user/[uId]/[[...section]]",
         ],
       },
       steps: [

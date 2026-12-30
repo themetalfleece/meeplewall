@@ -9,6 +9,7 @@ for (const path of [
   `/profile/${SEED_USERNAME}`,
   `/profile/${SEED_USERNAME}/games`,
   `/profile/${SEED_USERNAME}/games/owned?page=2`,
+  `/user/${SEED_USERNAME}`,
 ]) {
   test(`sends BGG's ${path} on to the collection`, async ({ request }) => {
     const response = await request.get(path, { maxRedirects: 0 });

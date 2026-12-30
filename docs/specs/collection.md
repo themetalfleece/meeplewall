@@ -71,7 +71,7 @@ A visitor sees one BGG user's collection as a wall of boxes they can browse, nar
 
 - A username is matched without regard to case; the page shows BGG's own spelling once a sync has learnt it (`sync.md` 19), and until then the first one typed here.
 - An address whose username no BGG account could have, such as an email address, answers 404 with `noindex` before the page renders, as a game page does for a malformed id, and asks nothing of the database or BGG.
-- BGG's own addresses of a user's collection (`/collection/user/<name>`) and profile (`/profile/<name>`, and any page under it) redirect permanently to the collection here, without BGG's query.
+- BGG's own addresses of a user's collection (`/collection/user/<name>`) and profile (`/profile/<name>` or `/user/<name>`, and any page under either) redirect permanently to the collection here, without BGG's query.
 - An address that spells the username in another case than the stored one redirects temporarily to the stored spelling, the game and the query kept. A collection page open when a sync learns another spelling moves to it the same way.
 - A change to a stored collection, a correction made by hand included, shows on the next request for it.
 - A collection that updates by itself does so at most every 3 seconds, and less often past 300 games: one second more for each further 100.

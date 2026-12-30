@@ -1,9 +1,12 @@
+/* A host is one long word, so it breaks where large text on a narrow phone needs it to. */
 .hint {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   padding: 16px 20px;
   border-radius: var(--ds-radius-surface);
   background: var(--ds-surface-raised);
+  overflow-wrap: anywhere;
 }
 
 .text {
@@ -12,7 +15,6 @@
 
 .example {
   margin: 0;
-  overflow-wrap: anywhere;
   color: var(--ds-text-muted);
 }
 
@@ -25,7 +27,7 @@
 }
 
 .new {
-  font-weight: 500;
+  font-weight: var(--ds-font-weight-medium);
   text-decoration: underline 2px var(--ds-accent);
   text-underline-offset: 4px;
 }

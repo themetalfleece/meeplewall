@@ -749,6 +749,18 @@ describe("CollectionBrowser's filters by play", () => {
   });
 });
 
+describe("CollectionBrowser's link to BoardGameGeek", () => {
+  it("leads from beside the title to the same collection on BGG", () => {
+    renderBrowser();
+
+    const link = container.querySelector("header a");
+    expect(link?.textContent).toBe("View on BoardGameGeek");
+    expect(link?.getAttribute("href")).toBe(
+      "https://boardgamegeek.com/collection/user/Alice"
+    );
+  });
+});
+
 describe("CollectionBrowser's copy link", () => {
   function copyButton(): HTMLButtonElement {
     const found = container.querySelector<HTMLButtonElement>("header button");
@@ -1470,7 +1482,7 @@ describe("CollectionBrowser's empty states", () => {
 
     expect(container.textContent).not.toContain("No games");
     expect(container.querySelector("header")?.textContent).toBe(
-      "Alice’s collectionCopy linkCopied"
+      "Alice’s collectionCopy linkCopiedView on BoardGameGeek"
     );
     expect(container.textContent).toContain("Updated just now");
   });

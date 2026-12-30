@@ -114,6 +114,8 @@ describe("redactUsernamePaths", () => {
       "https://boardgamegeek.com/collection/user/seed-user?own=1",
       "https://boardgamegeek.com/collection/user/:uId?own=1",
     ],
+    ["/profile/seed-user/games", "/profile/:uId/games"],
+    ["/user/seed-user", "/user/:uId"],
     ["/api/sync/seed-user", "/api/sync/:uId"],
     ["/api/refresh/seed-user", "/api/refresh/:uId"],
     ["/api/view/seed-user", "/api/view/:uId"],

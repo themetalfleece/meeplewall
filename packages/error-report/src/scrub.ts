@@ -47,12 +47,12 @@ export const FILTERED = "[Filtered]";
 /**
  * Every route whose next segment is a BGG username: a collection and its game pages
  * (`/u/<name>`, `/u/<name>/g/<id>`), the old collection address (`/collection/user/<name>`, which
- * is also BGG's own) and the sync, refresh and view routes (`/api/sync|refresh|view/<name>`). A
+ * is also BGG's own), BGG's profile addresses (`/profile/<name>`, `/user/<name>`) and the sync, refresh and view routes (`/api/sync|refresh|view/<name>`). A
  * segment that is already a route pattern (`[uId]`, `:uId`) is left as it is. A new route with a
  * username in its path is added here.
  */
 const USERNAME_PATH =
-  /(\/(?:u|collection\/user|api\/(?:sync|refresh|view))\/)(?![[:])[^/?#\s"'`<>]+/g;
+  /(\/(?:u|collection\/user|user|profile|api\/(?:sync|refresh|view))\/)(?![[:])[^/?#\s"'`<>]+/g;
 
 /** The query value a BGG request names a user in: `username=` for a collection, `/user?name=` for the user. */
 const USERNAME_QUERY = /([?&;]username=|\/user\?name=)[^&#\s"'`<>]*/gi;

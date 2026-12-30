@@ -121,9 +121,9 @@ describe("CollectionSectionSkeleton", () => {
     ).toBeTruthy();
   });
 
-  it("carries no made-up figure or line in its HTML, only the title's real words and the copy button's", () => {
+  it("carries no made-up figure or line in its HTML, only the title's real words and its buttons'", () => {
     expect(sectionText(renderSkeleton())).toBe(
-      "alice b’s collectionCopy linkCopied"
+      "alice b’s collectionCopy linkCopiedView on BoardGameGeek"
     );
   });
 

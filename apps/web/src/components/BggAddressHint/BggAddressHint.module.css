@@ -1,0 +1,33 @@
+/* A host is one long word, so it breaks where large text on a narrow phone needs it to. */
+.hint {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 16px 20px;
+  border-radius: var(--ds-radius-surface);
+  background: var(--ds-surface-raised);
+  overflow-wrap: anywhere;
+}
+
+.text {
+  margin: 0;
+}
+
+.example {
+  margin: 0;
+  color: var(--ds-text-muted);
+}
+
+.old {
+  text-decoration-thickness: 2px;
+}
+
+.address {
+  color: var(--ds-text);
+}
+
+.new {
+  font-weight: var(--ds-font-weight-medium);
+  text-decoration: underline 2px var(--ds-accent);
+  text-underline-offset: 4px;
+}

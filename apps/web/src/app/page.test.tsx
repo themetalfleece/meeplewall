@@ -17,10 +17,12 @@ vi.mock("@/lib/collection/curated-collections", () => ({
   ],
 }));
 
+vi.stubEnv("SITE_URL", "https://shelf.example");
+
 const { default: HomePage } = await import("./page");
 
 describe("HomePage", () => {
-  it("says what Meeplewall does, then shows the username field and the curated collections", () => {
+  it("says what Meeplewall does, then shows the username field, the curated collections and the address hint", () => {
     Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
     const container = document.createElement("div");
     const root = createRoot(container);
@@ -38,6 +40,9 @@ describe("HomePage", () => {
         link.getAttribute("href")
       )
     ).toEqual(["/u/alice", "/u/bob"]);
+    expect(container.querySelector("aside")?.textContent).toContain(
+      "Replace boardgamegeek.com with shelf.example"
+    );
 
     act(() => {
       root.unmount();

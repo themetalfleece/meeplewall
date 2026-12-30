@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { BggAddressHint } from "@/components/BggAddressHint/BggAddressHint.component";
 import { CuratedCollections } from "@/components/CuratedCollections/CuratedCollections.component";
 import { HomeShelf } from "@/components/HomeShelf/HomeShelf.component";
 import { MAIN_CONTENT_ID } from "@/components/SkipLink/SkipLink.constants";
 import { UsernameForm } from "@/components/UsernameForm/UsernameForm.component";
 import { CURATED_COLLECTIONS } from "@/lib/collection/curated-collections";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/config/brand";
+import { siteUrl } from "@/lib/config/env";
 import { routes } from "@/lib/navigation/route-params";
 import { pageMetadata } from "@/lib/next/metadata";
 import styles from "./page.module.css";
@@ -32,6 +34,7 @@ export default function HomePage() {
         <HomeShelf />
       </section>
       <CuratedCollections collections={CURATED_COLLECTIONS} />
+      <BggAddressHint siteHost={siteUrl().host} />
     </main>
   );
 }

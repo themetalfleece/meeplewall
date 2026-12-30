@@ -71,6 +71,7 @@ A visitor sees one BGG user's collection as a wall of boxes they can browse, nar
 
 - A username is matched without regard to case; the page shows BGG's own spelling once a sync has learnt it (`sync.md` 19), and until then the first one typed here.
 - An address whose username no BGG account could have, such as an email address, answers 404 with `noindex` before the page renders, as a game page does for a malformed id, and asks nothing of the database or BGG.
+- BGG's own addresses of a user's collection (`/collection/user/<name>`) and profile (`/profile/<name>` or `/user/<name>`, and any page under either) redirect permanently to the collection here, without BGG's query.
 - An address that spells the username in another case than the stored one redirects temporarily to the stored spelling, the game and the query kept. A collection page open when a sync learns another spelling moves to it the same way.
 - A change to a stored collection, a correction made by hand included, shows on the next request for it.
 - A collection that updates by itself does so at most every 3 seconds, and less often past 300 games: one second more for each further 100.
@@ -93,6 +94,7 @@ A visitor sees one BGG user's collection as a wall of boxes they can browse, nar
 - The collection's update time and its refresh button take one line at rest. On a phone the button is an icon, named _Refresh from BGG_, and shows its words when it offers another try. The button's icon turns from the press until the sync ends, or stands still in the accent colour under reduced motion, and the button keeps its size.
 - A bot check that needs the visitor's answer shows right under that line, and the page scrolls only as far as it takes to show the whole of it, or not at all while the visitor is in a field or on a link. Behind a game open on a phone it still shows there, scrolled clear of the game. A visitor who leaves the page before answering is asked at the end of the page they went to, which neither scrolls nor takes focus.
 - _Copy link_ beside the title copies the collection's plain address, with no shelves, search, filters, sort, view or open game, since the address bar already holds the one with them, and says _Copied_ for two seconds. Where the browser refuses to copy, it shows the link to copy by hand.
+- _View on BoardGameGeek_ beside the title leads to the same collection there. It hides while a game is open beside the collection, whose own link of that name leads to the game.
 - _Clear filters_ stands on a _Filters_ line over the search, filled with the accent, whenever a search or filter is set. Beside the games that line stays in sight as the filters scroll; on a phone the button is in the filters' dialog.
 - The weight filter is a range on BGG's 1 to 5 scale in steps of 0.5. A weight in the address snaps to the nearest step within 1 to 5, and a minimum above the maximum is swapped. A game with no weight is left out while the filter is set.
 - The rating filter is a lowest rating, _5+_ to _9.5+_ in steps of 0.5. Any other value in the address is ignored. It reads the owner's own vote where they gave one, so a game BGG averages at 8 that the owner rated 6 counts as 6, and BGG's average otherwise. A game with neither is left out while the filter is set. The two rating sorts stay apart: BGG rating sorts by the average alone, the owner's rating by the vote alone.
@@ -155,6 +157,7 @@ A visitor sees one BGG user's collection as a wall of boxes they can browse, nar
 - 2026-12-26. A key opens and closes a game at once, with no travelling box and no slide, since a keyboard repeats an action often and has no place on screen to follow; "Updated" times are on the reader's clock; a failed first sync leaves no placeholder.
 - 2026-12-29. While BGG is still preparing a collection the page says so, since that wait can now last many minutes.
 - 2026-12-29. A phone's sort and filters open in a dialog in place of a fold over the games, and its search and filter button stay in reach as the games scroll, since a long list leaves both far above. The update time and its refresh button lose their card and take one line.
+- 2026-12-30. BGG's profile addresses lead to the collection, as its collection addresses do, so either link works with the site's name in place of BGG's.
 - 2026-12-30. A bot check that needs an answer shows next to what asked for it, since at the page's end it took the visitor away from it. The refresh button's icon is the spinner, so waiting shows where the visitor pressed.
 
 ## Proved by
@@ -207,6 +210,8 @@ A visitor sees one BGG user's collection as a wall of boxes they can browse, nar
 
 The spelling rule under Rules: `apps/web/src/proxy.test.ts`: "temporarily redirects a collection spelt in another case to the stored spelling, keeping the query"; "fixes a game's username spelling and its slug in one temporary hop"; "lets the stored spelling and a user not stored yet through to the page".
 
+The BGG address rule under Rules: `apps/web/src/lib/server/collection-redirect.test.ts`: "permanently redirects a plain name to its shelf"; "passes an invalid name through for the shelf to reject". Also in Chromium against the standalone build, `apps/web/e2e/bgg-addresses.e2e.ts` (title in italics): _sends BGG's ${path} on to the collection_.
+
 The malformed username rule under Rules: `apps/web/src/proxy.test.ts`: "answers the malformed username in %j with the 404 page, reading nothing". Also in Chromium against the standalone build, `apps/web/e2e/page-views.e2e.ts` (title in italics): _counts a malformed username's collection address as the fixed route, never the name typed_.
 
 The _Clear filters_ and picked button rules under Rules, in Chromium against the standalone build, `apps/web/e2e/clear-filters.e2e.ts` (titles in italics): _keeps Clear filters pressable at the end of the filters_; _stops every field reached backwards below the pinned line with text at 200%_; _fills a picked choice, each with its neighbours' colour apart, and leaves Any plain_.
@@ -216,5 +221,9 @@ The phone's search and filters rule under Rules: `apps/web/src/components/Collec
 The refresh line rule under Rules: `apps/web/src/components/SyncWatcher/SyncWatcher.data.test.ts`: "is true for a label that offers another try, which a phone shows in words". Also in Chromium against the standalone build, `apps/web/e2e/phone-filters.e2e.ts` (title in italics): _keeps the update time and its refresh button on one line at 320 px_; and `apps/web/e2e/bot-check.e2e.ts`: _shows the check a refresh needs right under the refresh line, without scrolling the page, its button's icon turning_.
 
 The bot check's place under Rules: `apps/web/src/components/Turnstile/Turnstile.component.test.tsx`: "shows a challenge in the place of the action that asked, not at the page's end"; "shows a challenge at the page's end when its place is not rendered"; "asks again at the page's end, taking no focus, when its place leaves before the check settles"; "takes no focus at the page's end when its place leaves while the script loads". In `apps/web/e2e/bot-check.e2e.ts`: _shows the check above a game open over the collection on a phone_.
+
+The _View on BoardGameGeek_ rule under Rules: `apps/web/src/components/CollectionBrowser/CollectionBrowser.component.test.tsx`: "leads from beside the title to the same collection on BGG".
+
+Its hiding beside an open game, in Chromium by `apps/web/e2e/close-scroll.e2e.ts`: _leaves one link to BoardGameGeek, the game's, until it closes_.
 
 The _Copy link_ rule under Rules: `apps/web/src/components/CollectionBrowser/CollectionBrowser.component.test.tsx`: "copies the collection's plain address whatever is picked, and says so for a moment"; "shows the link to copy by hand where the browser refuses". The one name for a term BGG files twice: `packages/db/src/repositories/tags.test.ts`: "lists a name BGG spells two ways once, as its category does"; "lists a name BGG files as a category and a mechanic once, under one id on every game"; `apps/web/src/components/GameDetail/GameDetail.data.test.ts`: "lists categories and mechanics by name as one, each term once, one to filter by with its id".

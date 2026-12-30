@@ -69,6 +69,7 @@ Every page is findable, shareable, honest about what it collects, credits BGG, a
 - 2026-12-22. A removal needs a message from the BGG account, or an email the operator judges when the account is lost. The privacy page names the operator, the hosting provider, how long logs are kept, 30 days at Sentry (its free plan) and the GDPR rights.
 - 2026-12-22. The home, about and privacy pages share one social image, the name and the site's one-line description over the brand's confetti dots, and the about and privacy pages name their canonical address while staying `noindex`.
 - 2026-12-22. The browser suites (`pnpm test:e2e`, `pnpm test:e2e:firefox`), the offline one included, stay local, run before a milestone lands; CI runs no browser.
+- 2026-12-30. A field's placeholder is fainter than AA asks, so that an example username is not taken for a typed one.
 
 ## Proved by
 

@@ -29,7 +29,7 @@ It is not a collection manager: nothing is edited here, and BGG stays the source
 
 ## Standards every feature meets
 
-- **Accessibility:** WCAG 2.2 AA. Every 3D view has a 2D equivalent with the same content.
+- **Accessibility:** WCAG 2.2 AA, except a field's placeholder, held to 3:1 since the field's label says what to type. Every 3D view has a 2D equivalent with the same content.
 - **Browsers:** the last two versions of Chrome, Firefox and Safari. Narrowest viewport 320 px.
 - **Schemes:** dark and light, following the system.
 - **Motion:** with reduced motion asked for, nothing turns or drifts by itself.

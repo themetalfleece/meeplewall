@@ -42,6 +42,19 @@ test.describe("the collection's place as a game closes beside it", () => {
     expect(await scrollOf(page)).toBeGreaterThan(PLACE);
   });
 
+  test("leaves one link to BoardGameGeek, the game's, until it closes", async ({
+    page,
+  }) => {
+    const links = page.getByRole("link", { name: "View on BoardGameGeek" });
+    await expect(links).toHaveCount(1);
+    await expect(links).toHaveAttribute("href", /\/boardgame\//);
+
+    await page.keyboard.press("Escape");
+
+    await expect(links).toHaveCount(1);
+    await expect(links).toHaveAttribute("href", /\/collection\/user\//);
+  });
+
   test("comes back on Escape", async ({ page }) => {
     await page.keyboard.press("Escape");
 

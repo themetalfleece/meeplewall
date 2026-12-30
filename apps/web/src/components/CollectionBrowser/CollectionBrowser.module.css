@@ -29,6 +29,19 @@
   }
 }
 
+/*
+ * A game open beside the collection has a link of the same name, to the game, and narrows the title's
+ * row, where this one would push the games down a line.
+ */
+@media (min-width: 1200px) {
+  :global(body):has(
+      :global([data-game-pane][data-open]:not([data-game-closing]))
+    )
+    .viewOnBgg {
+    display: none;
+  }
+}
+
 /* Changes as the rail narrows the list, so its digits keep their width. */
 .count {
   margin: 0;

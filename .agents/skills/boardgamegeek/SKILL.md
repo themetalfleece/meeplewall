@@ -28,7 +28,7 @@ The `/about` and `/privacy` pages in `apps/web` say what we fetch from BGG and w
 ## Quirks
 
 - **Numbers arrive as strings, and `0` or `""` means unknown.** The schemas map those to `null`.
-- **Version dimensions are contributor-entered with no unit.** Some editions are in inches, some in centimetres. A version whose largest side is over 15 is read as centimetres, otherwise as inches (no boxed game is over about 15in).
+- **Version dimensions are contributor-entered with no unit.** Some editions are in inches, some in centimetres. A version whose largest side is at most 15 is read as inches, up to 50 as centimetres, and over that as millimetres: whole numbers as they are, others as millimetres BGG divided by 2.54. One no game box could have in any of them counts as having no dimensions.
 
 ## What is blocked
 
@@ -99,4 +99,4 @@ On 429 or 503 every client but `user`, which sends one request, retries (`Polite
 
 It keeps the versions whose longest side is within 20% of the median, takes the median of each side, and scores `agreement` from the spread of the longest side. It returns `null` when no version has dimensions; the caller (`toGameInput` in `packages/collection-sync`) then stores a size estimated from the game's categories and weight, marked `estimated`. An edition with a side that rounds to 0 at a tenth of a centimetre (a contributor's 0.01) counts as having no dimensions, so it never gives a zero side, which the database refuses.
 
-XMLAPI2 documents its dimensions in inches and sends no unit, but the inch-or-centimetre guess stays: contributors still type centimetres into some editions (the probe found "Codenames XXL (German edition 2026)" at 19.1 by 27.5 by 6.5). Against the legacy report (`packages/boardgamegeek/src/fixtures/legacy-boxes.json`, the boxes an earlier app of this project computed), XMLAPI2's editions reproduce every fixture box but Codenames, whose median depth moves from 5.0 to 5.1 cm because `thing` lists all its editions where that app read only the first 50.
+XMLAPI2 documents its dimensions in inches and sends no unit, but the guess between inches, centimetres and millimetres stays: contributors still type centimetres into some editions (the probe found "Codenames XXL (German edition 2026)" at 19.1 by 27.5 by 6.5). Against the legacy report (`packages/boardgamegeek/src/fixtures/legacy-boxes.json`, the boxes an earlier app of this project computed), XMLAPI2's editions reproduce every fixture box but Codenames, whose median depth moves from 5.0 to 5.1 cm because `thing` lists all its editions where that app read only the first 50.

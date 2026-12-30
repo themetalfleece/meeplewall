@@ -3,6 +3,14 @@ const CENTIMETRES_PER_INCH = 2.54;
 /** No boxed game has a side over about 15in (38cm), so a larger number must already be cm. */
 const LARGEST_SIDE_IN_INCHES = 15;
 
+/** Hardly any game box has a side over 50 cm, so a larger number must be in millimetres. */
+const LARGEST_SIDE_IN_CENTIMETRES = 50;
+
+/** A box read from millimetres that comes out with its longest side under this was not in them. */
+const SMALLEST_LONGEST_SIDE_IN_CENTIMETRES = 8;
+
+const MILLIMETRES_PER_CENTIMETRE = 10;
+
 /** Versions whose longest side is within this fraction of the median agree with each other. */
 const CLUSTER_TOLERANCE = 0.2;
 
@@ -58,13 +66,56 @@ export type BoxSizeEstimate = {
 type MeasuredVersion = { name: string; size: BoxSize };
 
 /**
- * Converts one version's contributor-entered dimensions to centimetres. A version whose largest
- * side is 15 or less is read as inches.
+ * How many centimetres one unit of a version's dimensions is. BGG stores inches and converts what
+ * is typed as centimetres, so millimetres typed as inches arrive as they are, in whole numbers,
+ * and millimetres typed as centimetres arrive divided by 2.54.
  */
-export function normaliseToCentimetres(dimensions: VersionDimensions): BoxSize {
+function centimetresPerUnit(dimensions: VersionDimensions): number {
+  const sides = [dimensions.length, dimensions.width, dimensions.depth];
+  const largestSide = Math.max(...sides);
+  if (largestSide <= LARGEST_SIDE_IN_INCHES) {
+    return CENTIMETRES_PER_INCH;
+  }
+  if (largestSide <= LARGEST_SIDE_IN_CENTIMETRES) {
+    return 1;
+  }
+  const convertedScale = CENTIMETRES_PER_INCH / MILLIMETRES_PER_CENTIMETRE;
+  if (
+    sides.every(Number.isInteger) ||
+    largestSide * convertedScale > LARGEST_SIDE_IN_CENTIMETRES
+  ) {
+    return 1 / MILLIMETRES_PER_CENTIMETRE;
+  }
+
+  return convertedScale;
+}
+
+/**
+ * Converts one version's contributor-entered dimensions to centimetres. A version whose largest
+ * side is 15 or less is read as inches, one up to 50 as centimetres and a larger one as
+ * millimetres. Returns null for one that is no game box's size in any of them, or whose depth
+ * alone is that large, which is a slip in the depth and says nothing of the unit.
+ */
+export function normaliseToCentimetres(
+  dimensions: VersionDimensions
+): BoxSize | null {
   const { length, width, depth } = dimensions;
+  const scale = centimetresPerUnit(dimensions);
   const largestSide = Math.max(length, width, depth);
-  const scale = largestSide > LARGEST_SIDE_IN_INCHES ? 1 : CENTIMETRES_PER_INCH;
+  const longestSide = largestSide * scale;
+  if (
+    depth > LARGEST_SIDE_IN_CENTIMETRES &&
+    Math.max(length, width) <= LARGEST_SIDE_IN_CENTIMETRES
+  ) {
+    return null;
+  }
+  if (
+    largestSide > LARGEST_SIDE_IN_CENTIMETRES &&
+    (longestSide > LARGEST_SIDE_IN_CENTIMETRES ||
+      longestSide < SMALLEST_LONGEST_SIDE_IN_CENTIMETRES)
+  ) {
+    return null;
+  }
 
   return {
     width: Math.min(length, width) * scale,
@@ -165,7 +216,8 @@ function selectVersions({
  * Normalises every version with dimensions, narrows them to the editions that match the owned
  * copy (see `selectVersions`), drops unit-misentered outliers by keeping the versions whose
  * longest side is within 20% of the median, and takes the median of each side. An edition with a
- * side that rounds to 0 counts as having no dimensions. Returns null when no version has any.
+ * side that rounds to 0, or no believable size, counts as having no dimensions. Returns null when
+ * no version has any.
  */
 export function crossCheckBoxSize({
   versions,
@@ -179,7 +231,7 @@ export function crossCheckBoxSize({
       return [];
     }
     const size = normaliseToCentimetres(version.dimensions);
-    if (hasVanishingSide(size)) {
+    if (size === null || hasVanishingSide(size)) {
       return [];
     }
 

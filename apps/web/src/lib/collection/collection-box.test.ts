@@ -67,6 +67,46 @@ describe("collectionBoxOf", () => {
     });
   });
 
+  it.each([
+    { name: "a wrong square size", boxWidthMm: 2250, boxHeightMm: 2250 },
+    { name: "a wrong upright size", boxWidthMm: 3200, boxHeightMm: 3760 },
+    { name: "a box a little too tall", boxWidthMm: 300, boxHeightMm: 450 },
+    { name: "a wrong size lying down", boxWidthMm: 3760, boxHeightMm: 3200 },
+  ])(
+    "draws $name no larger than games come in, at its own proportions",
+    ({ boxWidthMm, boxHeightMm }) => {
+      const box = collectionBoxOf({
+        game: game({ boxWidthMm, boxHeightMm, boxDepthMm: 90 }),
+        cover: { width: boxWidthMm, height: boxHeightMm, ...COLORS },
+        coverUrl: COVER_URL,
+        smaller: [],
+      });
+
+      const front = [box.frontWidthMm, box.frontHeightMm];
+      expect(Math.min(...front)).toBeLessThanOrEqual(320);
+      expect(Math.max(...front)).toBeLessThanOrEqual(400);
+      expect(box.frontWidthMm / box.frontHeightMm).toBeCloseTo(
+        boxWidthMm / boxHeightMm
+      );
+      expect(box.spineHeightMm).toBeCloseTo(400);
+      expect(box.spineWidthMm / box.spineHeightMm).toBeCloseTo(
+        90 / Math.max(boxWidthMm, boxHeightMm)
+      );
+    }
+  );
+
+  it("keeps the size of a large box lying down", () => {
+    const box = collectionBoxOf({
+      game: game({ boxWidthMm: 267, boxHeightMm: 400, boxDepthMm: 90 }),
+      cover: { width: 1200, height: 801, ...COLORS },
+      coverUrl: COVER_URL,
+      smaller: [],
+    });
+
+    expect(box.frontWidthMm).toBe(400);
+    expect(box.frontHeightMm).toBe(267);
+  });
+
   it("shows the placeholder while BGG's image waits to be processed, never BGG's own image", () => {
     const box = collectionBoxOf({
       game: game(),

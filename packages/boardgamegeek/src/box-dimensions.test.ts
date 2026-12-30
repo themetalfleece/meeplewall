@@ -87,7 +87,7 @@ describe("normaliseToCentimetres", () => {
 
   it("treats exactly 15 as inches", () => {
     expect(
-      normaliseToCentimetres({ length: 15, width: 15, depth: 3 }).height
+      normaliseToCentimetres({ length: 15, width: 15, depth: 3 })?.height
     ).toBeCloseTo(38.1);
   });
 
@@ -99,6 +99,65 @@ describe("normaliseToCentimetres", () => {
         depth: 5,
       }
     );
+  });
+});
+
+describe("normaliseToCentimetres on sizes typed in millimetres", () => {
+  it("reads whole numbers over 50 as millimetres typed as inches", () => {
+    expect(
+      normaliseToCentimetres({ length: 376, width: 320, depth: 180 })
+    ).toEqual({ width: 32, height: 37.6, depth: 18 });
+  });
+
+  it("reads other numbers over 50 as millimetres BGG converted from centimetres", () => {
+    const size = normaliseToCentimetres({
+      length: 90.5512,
+      width: 62.9921,
+      depth: 17.7165,
+    });
+
+    expect(size?.width).toBeCloseTo(16);
+    expect(size?.height).toBeCloseTo(23);
+    expect(size?.depth).toBeCloseTo(4.5);
+  });
+
+  it("reads one fractional side among millimetres typed as inches", () => {
+    const size = normaliseToCentimetres({
+      length: 296,
+      width: 296,
+      depth: 70.5,
+    });
+
+    expect(size?.height).toBeCloseTo(29.6);
+    expect(size?.depth).toBeCloseTo(7.05);
+  });
+
+  it("keeps a side of exactly 50 in centimetres", () => {
+    expect(
+      normaliseToCentimetres({ length: 50, width: 40, depth: 10 })
+    ).toEqual({ width: 40, height: 50, depth: 10 });
+  });
+
+  it.each([
+    ["too large in millimetres", { length: 3000, width: 3000, depth: 700 }],
+    ["too small in millimetres", { length: 60, width: 60, depth: 10 }],
+    ["with a slip in its depth", { length: 29.5, width: 29.5, depth: 70 }],
+  ])("gives no size for one %s", (_case, dimensions) => {
+    expect(normaliseToCentimetres(dimensions)).toBeNull();
+  });
+
+  it("counts an edition with no believable size as having no dimensions", () => {
+    expect(
+      crossCheckBoxSize({
+        title: "Game",
+        versions: [
+          {
+            name: "First edition",
+            dimensions: { length: 3000, width: 3000, depth: 700 },
+          },
+        ],
+      })
+    ).toBeNull();
   });
 });
 
@@ -224,7 +283,7 @@ describe("crossCheckBoxSize on XMLAPI2 editions", () => {
         },
         {
           name: "Mistyped",
-          dimensions: { length: 300, width: 300, depth: 70 },
+          dimensions: { length: 19, width: 19, depth: 3 },
         },
       ],
     });

@@ -58,6 +58,16 @@ export interface CollectionBox {
   spineHeightMm: number;
 }
 
+/**
+ * The largest front the collection views draw, about the biggest boxes games come in: a big
+ * square box is about 300 mm a side, and a long one about 400 mm on its longer side. The views share one scale, set by
+ * the largest box, so a single wrong size on BGG would otherwise shrink every other box to a speck.
+ */
+const LARGEST_DRAWN_FRONT_MM = { shorterSide: 320, longerSide: 400 };
+
+/** The longest spine the views draw, the longer side of the largest front. */
+const LONGEST_DRAWN_SPINE_MM = LARGEST_DRAWN_FRONT_MM.longerSide;
+
 type BoxedGame = Pick<
   BggGame,
   | "imageUrlRaw"
@@ -159,9 +169,24 @@ function viewFrontOf({
   return front;
 }
 
+/** A front's sides, shrunk at their own proportions to the largest front the views draw. */
+function drawnFrontOf({ width, height }: { width: number; height: number }): {
+  width: number;
+  height: number;
+} {
+  const shrink = Math.min(
+    1,
+    LARGEST_DRAWN_FRONT_MM.shorterSide / Math.min(width, height),
+    LARGEST_DRAWN_FRONT_MM.longerSide / Math.max(width, height)
+  );
+
+  return { width: width * shrink, height: height * shrink };
+}
+
 /**
  * A base game's box as the collection views draw it, from its stored row and processed images. A
- * game with no stored size takes the estimate's family box, so it still stands among the others.
+ * game with no stored size takes the estimate's family box, so it still stands among the others. A
+ * box larger than games come in is drawn at the largest that makes sense, at its own proportions.
  */
 export function collectionBoxOf({
   game,
@@ -202,7 +227,9 @@ export function collectionBoxOf({
           }),
   });
   const frontAspect = frontAspectOf({ shape, size, front });
-  const sides = frontSidesOf({ shape, size, aspect: frontAspect });
+  const sides = drawnFrontOf(
+    frontSidesOf({ shape, size, aspect: frontAspect })
+  );
 
   // The front stands its two longer sides out, so the shortest is the box's thickness.
   const [shortest = size.depth, , longest = size.height] = [
@@ -210,6 +237,7 @@ export function collectionBoxOf({
     size.height,
     size.depth,
   ].sort((first, second) => first - second);
+  const spineShrink = Math.min(1, LONGEST_DRAWN_SPINE_MM / longest);
 
   return {
     front: viewFrontOf({ shape, front }),
@@ -222,7 +250,7 @@ export function collectionBoxOf({
     },
     frontWidthMm: sides.width,
     frontHeightMm: sides.height,
-    spineWidthMm: shortest,
-    spineHeightMm: longest,
+    spineWidthMm: shortest * spineShrink,
+    spineHeightMm: longest * spineShrink,
   };
 }

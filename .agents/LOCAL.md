@@ -159,3 +159,10 @@ Verdicts: **upstream** (holds for any project on this stack, send it back), **pr
 - **Change:** Where a challenge shows, how a component offers a place for one, and the fixed size of Cloudflare's box.
 - **Why:** A challenge at the page's end scrolled the visitor away from the button they pressed.
 - **Verdict:** project only.
+
+## Box sizes typed in millimetres
+
+- **Files:** `skills/boardgamegeek/SKILL.md`
+- **Change:** How a version's dimensions are read as inches, centimetres or millimetres.
+- **Why:** Sizes typed in millimetres were stored ten times too large.
+- **Verdict:** project only.

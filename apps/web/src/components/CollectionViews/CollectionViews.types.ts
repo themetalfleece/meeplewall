@@ -16,7 +16,8 @@ import type { CollectionCard } from "@/lib/collection/collections";
  * What every box of a view is measured against, so all boxes of a view share one scale and their
  * relative sizes show: the widest front, which the column fits to its width, and the longest
  * front side, which the grid fits to a cell. In millimetres, over every base game of the
- * collection, whatever the filters, so a box keeps its size as the list narrows.
+ * collection, whatever the filters, so a box keeps its size as the list narrows. No box measures
+ * more than a large game box does (`collectionBoxOf`), so none shrinks the rest to a speck.
  */
 export interface ViewScale {
   widestFrontMm: number;

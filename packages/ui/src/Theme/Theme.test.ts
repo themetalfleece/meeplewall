@@ -183,6 +183,8 @@ const SHELVES = [
  * separate regions and edge boxes whose text or fill already identifies
  * them, which 1.4.11 does not require to contrast. A shelf's colour is a
  * fill identified by the text on it, so only that text is held to 4.5:1.
+ * A placeholder is held to 3:1: it is an example, and the field's label says
+ * what to type.
  */
 const PAIRS: { foreground: string; background: string; minimum: number }[] = [
   ...BACKGROUNDS.flatMap((background) => [
@@ -194,6 +196,11 @@ const PAIRS: { foreground: string; background: string; minimum: number }[] = [
     { foreground: "--ds-logo-mark", background, minimum: 3 },
   ]),
   { foreground: "--ds-text", background: "--ds-surface-hover", minimum: 4.5 },
+  {
+    foreground: "--ds-text-placeholder",
+    background: "--ds-surface",
+    minimum: 3,
+  },
   {
     foreground: "--ds-text-muted",
     background: "--ds-surface-hover",

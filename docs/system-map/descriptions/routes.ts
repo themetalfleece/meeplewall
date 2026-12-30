@@ -11,6 +11,8 @@ export const ROUTE_GROUPS: CatalogGroup[] = [
       "/g/[gId]": "A game on its own.",
       "/collection/user/[uId]":
         "The same form of address as BoardGameGeek's. It leads to the collection.",
+      "/profile/[uId]/[[...section]]":
+        "The same form of address as a profile on BoardGameGeek, and any page under it. It leads to the collection.",
       "/about": "What Meeplewall is and where its data comes from.",
       "/privacy": "What is stored, for how long, and how to have it removed.",
       "/offline":

@@ -113,7 +113,13 @@ export const AROUND_THE_SITE_FLOWS: FlowGroup = {
       id: "share",
       title: "A user shares their collection in a chat",
       startedBy: "A user, who presses “Copy link” on their collection",
-      tells: { routes: ["/u/[uId]", "/collection/user/[uId]"] },
+      tells: {
+        routes: [
+          "/u/[uId]",
+          "/collection/user/[uId]",
+          "/profile/[uId]/[[...section]]",
+        ],
+      },
       steps: [
         {
           text: "The browser copies the address of the collection, and the user pastes it. The chat app asks the website for that page, to show a preview under the link.",
@@ -192,7 +198,7 @@ export const AROUND_THE_SITE_FLOWS: FlowGroup = {
         },
         {
           id: "bgg-link",
-          when: "The user starts from the address of their collection on BoardGameGeek",
+          when: "The user starts from the address of their collection or profile on BoardGameGeek",
           after: 0,
           steps: [
             {

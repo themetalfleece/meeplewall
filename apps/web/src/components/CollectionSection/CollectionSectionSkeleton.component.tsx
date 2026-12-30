@@ -5,6 +5,7 @@ import { clsx } from "clsx";
 import browserStyles from "@/components/CollectionBrowser/CollectionBrowser.module.css";
 import { CollectionBrowserSkeleton } from "@/components/CollectionBrowser/CollectionBrowserSkeleton.component";
 import { CopyLink } from "@/components/CollectionBrowser/CopyLink.component";
+import { ViewOnBgg } from "@/components/CollectionBrowser/ViewOnBgg.component";
 import syncStyles from "@/components/SyncWatcher/SyncWatcher.module.css";
 import styles from "./CollectionSection.module.css";
 import { SkeletonTitle } from "./SkeletonTitle.component";
@@ -42,6 +43,7 @@ export function CollectionSectionSkeleton() {
             </span>
           </p>
           <CopyLink path="/" />
+          <ViewOnBgg href={null} />
           <p className={browserStyles.count}>
             <span className={clsx(styles.bar, styles.countFiller)} />
           </p>

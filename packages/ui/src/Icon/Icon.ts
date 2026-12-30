@@ -5,6 +5,7 @@ export {
   ArrowDownWideNarrowIcon,
   CheckIcon,
   ChevronDownIcon,
+  ExternalLinkIcon,
   LinkIcon,
   RefreshCwIcon,
   SearchIcon,

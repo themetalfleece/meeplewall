@@ -18,6 +18,7 @@ import {
 import { WallSwitch } from "@/components/CollectionWall/WallSwitch.component";
 import { withoutSearchOrFilter } from "@/lib/collection/collection-state";
 import { useIsHydrated } from "@/lib/display/hydration";
+import { externalLinks } from "@/lib/navigation/external-links";
 import { routes } from "@/lib/navigation/route-params";
 import { describeGameCount, railShelvesOf } from "./CollectionBrowser.data";
 import {
@@ -29,6 +30,7 @@ import type { CollectionBrowserProps } from "./CollectionBrowser.types";
 import { CopyLink } from "./CopyLink.component";
 import { EmptyState } from "./EmptyState.component";
 import { Rail } from "./Rail.component";
+import { ViewOnBgg } from "./ViewOnBgg.component";
 import { ViewPicker } from "./ViewPicker.component";
 
 /**
@@ -79,6 +81,7 @@ export function CollectionBrowser({
           {username}&rsquo;s collection
         </Title>
         <CopyLink path={routes.collection(username)} />
+        <ViewOnBgg href={externalLinks.bggCollection(username)} />
         {items !== null && (
           <p className={styles.count}>{describeGameCount(entries.length)}</p>
         )}

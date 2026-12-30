@@ -245,6 +245,11 @@ export interface CopyLinkProps {
   path: string;
 }
 
+export interface ViewOnBggProps {
+  /** The collection's address on BoardGameGeek, or null in the skeleton. */
+  href: string | null;
+}
+
 /** The game at the window's top once the last scroll rested, and its top's distance from the window's. */
 export interface ReloadPlace {
   entryId: string;

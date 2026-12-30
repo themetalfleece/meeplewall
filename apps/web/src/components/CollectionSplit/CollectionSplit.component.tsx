@@ -4,6 +4,7 @@ import { CollectionGamePageSkeleton } from "./CollectionGamePageSkeleton.compone
 import { describeLoading, splitStyle } from "./CollectionSplit.data";
 import {
   CancelOpeningContext,
+  ForgetOpeningContext,
   GameArrivedContext,
   GameAwaitedContext,
   GameLoadingContext,
@@ -43,18 +44,20 @@ export function CollectionSplit({ collection, pane }: CollectionSplitProps) {
     >
       <CancelOpeningContext value={loading.cancel}>
         <div className={styles.collection}>{collection}</div>
-        <GameArrivedContext value={loading.arrive}>
-          <GameLoadingContext value={loading.isPending}>
-            <GameAwaitedContext value={loading.isAwaited}>
-              {pane}
-              {loading.isOpening ? (
-                <GamePane isOpening={true}>
-                  <CollectionGamePageSkeleton pathname={loading.pathname} />
-                </GamePane>
-              ) : null}
-            </GameAwaitedContext>
-          </GameLoadingContext>
-        </GameArrivedContext>
+        <ForgetOpeningContext value={loading.forget}>
+          <GameArrivedContext value={loading.arrive}>
+            <GameLoadingContext value={loading.isPending}>
+              <GameAwaitedContext value={loading.isAwaited}>
+                {pane}
+                {loading.isOpening ? (
+                  <GamePane isOpening={true}>
+                    <CollectionGamePageSkeleton pathname={loading.pathname} />
+                  </GamePane>
+                ) : null}
+              </GameAwaitedContext>
+            </GameLoadingContext>
+          </GameArrivedContext>
+        </ForgetOpeningContext>
       </CancelOpeningContext>
       <p className={styles.status} role="status">
         {describeLoading({

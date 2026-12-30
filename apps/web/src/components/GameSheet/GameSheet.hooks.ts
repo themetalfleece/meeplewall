@@ -32,7 +32,12 @@ import {
   sheetSettleOf,
   sheetShownPx,
 } from "./GameSheet.data";
-import type { RoutedState, SheetDrag, SheetIndex } from "./GameSheet.types";
+import type {
+  CloseGameButtonProps,
+  RoutedState,
+  SheetDrag,
+  SheetIndex,
+} from "./GameSheet.types";
 import { SheetStore } from "./SheetStore";
 
 /** The tab's sheet height for the visit. A test provides a fresh one. */
@@ -756,4 +761,13 @@ export function useSheetHandle({
     handleClick,
     handleKeyDown,
   };
+}
+
+/** The X that closes the open game: a pointer's press lets the sheet slide out, a key does not. */
+export function useCloseGameButton({ onClose }: CloseGameButtonProps) {
+  function handleClick(event: { detail: number }) {
+    onClose({ isInstant: isKeyboardClick(event) });
+  }
+
+  return { handleClick };
 }

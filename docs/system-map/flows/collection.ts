@@ -861,7 +861,7 @@ export const COLLECTION_FLOWS: FlowGroup = {
           ],
         },
         {
-          text: "The user goes on to the next or the previous game. Or they close this one, with the link back or the Escape key, and are where they were in the collection.",
+          text: "The user goes on to the next or the previous game. Or they close this one, with the X, the link back or the Escape key, and are where they were in the collection.",
           signals: ["request", "saved data", "page"],
           proof: [
             {

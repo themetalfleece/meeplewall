@@ -42,6 +42,8 @@ export const SHEET_TAP_SLOP_PX = 4;
 
 export const SHEET_HANDLE_LABEL = "Resize the game sheet";
 
+export const CLOSE_GAME_LABEL = "Close the game";
+
 /** The width below which a collection's game opens as a sheet over it. */
 export const SHEET_QUERY = "(max-width: 1199.98px)";
 

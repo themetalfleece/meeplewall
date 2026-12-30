@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 
 /** One of the sheet's heights, by its place in `SHEET_HEIGHTS`, lowest first. */
 export type SheetIndex = 0 | 1 | 2;
@@ -28,12 +28,19 @@ export interface SheetDrag {
 }
 
 export interface SheetHandleProps {
+  /** What else the bar holds, shown beside the collection too: the button that closes the game. */
+  children?: ReactNode;
   /** The sheet's element, which the handle's drag moves. */
   sheetRef: RefObject<HTMLElement | null>;
   /** The sheet's id, which the handle controls. */
   sheetId: string;
   /** Closes the game, back to the collection, sliding the sheet out (`closePane`). */
   onClose: () => void;
+}
+
+export interface CloseGameButtonProps {
+  /** Closes the game, back to the collection, at once for `isInstant` (`closePane`). */
+  onClose: (options: { isInstant: boolean }) => void;
 }
 
 /** The collection's state a navigation given to the router carries. */

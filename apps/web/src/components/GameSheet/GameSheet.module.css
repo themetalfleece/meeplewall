@@ -1,6 +1,7 @@
 /*
- * The handle's bar: held at the sheet's top as its content scrolls, opaque over it, the handle
- * the bar's whole width so a drag can start anywhere along the sheet's top edge.
+ * The pane's bar, held at its top as its content scrolls, with the button that closes the game in
+ * its corner. In the sheet it is opaque over the content, the handle its whole width so a drag can
+ * start anywhere along the sheet's top edge.
  */
 .bar {
   position: sticky;
@@ -14,7 +15,7 @@
 .handle {
   display: grid;
   place-items: center;
-  /* The bar's height, which the sheet's scroll padding keeps focus clear of. */
+  /* The bar's height. */
   block-size: var(--sheet-bar-block-size);
   padding: 0;
   border: 0;
@@ -63,6 +64,43 @@
   }
 }
 
+/*
+ * Hangs below the bar into the gap above the game, which keeps the bar low, and is opaque over
+ * what scrolls under it.
+ */
+.close {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: var(--ds-page-padding-inline);
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 50%;
+  background: var(--ds-page);
+  color: var(--ds-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.close:active {
+  border-color: var(--ds-text-muted);
+}
+
+.close:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    border-color: var(--ds-text-muted);
+  }
+}
+
 /* The height the handle leaves the sheet at, for its description: in the tree, taking no room. */
 .heightText {
   position: absolute;
@@ -73,8 +111,27 @@
   white-space: nowrap;
 }
 
+/*
+ * Beside the collection there is no sheet to resize: the bar takes no room, so the button stands
+ * beside the way back, at the height of the pane's first lines.
+ */
 @media (min-width: 1200px) {
   .bar {
+    block-size: 0;
+    /* Takes back the pane's gap after the bar. */
+    margin-block-end: -24px;
+    margin-inline: 0;
+  }
+
+  .handle,
+  .heightText {
     display: none;
+  }
+
+  .close {
+    inset-block-start: 4px;
+    inset-inline-end: 0;
+    inline-size: 36px;
+    block-size: 36px;
   }
 }

@@ -152,3 +152,10 @@ Verdicts: **upstream** (holds for any project on this stack, send it back), **pr
 - **Change:** Where a challenge shows, how a component offers a place for one, and the fixed size of Cloudflare's box.
 - **Why:** A challenge at the page's end scrolled the visitor away from the button they pressed.
 - **Verdict:** project only.
+
+## Sentry's request counts are switched off
+
+- **Files:** `skills/vendor-sentry/SKILL.md`
+- **Change:** The `Http` integration counts requests as sessions by default, and does so only with a release.
+- **Why:** The count left the web server although no sessions are meant to, and made a test fail in CI alone.
+- **Verdict:** project only.

@@ -211,6 +211,8 @@ describe("startErrorReporting with a DSN", () => {
 
   beforeAll(() => {
     vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", stub.dsn);
+    // A deployed build has a release, and the SDK sends its request counts only with one.
+    vi.stubEnv("SENTRY_RELEASE", "test-release");
     startLines = infoLinesOf(startErrorReporting);
   });
 
@@ -283,6 +285,25 @@ describe("startErrorReporting with a DSN", () => {
 
     expect(names).not.toContain("ProcessSession");
     expect(names).toContain("OnUncaughtException");
+  });
+
+  it("sends no count of the requests this server answered", async () => {
+    // The stub's server runs in this process, so the SDK sees its requests as it would the app's.
+    await fetch(new URL("/anything", stub.dsn.replace(/\/\/.*@/, "//")));
+    const before = stub.envelopes().length;
+
+    await Sentry.flush(2000);
+    // Whatever the flush sent has arrived once a later envelope has.
+    await forwardBrowserErrorReport(
+      tunnelRequest({ body: browserEnvelope(stub.dsn) })
+    );
+
+    const sent = (
+      await stub.waitForEnvelopes({ count: before + 1, timeoutMs: 5000 })
+    ).slice(before);
+    expect(sent.map((envelope) => envelope.lines[1])).toEqual([
+      { type: "event" },
+    ]);
   });
 
   it("sends a logged error scrubbed: its log message kept, the username field dropped and the bound values masked", async () => {

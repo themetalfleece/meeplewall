@@ -300,8 +300,8 @@ catalogs:
       specifier: ^6.3.10
       version: 6.3.10
     yagram:
-      specifier: 0.1.0
-      version: 0.1.0
+      specifier: 0.2.0
+      version: 0.2.0
 
 importers:
 
@@ -553,7 +553,7 @@ importers:
         version: 5.0.5(@opentelemetry/api@1.10.0)(@types/node@26.6.5)(jsdom@30.1.3)(vite@8.4.6(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15))
       yagram:
         specifier: catalog:dev
-        version: 0.1.0(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)
+        version: 0.2.0(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -3824,8 +3824,8 @@ packages:
     resolution: {integrity: sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==}
     engines: {node: '>=10'}
 
-  yagram@0.1.0:
-    resolution: {integrity: sha512-An7ec8+DRBLzm8lx2zlT5NRaAQDNk//rxNRd+CM5E5W6dXBtI91OJsbDMkxChcpfiw+2ql1Mc6143vYis3CEWA==}
+  yagram@0.2.0:
+    resolution: {integrity: sha512-0uZkDpiTrpD7I2xE95qmudpVOqAX/glhyKIATSuAck+fCViREnRF3EfH5jaLcIFViRFI8Gx9qO02r/W1a9qb8g==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -6211,7 +6211,7 @@ snapshots:
 
   y18n@5.0.8: {}
 
-  yagram@0.1.0(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15):
+  yagram@0.2.0(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15):
     dependencies:
       '@dagrejs/dagre': 3.1.5
       '@types/react': 19.3.0

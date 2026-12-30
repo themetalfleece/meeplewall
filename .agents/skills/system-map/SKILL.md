@@ -87,8 +87,8 @@ Three things are locked to one version, and move together:
 
 To update it, once the new version is on npm:
 
-1. Set the version in `catalogs.dev` and run `pnpm install`. A version under three days old waits, or is approved by name (`package-management`).
-2. In `docs/system-map`, run `pnpm exec yagram skill .`, then set `sha256`, `forkedAt` and `sourceRef` in the skill lock. Then run `node .agents/scripts/tree-status.mts --log` from the root, or `pnpm validate` fails on the two changed files.
+1. Set the version in `catalogs.dev` and run `pnpm install`. A version under three days old waits, or is approved by name (`package-management`). When the old version is that young too, take its approval out only after the install: pnpm first checks the lockfile it has.
+2. In `docs/system-map`, run `pnpm exec yagram skill .`, then set `sha256`, `forkedAt` and `sourceRef` in the skill lock. Name a file the skill gained in `.agents/LOCAL.md`, then run `node .agents/scripts/tree-status.mts --log` from the root, or `pnpm validate` fails on the changed files.
 3. Read the package's `CHANGELOG.md` for what it asks of a map.
 
 A Renovate pull request does only the first step, so `pnpm validate:map` fails on it until the second is done on its branch.

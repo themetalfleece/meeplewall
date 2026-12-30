@@ -21,6 +21,9 @@
   --ds-control-edge: var(--ds-plum-500);
   --ds-text: var(--ds-plum-850);
   --ds-text-muted: var(--ds-plum-500);
+  /* An example in an empty field, fainter than muted text so it never reads as
+     a typed value. The field's label carries the meaning, so 3:1 is enough. */
+  --ds-text-placeholder: var(--ds-plum-400);
   --ds-accent: var(--ds-coral-600);
   --ds-accent-hover: var(--ds-coral-700);
   --ds-on-accent: var(--ds-white);
@@ -116,6 +119,7 @@
     --ds-control-edge: var(--ds-plum-300);
     --ds-text: var(--ds-plum-050);
     --ds-text-muted: var(--ds-plum-300);
+    --ds-text-placeholder: var(--ds-plum-450);
     --ds-accent: var(--ds-coral-300);
     --ds-accent-hover: var(--ds-salmon-300);
     --ds-on-accent: var(--ds-coral-950);
@@ -193,6 +197,7 @@
   --ds-control-edge: var(--ds-plum-300);
   --ds-text: var(--ds-plum-050);
   --ds-text-muted: var(--ds-plum-300);
+  --ds-text-placeholder: var(--ds-plum-450);
   --ds-accent: var(--ds-coral-300);
   --ds-accent-hover: var(--ds-salmon-300);
   --ds-on-accent: var(--ds-coral-950);

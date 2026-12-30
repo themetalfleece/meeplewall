@@ -20,6 +20,7 @@ C1's values live in `packages/ui/src/Theme/`. The named colours:
 | Surface                | `#ffffff`                              | `#211d29`                              |
 | Text                   | ink `#2a2633`                          | `#f5f0f7`                              |
 | Muted text             | `#6d6778`                              | `#b8afc2`                              |
+| Placeholder            | `#938d9d`                              | `#766e81`                              |
 | Lines                  | `#f0e9e4`, strong `#ddd2cb`            | `#322b38`, strong `#4a4152`            |
 | Accent                 | coral, `#c4473d` as the token          | coral `#ff7d71`                        |
 | Supporting             | butter `#ffd36b`, periwinkle `#8fb3ff` | butter `#c9a24a`, periwinkle `#5f7fd0` |
@@ -27,6 +28,8 @@ C1's values live in `packages/ui/src/Theme/`. The named colours:
 | Tag                    | indigo on periwinkle tint              | light indigo on deep indigo            |
 
 The accent is `#c4473d` (`--ds-coral-600`), one step darker than C1's coral `#e8574c`, so text and controls on it pass AA.
+
+A field's placeholder is the one text below AA, at 3:1, so an example such as a username is not taken for a typed value. It only ever repeats or illustrates what the field's label says.
 
 **Shelf colours**, Meeplewall's one extension, drawn from C1's palette. A shelf's colour fills its check and tints its count; its ink is the text on it:
 

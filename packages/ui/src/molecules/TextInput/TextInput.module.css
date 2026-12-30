@@ -63,8 +63,10 @@
   color: var(--ds-text);
   font: var(--ds-text-content);
 
+  /* Firefox fades a placeholder by itself, on top of its colour. */
   &::placeholder {
-    color: var(--ds-text-muted);
+    color: var(--ds-text-placeholder);
+    opacity: 1;
     text-overflow: ellipsis;
   }
 

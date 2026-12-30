@@ -55,7 +55,7 @@ catalogs:
     vitest: ^5.0.5
     vscode-css-languageservice: ^6.3.10
     # Exact, as the skill it brings is kept in step with it (.agents/skills/system-map).
-    yagram: 0.1.0
+    yagram: 0.2.0
   peers:
     next: ^16.0.0
     react: ^19.0.0
@@ -74,6 +74,6 @@ allowBuilds:
 minimumReleaseAge: 4320
 minimumReleaseAgeStrict: true
 
-# Our own package. Dead from 2027-01-01, when the floor admits it.
+# Our own package. Dead from 2027-01-03, when the floor admits it.
 minimumReleaseAgeExclude:
-  - yagram@0.1.0
+  - yagram@0.2.0

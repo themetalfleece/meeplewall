@@ -325,13 +325,13 @@
       "changes": [
         "None. `pnpm exec yagram skill .`, run in docs/system-map, writes it from the installed package, and it is never edited here."
       ],
-      "forkedAt": "2026-12-25",
+      "forkedAt": "2026-12-31",
       "license": "MIT",
       "package": "yagram",
-      "sha256": "12ead4423931ab505ab1f95503acb15e4a47fac66f66c18b9020d511079ab75d",
+      "sha256": "376195b4d2b7ec006a92a05a343f3dfad865ee1623e059b81faafe2bc04170cf",
       "source": "themetalfleece/yagram",
       "sourcePath": "skills/yagram/SKILL.md",
-      "sourceRef": "v0.1.0",
+      "sourceRef": "v0.2.0",
       "sourceRefRepo": "https://github.com/themetalfleece/yagram",
       "sourceUrl": "https://github.com/themetalfleece/yagram"
     }

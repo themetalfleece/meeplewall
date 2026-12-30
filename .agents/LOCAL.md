@@ -64,7 +64,7 @@ Verdicts: **upstream** (holds for any project on this stack, send it back), **pr
 
 ## Project skills
 
-- **Files:** `skills/boardgamegeek/SKILL.md`, `skills/local-infra/SKILL.md`, `skills/planning-docs/SKILL.md`, `skills/pwa/SKILL.md`, `skills/renderer/SKILL.md`, `skills/system-map/SKILL.md`, `skills/vendor-cloudflare-turnstile/SKILL.md`, `skills/vendor-graphile-worker/SKILL.md`, `skills/vendor-sentry/SKILL.md`, `skills/vendor-umami/SKILL.md`, `skills/workspace-packages/SKILL.md`, `skills/yagram/SKILL.md`
+- **Files:** `skills/boardgamegeek/SKILL.md`, `skills/local-infra/SKILL.md`, `skills/planning-docs/SKILL.md`, `skills/pwa/SKILL.md`, `skills/renderer/SKILL.md`, `skills/system-map/SKILL.md`, `skills/vendor-cloudflare-turnstile/SKILL.md`, `skills/vendor-graphile-worker/SKILL.md`, `skills/vendor-sentry/SKILL.md`, `skills/vendor-umami/SKILL.md`, `skills/workspace-packages/SKILL.md`, `skills/yagram/SKILL.md`, `skills/yagram/diagrams.md`, `skills/yagram/look.md`, `skills/yagram/sources.md`, `skills/yagram/starting.md`
 - **Change:** Written here, except `yagram`, which its package generates.
 - **Why:** They cover this product and its vendors.
 - **Verdict:** project-only.

@@ -14,7 +14,7 @@ description: >-
 
 # The system map
 
-Installed by `yagram skill`, which overwrites this file, and kept at the package's version by the check. Put what is particular to this repository in a skill or a document of its own.
+Installed by `yagram skill`, which overwrites this file and those beside it, and kept at the package's version by the check. Put what is particular to this repository in a skill or a document of its own. Four parts that only some work needs are files beside this one, named below where they are due. When one is missing, `yagram skill` writes it.
 
 The map is one page, for people new to the project. It draws the running system, with flows a reader steps through and the cases in which each goes differently, and the codebase. It says what a part does and why, in plain words, and leaves the detail to the project's own documents.
 
@@ -41,7 +41,7 @@ The map describes the whole git repository, unless the config's `root` names a f
 | `yagram dev`                 | Serves the page, following edits                                                                  |
 | `yagram build`               | Builds the page, to put on any static host                                                        |
 | `yagram diff --compare main` | Prints what changed in the map since the branch left `main`, as Markdown                          |
-| `yagram skill`               | Updates this file, after the package was updated. Not needed otherwise                            |
+| `yagram skill`               | Updates this skill, after the package was updated. Not needed otherwise                           |
 
 The page of `yagram dev` has a bar for questions, which starts an agent of its own. When you are asked, answer as below.
 
@@ -53,7 +53,7 @@ What follows the name says what to do. With nothing after it, look for `map.conf
 
 **There is no map: set it up, then write it.**
 
-1. **Install the package** at an exact version, as a development dependency, with the package manager whose lockfile the repository has: `npm install --save-dev --save-exact yagram`, `pnpm add --save-dev --save-exact yagram` (with `-w` at a workspace's root, unless the map is a workspace of its own, below), or the like. It brings all it needs, React too. In a repository with no `package.json` at its root, make one in `docs/system-map` with `{ "private": true, "type": "module" }`, install it there, and run every command from there with `.` as the folder. Where each library belongs to a workspace, make `docs/system-map` one, with a `tsconfig.json` like the others' and, when it has a `components.tsx`, `@types/react` and what the design system's own types need, such as a declaration of `*.module.css`. Where `tsc` checks the map's files, it needs `skipLibCheck` or `@types/node`, and a `components.tsx` beside a project on React 18 needs the map to be a workspace with the `@types/react` of 19, and the `children` it hands to a component typed with 18 in a fragment, `<>{children}</>`. Where `tsc` builds the project and its config has no `include`, or one that takes in `docs`, add `docs/system-map` to the `exclude` of the config it builds with, or its output moves to other folders. An `exclude` that is new must name the `outDir` too. `npmWorkspaces` then finds such a workspace too: give its `package.json` a `description`, or leave it out with `isShown`. Run the commands from there the same way. When the registry does not have the package, ask the user where to install it from. pnpm and Yarn may hold back a version on its first day: tell the user, and let them say whether to wait.
+1. **Read [starting.md](starting.md), beside this file**, and install the package at an exact version as it says.
 2. **Run `yagram init`** through that package manager (`npx`, `pnpm exec`), as `yagram init .` where step 1 says so. It writes a starter map and this skill. Git must ignore `node_modules`.
 3. **Follow "Starting a map"** to its end, to the look and the wiring. The starter's boxes and flows are placeholders: none of them stays.
 4. **Tell the user** what the map covers, what you were unsure of, and the commands to run it and check it. On a branch that others' work can overtake, add what step 4 below says of a squash.
@@ -69,7 +69,7 @@ What follows the name says what to do. With nothing after it, look for `map.conf
 **The word is `upgrade`: get the newest version of the package.**
 
 1. Note the version that `yagram --version` prints, then install the latest one, exact, the way the repository has it now. pnpm and Yarn may hold a version back on its first day: then say so, and leave it for tomorrow.
-2. Run `yagram skill`, and read this file again: it may have changed.
+2. Run `yagram skill`, and read this file again: it may have changed, as may those beside it.
 3. Read `CHANGELOG.md` in the installed package, from the version you noted, and do what it asks of a map.
 4. Run `yagram check` and fix what it names.
 5. Tell the user what is new for them. The sentences need no rereading for this, so leave `reviewed` as it is.
@@ -80,16 +80,7 @@ What follows the name says what to do. With nothing after it, look for `map.conf
 
 ## Starting a map
 
-1. **Read before you draw**: the README, the design documents, the manifests, what is deployed and how. Ask the user about what the code cannot tell, such as who runs it.
-2. **Draw the running system** in `system`: a box for each thing that runs or holds data on its own, with its `kind`, and an arrow for each thing that moves. Leave out what never talks to another box. A small system may have four boxes. Past fifteen, join some.
-3. **Choose the catalogs**: the kinds of things that a newcomer asks for by name, such as tables, jobs, routes, commands, events or components. Give each a source, below, and a file of descriptions.
-4. **Hold the flows to something**: `isTold` on routes, jobs, commands and events, and `told`, at the top of the config beside `system`, for the numbered items of the specs, when they are few, some thirty at most, and a newcomer would ask about each. The check then finds what no flow tells. What is too fine for the map goes in `untold`, with the reason, and not in a sentence nobody needs.
-5. **Show the rules of the business**, such as limits, deadlines, prices and who may do what, as `facts` or a `diagram`, for those who run the product. Take them from the code.
-6. **Draw what the flows cannot show** as diagrams: the states of the thing the system is about, the tables, a decision with many outcomes. See "Diagrams".
-7. **Write the flows**, as "Finding every flow" and "Writing so that people follow" say, then run the check until it passes.
-8. **Write the tour**, as "The guided tour" says, once the drawing has settled. Then have both read by an agent that has not seen the code.
-9. **Find the project's design and give the map that look**, as "The page's look" says. A map in the package's own look is not finished, unless the project has no interface.
-10. **Wire it in**: scripts for `check`, `dev` and `build`, and the check in the CI and the push hook that are there, and `yagram due` in a run of its own on a weekly schedule, never on each change. `yagram due` needs all of git's history, and `yagram diff` the commit where the branch began. GitHub's `actions/checkout` fetches both with `fetch-depth: 0`, and the branch is `origin/main` there: `--compare origin/main`. Where there is no CI, don't add one: tell the user that nothing runs them. ESLint and Prettier don't read the map's own `.gitignore`: where the repository has one of them, leave `docs/system-map/dist` out in its config. Add a line that points here to the agents' instructions, or to the README when there are none.
+What to read, what to draw, in which order to write it, and how to wire it in. **Read [starting.md](starting.md), beside this file, when the repository has no map, or still has the starter.** For a map that somebody has written, it is of no use.
 
 **Where the code and a document disagree, the map tells what the code does**, and you tell the user. The same goes for a bug you come across: name it, and leave it.
 
@@ -125,49 +116,7 @@ A repository that is a single package has no workspaces to draw. Show its parts 
 
 ## Diagrams
 
-A diagram names its parts and what leads where. **It has no places**: the package finds them.
-
-```ts
-{
-  kind: "diagram",
-  id: "order-states",
-  title: "Where an order can be",
-  diagram: {
-    kind: "graph",
-    label: "An order waits to be paid, then is sent, or is released",
-    direction: "right",
-    matches: { file: "src/status.ts", list: "ORDER_STATUSES" },
-    nodes: {
-      ordered: { title: "Someone orders", shape: "start" },
-      waiting: { title: "Waiting", shape: "round", code: { file: "src/status.ts", from: "waiting: [" } },
-      paid: { title: "Paid", shape: "round" },
-      released: { title: "Released", shape: "round", names: { jobs: ["release-unpaid"] } },
-    },
-    arrows: [
-      { from: "ordered", to: "waiting" },
-      { from: "waiting", to: "paid", text: "the payment arrives" },
-      { from: "waiting", to: "released", text: "a day passes", isLater: true },
-    ],
-  },
-}
-```
-
-| The question                                  | Draw                                                                                                            |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Which states can it be in, and what moves it? | A `graph` of `round` states between a `start` and an `end`, `"right"` when few                                  |
-| How is this decided?                          | A `graph` with a `decision` for each question, an arrow for each answer, and a `group` for who does it          |
-| What is stored, and how does it relate?       | The catalog of tables with `show: { as: "diagram" }`. For a few tables of a larger model, a `graph` with `rows` |
-| Who talks to whom, in what order?             | A `sequence`. A flow needs none: the page shows each as a sequence already                                      |
-| What does this part depend on?                | A catalog of `codeFolders` or the like with `show: { as: "diagram" }`                                           |
-
-- **Hold it to the code with `matches`** whenever its parts are the members of an array, an enum or a union of strings, or the names of a catalog. The parts' ids are then those names. The check fails on one the code has and the diagram lacks, and the other way round. A `start`, an `end` and a `decision` are never of the list. An object `as const` counts as an enum. A list that is spread, built from another or changed further down in its file cannot be read whole: name the ones that spell their names out, or have a catalog's source read it and match the catalog. An enum inside a class is named with it: `Order.Status`. One of a Rails model goes by its column: `status`, or `Order.status`. When the check says it cannot read all of a list, read that code yourself: leave `matches` out, and give each node or state the `code` it comes from. In Go, name the type: the strings its constants hold are the list (`"pending"`, not `StatusPending`), or their names where they hold numbers, without those made only of others, such as `Latest = V2`.
-- **Otherwise hold its parts one by one**: `names` for what a catalog lists, and `code` for a line it stands on. A part with neither can go stale unseen.
-- **Under fifteen parts, titles under thirty letters.** Split a larger one. A catalog of more than twenty things reads better as a table or as `links`.
-- **`direction: "down"` fits a phone**, and `"right"` only a few short parts.
-- **A section's title is its tab**, so keep it under about twenty letters: "Limits", "A box's size".
-- **`steps` play on a `graph`** as on the system's drawing: `signals` are its arrows' texts, `boxes` its parts' ids. Where two arrows have one text, such as "yes", give each a `signal` of its own and name that.
-- **It says what a flow doesn't.** Don't draw a flow's steps again.
-- Its address is `#diagram/<id>`.
+States, a data model, a decision or who talks to whom are drawn from their parts and arrows alone, without places, and held to the code. **Read [diagrams.md](diagrams.md), beside this file, before you add or change a diagram.** For a word on one, its `label`, `title` and arrow texts are plain sentences like any other.
 
 ## Describing the codebase
 
@@ -192,56 +141,7 @@ export const JOBS: Descriptions = {
 
 ## Sources
 
-A source finds the things of one kind. The package has these:
-
-| Import from `yagram/sources/` | Finds                                                                                                                                                                                                                  |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `workspaces`: `npmWorkspaces` | Every folder with a `package.json` but the root, and which others each imports, by its manifest or its code. A development dependency counts where a module or a stylesheet imports it, and not for a config or a test |
-| `cargo`: `cargoWorkspaces`    | Every crate, and which others it depends on, by its `Cargo.toml`: also by a feature, for one system only, or as the workspace says. What only its tests need does not count                                            |
-| `go`: `goModules`             | Every module, and which others its code imports. It is described by the comment above `module` in its `go.mod`, or by that of its package                                                                              |
-| `go`: `goFolders`             | Things with a folder each in Go, such as the packages under `internal`, and which of the others each imports. Nothing has to be installed                                                                              |
-| `calls`: `namedCalls`         | What a function defines from an object that opens with a literal name: jobs, events, commands. Give `key` when another property than `name` names them: `key: "id"`                                                    |
-| `folders`: `codeFolders`      | Things with a folder each in JavaScript or TypeScript, such as components, and what each imports, through an alias of `tsconfig.json` or `package.json` too                                                            |
-| `indexed`: `indexedFolders`   | Things with a folder each in any language, and which of the others each uses, by the file that `yagram index` writes. In Rust, Python and others where a file is a module, those beside the folders count too          |
-| `documents`: `numberedItems`  | The numbered items under a `##` heading of each Markdown file: `numberedItems({ folder: "docs/specs", heading: "Rules" })`. Use it in `told`, once for each heading                                                    |
-| `documents`: `documents`      | The Markdown files of a folder, by the ending `.md`. Use it in `told`                                                                                                                                                  |
-
-For the connections of a language other than JavaScript, TypeScript and Go, and inside a crate of Rust, use `indexedFolders`, and not a reader of imports of your own. Run the SCIP indexer of the language, such as `rust-analyzer scip .` or `scip-python`, after asking the user where it has to be installed, then `yagram index --scip index.scip`. Run `scip-python` in the project's own environment with everything installed, such as `uv sync --all-packages` and then `uv run npx @sourcegraph/scip-python …`: it leaves out what it cannot import, without a word, so look whether an import you know is in `connections.txt`. Have git ignore the index and commit `connections.txt`. When code changed which file uses which, run both again before the check.
-
-Each thing has a `name`, and can have a `label`, a `description`, a `text` (its code, which `due` and `diff` compare), `uses` (the others it uses: the arrows of a catalog shown as a diagram) and `rows` (such as a table's columns, which that diagram lists).
-
-None of them knows a framework or a library, such as a router or an ORM. For those, write one in the map's folder, for what this repository has and no more. It works for any language, since it is given the names of all files and reads the ones it wants. Read the plainest place that lists the things: a schema snapshot, an OpenAPI file, the folders a router takes its addresses from. This one finds the addresses of a Rust server:
-
-```ts
-import type { Source } from "yagram";
-
-export const ROUTES: Source = {
-  find: ({ files, read }) =>
-    files
-      .filter((file) => file.endsWith(".rs"))
-      .flatMap((file) => {
-        const code = read(file);
-        if (/\.nest\(|web::scope\(/.test(code)) {
-          throw new Error(`${file}: the prefix of its routes is not read yet.`);
-        }
-        return [
-          ...code.matchAll(/\.route\(([^,]*),(?:(?!\.route\(|\n\})[^;])*/g),
-        ].map(([text, address = ""]) => {
-          const name = /^\s*"([^"]+)"$/.exec(address)?.[1];
-          if (name === undefined) {
-            throw new Error(`${file}: a route has no literal address.`);
-          }
-          return { name, text };
-        });
-      }),
-};
-```
-
-- **A source that finds a thing it cannot name must throw**, as this one does, so the map never drops one in silence. So must one that would name it wrongly, such as an address without the prefix of the router it is nested in: where this repository has prefixes, read them too.
-- **Give each thing its `text`**: the code that decides what it does, such as a route's line and its handler, or a job from its first line to its last, without the comments above the next. `yagram diff` names the flows to read again by what changed in it, and without it says nothing of that kind of thing.
-- **Workspaces of another build tool**, such as Maven's modules or .NET's projects, are a `WorkspaceSource`: it returns each one's `path`, `description`, `imports` (the paths of others), `libraries` (outside packages, by name) and `manifest` (the file that describes it).
-- **Tables that only SQL files know** need a source over the files that create them. With no such file, tell them in the database box's `details`.
-- A source may return a `description` too, where the code already holds a good one, such as a docstring. Then the thing needs none in the map's files, and has only one.
+A source finds the things of one kind in the code: workspaces, crates, Go packages, folders and what they import, calls of a function, documents. The package has nine, and a map can have its own for a framework or another language. **Read [sources.md](sources.md), beside this file, before you choose, write or change one**, or when the check says that a source cannot read something.
 
 ## What the check finds, and what it cannot
 
@@ -252,9 +152,12 @@ export const ROUTES: Source = {
 - a place, library, signal or box that is named and does not exist, and boxes that overlap or leave their drawing;
 - a flow or a case that cannot be played: no steps, a step that lights nothing up, two with one `id`;
 - a flow, a case, a step or a tour that is too long to follow;
+- an outside service that the code uses and no box, arrow or flow names, such as Stripe or Sentry. It knows some thirty, by the package or the address of the API, so look for others yourself;
 - everything held to the flows that no flow tells, and everything a flow tells that is gone;
 - a diagram whose parts are not the ones in the code's list, or that names something gone;
 - a line that a step, a box, an arrow or a part shows and that is gone.
+
+A map that is still the starter fails too, since it is about nobody's system. An outside service that is no part of the system, such as one that only a script calls, goes in the system's `outside`, with the reason.
 
 Fix what it names. Never loosen the config to pass, and never name a thing in a flow's `tells` when the flow doesn't tell it: the check trusts the name. What no flow should tell goes in `untold`, with the reason, and with its `list` when another list has the same name.
 
@@ -375,33 +278,7 @@ For a question, this section is all you need of this file.
 
 ## The page's look
 
-**The page looks like the project it maps, and holds no look of its own.** Nobody tells you where that look is: find it first, then write it into the map.
-
-### Finding it
-
-Every project keeps its look somewhere else, so look in this order and stop at the first that holds real, used styles:
-
-1. **What the repository says**: the agents' instructions, the README and any design or brand document. They often name the design system and its rules.
-2. **A package or folder of shared components**, whatever it is called: `ui`, `design-system`, `components`, `kit`, `theme`. Follow the imports of a few real screens to where their button, field and card come from. It can also be a dependency, a component library with the project's theme on it.
-3. **The tokens**: custom properties on `:root`, a Tailwind `@theme` or config, a theme object in TypeScript, Sass or Less variables, a tokens file in JSON.
-4. **The styles that prevail**, when nothing is shared: open the main screens' styles, and count which colours, fonts, sizes, corners and spacing come back most. Take the ones of the product itself, not of an old page, a story, a mail or a test.
-5. **The running product**, when the code does not settle it: open it, and read the computed styles of its page, a heading, its main button, a field and a card, in light and in dark.
-
-Take the names from what is used, since a design system can hold tokens no screen has. When two looks compete, such as a site and an admin, use the one of the main product, and ask the user when that is unclear. Leave the package's look only when the repository has no interface at all, and say so.
-
-Then write down where you found it, in a comment at the top of `theme.css`, for whoever changes it next.
-
-### Using it
-
-- **Its components come first.** `components` in the config names a module that exports `components`, with the design system's own `Button`, `TextInput`, `TextArea` and `Surface`. A `Surface` brings its own padding, and a background, since it can lie over the drawing. Leave out what the design system has not, and type the rest as `Partial<MapComponents>`, from `yagram`. Each takes the props that names and **passes them all to its element**: the page gives its buttons an `aria-pressed` or `aria-disabled` for their state, an `href` where one is a link, and a `className` for their shape and colours in a list. **It must also draw those states**, which many buttons don't: `[aria-pressed="true"]` and `[aria-current="true"]` mark the step, the view or the choice that shows, and `[aria-disabled="true"]` is a button with nothing to do now. Without them nobody sees which step the drawing is on. Add the few lines of CSS to the wrapper, in the design's own colours. It draws `appearance` too: `secondary` is for every button but the one to press next, so a wrapper that drops it makes them all shout. `TextInput` and `TextArea` show the `label` they are given and pass the rest to the field itself. The question bar hides that label and shows the placeholder, so a field whose label stands in the placeholder's place, as Material's does, has to show both. A thin wrapper fits a component that names its props otherwise. One that can't be a link, or whose inline styles win over a class, doesn't fit: leave the package's own in its place, and match it with the tokens. The page is React, so with components of another framework, or none, skip this and match them with the tokens.
-- **Its tokens come next.** `theme` names a stylesheet that loads the design system's and sets the `--map-` tokens from it. Load only what holds tokens and fonts: rules for `body`, `button` or `input` would restyle the map's page too, and break it. Where one file has both, copy the values instead. Name a design token there wherever the project has one. Write a raw value only when the project does, or when its tokens cannot be loaded as CSS, and say in a comment where it comes from. The package's `src/page/theme.css` lists them all, each with a default for light and dark.
-- **With Tailwind 4, let the page's build run it.** Add `@tailwindcss/vite`, at the version of the project's Tailwind, beside yagram, and `plugins: [tailwindcss()]` to the config, then start `yagram dev` again if it runs. `theme.css` imports the project's own stylesheet, the one with `@import "tailwindcss"` and `@theme`, and names with `@source` each folder and file that holds classes: the components', and `./components.tsx`. Tailwind's own reset does the page no harm, being in a layer. Without the plugin the classes mean nothing here: the buttons lose their shape, and `check` can't see it. For Tailwind 3, or another tool with no Vite plugin, copy the values into `theme.css` and leave the package's own components in place.
-- **Its fonts load from the page's own files**, imported by that stylesheet as the project does, never from another site.
-- **Every colour is set for light and for dark** when the project has both. The page follows the reader's system, `prefers-color-scheme`, so colours the project keeps under a class or an attribute, such as `[data-theme="dark"]`, are written again under that. When it has one scheme, set `color-scheme` to it, and the page keeps to that one.
-- **Shown code has colours of its own**, `--map-code-keyword`, `-string`, `-value` and `-name`, each to read on `--map-page`. Use the design's own code theme when it has one, or its few inks: two may share one.
-- `--map-uses` and `--map-used-by` must differ at a glance, each with an ink that reads on it: `--map-on-uses` and `--map-on-used-by`.
-- **Compare it with the product**: put the map beside one of its main screens. The font, the page's colour, the buttons, the fields and the cards should look like one product, and all text must still read well on what is behind it.
-- The drawings' own parts are in the package, drawn with those tokens. Restyle the tokens, not the class names, which change without notice.
+**The page looks like the project it maps, and holds no look of its own.** Its components, tokens and fonts are the project's, set in `theme.css` and `components.tsx`. **Read [look.md](look.md), beside this file, when you start a map, and before you change either of the two.** It says where a project keeps its look, and how the map takes it.
 
 ## Text and places
 

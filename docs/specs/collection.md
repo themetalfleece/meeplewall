@@ -156,8 +156,8 @@ A visitor sees one BGG user's collection as a wall of boxes they can browse, nar
 - 2026-12-26. A key opens and closes a game at once, with no travelling box and no slide, since a keyboard repeats an action often and has no place on screen to follow; "Updated" times are on the reader's clock; a failed first sync leaves no placeholder.
 - 2026-12-29. While BGG is still preparing a collection the page says so, since that wait can now last many minutes.
 - 2026-12-29. A phone's sort and filters open in a dialog in place of a fold over the games, and its search and filter button stay in reach as the games scroll, since a long list leaves both far above. The update time and its refresh button lose their card and take one line.
-- 2026-12-30. A bot check that needs an answer shows next to what asked for it, since at the page's end it took the visitor away from it. The refresh button's icon is the spinner, so waiting shows where the visitor pressed.
 - 2026-12-30. BGG's profile addresses lead to the collection, as its collection addresses do, so either link works with the site's name in place of BGG's.
+- 2026-12-30. A bot check that needs an answer shows next to what asked for it, since at the page's end it took the visitor away from it. The refresh button's icon is the spinner, so waiting shows where the visitor pressed.
 
 ## Proved by
 

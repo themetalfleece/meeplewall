@@ -79,17 +79,22 @@ function centimetresPerUnit(dimensions: VersionDimensions): number {
   if (largestSide <= LARGEST_SIDE_IN_CENTIMETRES) {
     return 1;
   }
-  if (sides.every(Number.isInteger)) {
+  const convertedScale = CENTIMETRES_PER_INCH / MILLIMETRES_PER_CENTIMETRE;
+  if (
+    sides.every(Number.isInteger) ||
+    largestSide * convertedScale > LARGEST_SIDE_IN_CENTIMETRES
+  ) {
     return 1 / MILLIMETRES_PER_CENTIMETRE;
   }
 
-  return CENTIMETRES_PER_INCH / MILLIMETRES_PER_CENTIMETRE;
+  return convertedScale;
 }
 
 /**
  * Converts one version's contributor-entered dimensions to centimetres. A version whose largest
  * side is 15 or less is read as inches, one up to 50 as centimetres and a larger one as
- * millimetres. Returns null for one that is no game box's size in any of them.
+ * millimetres. Returns null for one that is no game box's size in any of them, or whose depth
+ * alone is that large, which is a slip in the depth and says nothing of the unit.
  */
 export function normaliseToCentimetres(
   dimensions: VersionDimensions
@@ -98,6 +103,12 @@ export function normaliseToCentimetres(
   const scale = centimetresPerUnit(dimensions);
   const largestSide = Math.max(length, width, depth);
   const longestSide = largestSide * scale;
+  if (
+    depth > LARGEST_SIDE_IN_CENTIMETRES &&
+    Math.max(length, width) <= LARGEST_SIDE_IN_CENTIMETRES
+  ) {
+    return null;
+  }
   if (
     largestSide > LARGEST_SIDE_IN_CENTIMETRES &&
     (longestSide > LARGEST_SIDE_IN_CENTIMETRES ||

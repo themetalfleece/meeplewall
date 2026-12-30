@@ -121,6 +121,17 @@ describe("normaliseToCentimetres on sizes typed in millimetres", () => {
     expect(size?.depth).toBeCloseTo(4.5);
   });
 
+  it("reads one fractional side among millimetres typed as inches", () => {
+    const size = normaliseToCentimetres({
+      length: 296,
+      width: 296,
+      depth: 70.5,
+    });
+
+    expect(size?.height).toBeCloseTo(29.6);
+    expect(size?.depth).toBeCloseTo(7.05);
+  });
+
   it("keeps a side of exactly 50 in centimetres", () => {
     expect(
       normaliseToCentimetres({ length: 50, width: 40, depth: 10 })
@@ -130,6 +141,7 @@ describe("normaliseToCentimetres on sizes typed in millimetres", () => {
   it.each([
     ["too large in millimetres", { length: 3000, width: 3000, depth: 700 }],
     ["too small in millimetres", { length: 60, width: 60, depth: 10 }],
+    ["with a slip in its depth", { length: 29.5, width: 29.5, depth: 70 }],
   ])("gives no size for one %s", (_case, dimensions) => {
     expect(normaliseToCentimetres(dimensions)).toBeNull();
   });

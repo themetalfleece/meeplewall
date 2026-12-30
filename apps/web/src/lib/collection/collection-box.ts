@@ -59,14 +59,14 @@ export interface CollectionBox {
 }
 
 /**
- * The largest front the collection views draw, about the biggest boxes games come in: a square
- * box is about 300 mm wide, and a tall one about 400 mm high. The views share one scale, set by
+ * The largest front the collection views draw, about the biggest boxes games come in: a big
+ * square box is about 300 mm a side, and a long one about 400 mm on its longer side. The views share one scale, set by
  * the largest box, so a single wrong size on BGG would otherwise shrink every other box to a speck.
  */
-const LARGEST_DRAWN_FRONT_MM = { width: 320, height: 400 };
+const LARGEST_DRAWN_FRONT_MM = { shorterSide: 320, longerSide: 400 };
 
-/** The longest spine the views draw, the height of the tallest front. */
-const LONGEST_DRAWN_SPINE_MM = LARGEST_DRAWN_FRONT_MM.height;
+/** The longest spine the views draw, the longer side of the largest front. */
+const LONGEST_DRAWN_SPINE_MM = LARGEST_DRAWN_FRONT_MM.longerSide;
 
 type BoxedGame = Pick<
   BggGame,
@@ -176,8 +176,8 @@ function drawnFrontOf({ width, height }: { width: number; height: number }): {
 } {
   const shrink = Math.min(
     1,
-    LARGEST_DRAWN_FRONT_MM.width / width,
-    LARGEST_DRAWN_FRONT_MM.height / height
+    LARGEST_DRAWN_FRONT_MM.shorterSide / Math.min(width, height),
+    LARGEST_DRAWN_FRONT_MM.longerSide / Math.max(width, height)
   );
 
   return { width: width * shrink, height: height * shrink };

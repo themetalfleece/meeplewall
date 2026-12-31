@@ -1,6 +1,6 @@
 import {
-  ArrowDownNarrowWideIcon,
   ArrowDownWideNarrowIcon,
+  ArrowUpWideNarrowIcon,
 } from "@meeplewall/ui/Icon";
 import { Button } from "@meeplewall/ui/molecules/Button";
 import { ChoiceGroup } from "@meeplewall/ui/molecules/ChoiceGroup";
@@ -34,7 +34,8 @@ function weightText({ thumb, value }: { thumb: "min" | "max"; value: number }) {
 /**
  * The sort and its direction, and the filters: players, optimal players, play time, weight, rating
  * and tag. Each changes the list as it moves, so nothing is submitted. A filter that is set is
- * drawn apart from one left at "Any".
+ * drawn apart from one left at "Any". The direction's arrow points up for ascending and down for
+ * descending, its lines staying as they are.
  */
 export function FilterControls({
   query,
@@ -66,7 +67,7 @@ export function FilterControls({
           onClick={handlers.handleDirectionClick}
         >
           {isAscending ? (
-            <ArrowDownNarrowWideIcon size={20} />
+            <ArrowUpWideNarrowIcon size={20} />
           ) : (
             <ArrowDownWideNarrowIcon size={20} />
           )}

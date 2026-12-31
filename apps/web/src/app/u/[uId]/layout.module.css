@@ -4,3 +4,10 @@
   margin: 0 auto;
   padding: 24px var(--ds-page-padding-inline) 80px;
 }
+
+/* The top of the document, where the router scrolls to as the collection opens: no size, unseen. */
+.pageTop {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}

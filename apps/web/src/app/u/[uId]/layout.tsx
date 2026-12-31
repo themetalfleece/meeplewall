@@ -15,8 +15,8 @@ interface CollectionLayoutProps extends UserRouteProps {
 
 /**
  * A user's collection, which stays mounted while a game opens beside it, changes or closes, so
- * it keeps its state, its scroll and its 3D wall. The route's page renders nothing on the
- * collection and the game's pane with a game open; each page keeps its own metadata. The split's
+ * it keeps its state, its scroll and its 3D wall. The route's page renders only an unseen
+ * mark at the document's top on the collection, and the game's pane with a game open; each page keeps its own metadata. The split's
  * share streams from the visitor's cookie in a boundary of its own, so the shell stays static.
  *
  * The game route's page and error page are imported so that their code comes with the collection's.

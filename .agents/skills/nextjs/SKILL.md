@@ -105,6 +105,7 @@ In `app/layout.tsx`, always set `metadataBase`, derived from the site URL variab
 
 - An effect that means "the person arrived" (a focus, a scroll, a page view) also runs on a return. Tell the two apart, or accept the repeat on purpose.
 - Two pages' DOM can be in the document at once. Build an element id from the entity it names, reach elements through refs and not `document.querySelector`, and do not expect a marker or script tag a page rendered to leave with it.
+- **A page that renders nothing never scrolls to its top.** The router scrolls to what the changed page itself draws, so where a layout draws everything, the page needs a sizeless element at the document's top (`app/u/[uId]/page.tsx`). Without it a link opens the route as far down as the page before.
 - A menu or dialog left open is still open on return. Close it in a `useLayoutEffect` cleanup.
 
 ## Server components and reads

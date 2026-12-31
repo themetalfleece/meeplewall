@@ -187,3 +187,10 @@ Verdicts: **upstream** (holds for any project on this stack, send it back), **pr
 - **Change:** A rounded, scrolling box with a canvas in it gets a transparent border, and how to see the fault.
 - **Why:** The phone sheet's corners were black on a real GPU only, which no check here shows.
 - **Verdict:** upstream. It holds for any project with a canvas in a sheet.
+
+## An empty page never scrolls to its top
+
+- **Files:** `skills/nextjs/SKILL.md`
+- **Change:** A route whose layout draws everything needs an element of its page's own at the top.
+- **Why:** A collection opened as far down as the page its link was on.
+- **Verdict:** upstream. It holds for any App Router project.

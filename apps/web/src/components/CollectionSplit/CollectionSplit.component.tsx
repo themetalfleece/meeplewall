@@ -17,8 +17,8 @@ import type { CollectionSplitProps } from "./CollectionSplit.types";
 import { GamePane } from "./GamePane.component";
 
 /**
- * The collection with the route's page beside it. On the collection the page is empty and the
- * collection takes the frame. With a game open, from 1200 px the frame widens to the window, up to
+ * The collection with the route's page beside it. On the collection the page holds only an
+ * unseen mark and the collection takes the frame. With a game open, from 1200 px the frame widens to the window, up to
  * 1600 px, and the collection's rail and view sit beside a divider and the game's pane, which
  * takes the share of the room beside the rail the device keeps; below 1200 px the game is a sheet
  * over the collection, which stays shown and usable behind it.

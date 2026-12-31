@@ -197,6 +197,7 @@ Colours, in `Theme/colors/`:
 - `semantic.css` holds only aliases of primitives (`--ds-success` is `--ds-green`), plus shadows built from them.
 - Names are `--ds-<hue>[-<step>][-<alpha>]`. Only ramps have a step (`neutral-000` to `neutral-900`). `<alpha>` is the opacity in percent, zero-padded (`008`, `060`), and is left out at 100.
 - **An alpha token is opaque**: `color-mix(in srgb, <base> N%, <page colour>)`, which equals that opacity composited over the page, so it follows its base. Mix in `srgb`, not `oklch`: browsers composite transparency in sRGB, and an `oklch` mix drifts from the design file's alpha variants. A shadow layer is the one place a colour mixes to `transparent`.
+- **A rounded box that scrolls and holds a canvas gets a transparent border.** On a GPU, Chromium paints its solid background on the scrolled layer and draws that layer as an opaque rectangle, so its corners show black. A border keeps the background on the box. Software rendering, so CI and a default headless run, never shows it: look with `--use-angle=gl --enable-gpu --ignore-gpu-blocklist`.
 - **Base values round-trip to the design file exactly.** Change the design file first, then the value here. Never tune one by eye.
 
 Sizes, in `Theme/sizes/`:

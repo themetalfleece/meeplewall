@@ -612,6 +612,20 @@ describe("CollectionBrowser's search", () => {
     expect(search.type).toBe("search");
   });
 
+  it("is followed by a submit button, where Android's browser stops looking for a next field", () => {
+    renderBrowser();
+    const controls = [
+      ...document.querySelectorAll<HTMLElement>("input, button, a[href]"),
+    ];
+
+    const next =
+      controls[controls.indexOf(inputLabelled("Search names and tags")) + 1];
+
+    expect(next?.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(next?.getAttribute("type")).toBe("submit");
+    expect(next?.closest("form")).toBeNull();
+  });
+
   it("narrows the games as the visitor types, writing the address and announcing once typing pauses", () => {
     vi.useFakeTimers();
     const { pushState, replaceState } = renderBrowser();
@@ -2979,7 +2993,7 @@ describe("CollectionBrowser beside an open game", () => {
 });
 
 describe("CollectionBrowser's rail", () => {
-  it("submits nothing: it holds no form, no submit button and no hidden field", () => {
+  it("submits nothing: it holds no form, no control of one elsewhere and no hidden field", () => {
     renderBrowser();
     const rail = container.querySelector("search");
 
@@ -2987,7 +3001,7 @@ describe("CollectionBrowser's rail", () => {
       "Shelves, search and filters"
     );
     expect(
-      rail?.querySelectorAll('form, [type="submit"], input[type="hidden"]')
+      rail?.querySelectorAll('form, [form], input[type="hidden"]')
     ).toHaveLength(0);
   });
 

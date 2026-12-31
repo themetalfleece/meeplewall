@@ -96,6 +96,7 @@ A visitor sees one BGG user's collection as a wall of boxes they can browse, nar
 - _Copy link_ beside the title copies the collection's plain address, with no shelves, search, filters, sort, view or open game, since the address bar already holds the one with them, and says _Copied_ for two seconds. Where the browser refuses to copy, it shows the link to copy by hand.
 - The view's 3D starts once the page is idle after the flat view shows, and never while the visitor presses, types or scrolls.
 - A collection opened from another page starts at its top, however far down that page was. Back returns to the place that page was left at.
+- A tap on the search field brings the keyboard up without waiting for games not yet drawn.
 - The filters' and the tags' dialogs close from an X in their top corner, the same one that closes an open game, as well as from the button at their foot, Escape and a press beside them. The tags' dialog closes with its button in view, however many picked tags stand above it.
 - _View on BoardGameGeek_ beside the title leads to the same collection there, in a new tab. It hides while a game is open beside the collection, whose own link of that name leads to the game.
 - _Clear filters_ stands on a _Filters_ line over the search, filled with the accent, whenever a search or filter is set. Beside the games that line stays in sight as the filters scroll; on a phone the button is in the filters' dialog.
@@ -235,7 +236,7 @@ The rules on large collections, under Rules and Assumptions: `apps/web/src/compo
 
 The start of the view's 3D under Rules: `apps/web/src/lib/display/quiet-page.test.ts`: "starts once, after the next paint, while the visitor does nothing"; "waits until the visitor has rested after a %s, each one anew"; "waits for the browser's idle moment where it tells of one".
 
-A collection's top as it opens, in Chromium by `apps/web/e2e/page-top.e2e.ts`: _opens a collection at its top from a home page scrolled down, and Back returns to that place_.
+A collection's top as it opens, in Chromium by `apps/web/e2e/page-top.e2e.ts`: _opens a collection at its top from a home page scrolled down, and Back returns to that place_. The tap on the search field: `apps/web/src/components/CollectionBrowser/CollectionBrowser.component.test.tsx`: "is followed by a submit button, where Android's browser stops looking for a next field".
 
 The dialogs' X under Rules: `apps/web/src/components/CollectionBrowser/CollectionBrowser.component.test.tsx`: "closes its dialog from the X in its corner too". The page held still behind one: `apps/web/src/lib/display/still-page.test.tsx`: "holds the page under a finger on the dialog, its backdrop or a list too short to scroll"; "leaves a finger to a list that scrolls, a slider and a pinch"; "leaves a finger to a dialog taller than a short window, which scrolls itself"; "lets a finger move the window where the visitor sees $seen: $canMove"; "holds a finger on the backdrop of a dialog that scrolls itself".
 

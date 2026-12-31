@@ -279,6 +279,8 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
+  // jsdom has none.
+  Element.prototype.scrollIntoView = () => undefined;
   navigation.search = "";
   navigation.params = {};
   navigation.push.mockReset();

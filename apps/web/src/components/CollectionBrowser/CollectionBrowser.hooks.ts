@@ -1039,11 +1039,16 @@ export function useTagDialog({
       activeElement === null ||
       activeElement === document.body ||
       dialogRef.current?.contains(activeElement) === true;
-    if (!isFocusLost) {
+    if (isFocusLost) {
+      openerRef.current?.focus();
+    }
+    if (document.activeElement === openerRef.current) {
+      // The browser gives the button its focus back without scrolling, and the tags picked
+      // meanwhile, which stand above it, may have pushed it out of sight.
+      openerRef.current?.scrollIntoView({ block: "nearest" });
       return;
     }
-    openerRef.current?.focus();
-    if (document.activeElement !== openerRef.current) {
+    if (isFocusLost) {
       fallbackRef.current?.focus();
     }
   }

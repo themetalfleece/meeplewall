@@ -331,6 +331,8 @@
 
 .tagOpener {
   align-self: flex-start;
+  /* Clear of the edge, focus ring included, where the closing dialog brings it into view. */
+  scroll-margin-block: var(--ds-space-4);
 }
 
 /*

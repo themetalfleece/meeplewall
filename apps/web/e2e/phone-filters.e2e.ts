@@ -91,6 +91,27 @@ test("opens the tags over the filters, and comes back to them on Escape", async 
   await expect(tagOpener).toBeFocused();
 });
 
+test("shows the tags' button again once the dialog closes, however many picked tags stand above it", async ({
+  page,
+}) => {
+  await openCollection(page);
+  await filterOpener(page).click();
+  const filters = page.getByRole("dialog", { name: "Sort and filter" });
+  const tagOpener = filters.getByRole("button", { name: "Select tags" });
+  await tagOpener.click();
+  const tags = page.getByRole("dialog", { name: "Select tags" });
+  const checkboxes = tags.getByRole("checkbox");
+  for (let index = 0; index < 12; index += 1) {
+    await checkboxes.nth(index).check();
+  }
+
+  await tags.getByRole("button", { name: "Done" }).click();
+
+  await expect(tags).toBeHidden();
+  await expect(tagOpener).toBeFocused();
+  await expect(tagOpener).toBeInViewport({ ratio: 1 });
+});
+
 test("puts the filters back beside the games when the window widens with their dialog open", async ({
   page,
 }) => {

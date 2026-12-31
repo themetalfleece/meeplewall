@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkExternal } from "@meeplewall/ui/atoms/LinkExternal";
 import { gameLinkAttributes } from "@/lib/game/game-link";
 import { relatedGameHref } from "@/lib/game/game-relations";
 import styles from "./GameDetail.module.css";
@@ -16,10 +17,10 @@ export function RelatedGameLink({
   const href = relatedGameHref(game);
   if (!game.stored) {
     return (
-      <a className={styles.related} href={href} rel="noreferrer">
+      <LinkExternal className={styles.related} href={href}>
         {`${game.name} `}
         <span className={styles.external}>on BGG</span>
-      </a>
+      </LinkExternal>
     );
   }
 

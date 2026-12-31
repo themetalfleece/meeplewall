@@ -1,5 +1,6 @@
-import { ExternalLinkIcon } from "@meeplewall/ui/Icon";
+import { NewTabMark } from "@meeplewall/ui/atoms/NewTabMark";
 import { Button } from "@meeplewall/ui/molecules/Button";
+import { VIEW_ON_BGG_LABEL } from "@/lib/navigation/external-links";
 import styles from "./CollectionBrowser.module.css";
 import type { ViewOnBggProps } from "./CollectionBrowser.types";
 
@@ -9,16 +10,11 @@ import type { ViewOnBggProps } from "./CollectionBrowser.types";
  * while a game is open beside the collection, with its own link to BoardGameGeek.
  */
 export function ViewOnBgg({ href }: ViewOnBggProps) {
-  const label = (
-    <>
-      <ExternalLinkIcon size={16} />
-      View on BoardGameGeek
-    </>
-  );
   if (href === null) {
     return (
       <Button className={styles.viewOnBgg} appearance="secondary" size="sm">
-        {label}
+        {VIEW_ON_BGG_LABEL}
+        <NewTabMark />
       </Button>
     );
   }
@@ -29,8 +25,9 @@ export function ViewOnBgg({ href }: ViewOnBggProps) {
       href={href}
       appearance="secondary"
       size="sm"
+      isExternal
     >
-      {label}
+      {VIEW_ON_BGG_LABEL}
     </Button>
   );
 }

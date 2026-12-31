@@ -42,6 +42,7 @@ import {
   noteRenderersOverlap,
 } from "@/components/GameSheet/GameSheet.hooks";
 import { useForcedColors } from "@/lib/display/forced-colors";
+import { whenPageIsQuiet } from "@/lib/display/quiet-page";
 import { logError } from "@/lib/errors/logger.client";
 import { BoxWallLoader } from "./BoxWallLoader";
 import { READY_LINE_CLEAR_MS } from "./CollectionWall.constants";
@@ -56,6 +57,8 @@ import {
   wallViewOf,
 } from "./CollectionWall.data";
 import type {
+  BoxLift,
+  BoxLiftState,
   CollectionWallState,
   SlotProgress,
   UseWallSlotOptions,
@@ -225,24 +228,12 @@ function useWallPalette({ wanted }: { wanted: boolean }): WallPalette | null {
   }, [snapshot]);
 }
 
-/** Runs `mount` once the browser has painted the commit that asked for it, so the 2D view paints first. */
-function afterNextPaint(mount: () => void): () => void {
-  let timeout: ReturnType<typeof setTimeout> | undefined;
-  const frame = requestAnimationFrame(() => {
-    timeout = setTimeout(mount, 0);
-  });
-
-  return () => {
-    cancelAnimationFrame(frame);
-    clearTimeout(timeout);
-  };
-}
-
 /**
  * The collection view's 3D: whether it shows, from its own store and the shared device verdict,
  * the one switch and line for the whole view, and the wall the slots draw on. The device is
  * checked and the wall's code loaded only once there are games to show and the view turns 3D,
- * and the wall mounts after the 2D view has painted. A wall that cannot draw, a lost context or a
+ * and the wall mounts once the 2D view has painted and the page is quiet, never while the visitor
+ * presses, types or scrolls (`whenPageIsQuiet`). A wall that cannot draw, a lost context or a
  * slow device leaves every slot flat, with the game page's line saying why. Under forced colours
  * the view stays flat with no switch and nothing stored, since a drawn box keeps its own colours.
  * Below 1200 px, a slow verdict the wall's probe reaches in frames it shared with a game's 3D
@@ -373,7 +364,7 @@ export function useCollectionWall({
     }
 
     let mounted: BoxWallHandle | null = null;
-    const cancelMount = afterNextPaint(() => {
+    const cancelMount = whenPageIsQuiet(() => {
       mounted = mountBoxWall({
         container,
         options: {
@@ -485,6 +476,31 @@ export function useCollectionWall({
 }
 
 /**
+ * What turns an entry's box: the pointer over the entry or focus in it, either one. The entry holds
+ * it, so a box built while the pointer is already over its entry takes it.
+ */
+export function useBoxLift(): BoxLiftState {
+  const liftRef = useRef<BoxLift>({
+    hovered: false,
+    focused: false,
+    apply: null,
+  });
+
+  function change(next: Partial<Pick<BoxLift, "hovered" | "focused">>) {
+    const lift = Object.assign(liftRef.current, next);
+    lift.apply?.({ lifted: lift.hovered || lift.focused });
+  }
+
+  return {
+    liftRef,
+    handlePointerEnter: () => change({ hovered: true }),
+    handlePointerLeave: () => change({ hovered: false }),
+    handleFocus: () => change({ focused: true }),
+    handleBlur: () => change({ focused: false }),
+  };
+}
+
+/**
  * Places a slot's box on the view's wall while the wall is mounted, drawing the front the slot
  * shows now, and says whether it has drawn, so the slot hides its own front under it. The wall
  * builds the box only while the slot is within a screen of the window, and the slot places it only
@@ -494,7 +510,7 @@ export function useCollectionWall({
  * draws the title card, or leaves a pouch flat, unlogged. The box is placed again only when what it
  * draws changes, not each time the page is handed equal games.
  */
-export function useWallSlot<Slot extends HTMLElement>({
+export function useWallSlot({
   bggId,
   box,
   imageSrc,
@@ -502,10 +518,10 @@ export function useWallSlot<Slot extends HTMLElement>({
   year,
   tokens,
   view,
-}: UseWallSlotOptions): WallSlot<Slot> {
+  slotRef,
+  liftRef,
+}: UseWallSlotOptions): WallSlot {
   const host = use(WallContext);
-  const slotRef = useRef<Slot>(null);
-  const liftRef = useRef({ hovered: false, focused: false });
   const [status, setStatus] = useState<WallBoxStatus["kind"]>("waiting");
   const handle = host === null ? null : host.handle;
   const card =
@@ -563,17 +579,23 @@ export function useWallSlot<Slot extends HTMLElement>({
       box: placed,
       onStatus: (next) => handleStatus({ element, next }),
     });
-    // A lift asked for before the box was placed, as a pointer already over the slot.
-    const { hovered, focused } = liftRef.current;
-    if (hovered || focused) {
-      handle.setLifted({ element, lifted: true });
+    const lift = liftRef?.current;
+    if (lift !== undefined) {
+      lift.apply = ({ lifted }) => handle.setLifted({ element, lifted });
+      // One asked for before the box was placed, as by a pointer already over the entry.
+      if (lift.hovered || lift.focused) {
+        lift.apply({ lifted: true });
+      }
     }
     return () => {
+      if (lift !== undefined) {
+        lift.apply = null;
+      }
       handle.removeBox(element);
       forgetSlot(element);
       setStatus("waiting");
     };
-  }, [handle, inputKey]);
+  }, [handle, inputKey, slotRef, liftRef]);
 
   // A slot whose card colours the stylesheet leaves unset is never placed, so it counts as failed.
   useEffect(() => {
@@ -584,43 +606,10 @@ export function useWallSlot<Slot extends HTMLElement>({
 
     reportUnsetCard(element);
     return () => forgetSlot(element);
-  }, [handle, isCardUnset]);
-
-  function setLifted() {
-    const element = slotRef.current;
-    const { hovered, focused } = liftRef.current;
-    if (handle !== null && element !== null) {
-      handle.setLifted({ element, lifted: hovered || focused });
-    }
-  }
-
-  function handlePointerEnter() {
-    liftRef.current.hovered = true;
-    setLifted();
-  }
-
-  function handlePointerLeave() {
-    liftRef.current.hovered = false;
-    setLifted();
-  }
-
-  function handleFocus() {
-    liftRef.current.focused = true;
-    setLifted();
-  }
-
-  function handleBlur() {
-    liftRef.current.focused = false;
-    setLifted();
-  }
+  }, [handle, isCardUnset, slotRef]);
 
   return {
-    slotRef,
     isDrawn: handle !== null && status === "drawn",
-    handlePointerEnter,
-    handlePointerLeave,
-    handleFocus,
-    handleBlur,
   };
 }
 

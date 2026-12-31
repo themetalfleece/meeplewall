@@ -1,7 +1,11 @@
 import Link from "next/link";
+import { Button } from "@meeplewall/ui/molecules/Button";
 import { GameBoxViewer } from "@/components/GameBoxViewer/GameBoxViewer.component";
 import { descriptionBlocks } from "@/lib/game/description";
-import { externalLinks } from "@/lib/navigation/external-links";
+import {
+  externalLinks,
+  VIEW_ON_BGG_LABEL,
+} from "@/lib/navigation/external-links";
 import { routes } from "@/lib/navigation/route-params";
 import { ExpansionFor } from "./ExpansionFor.component";
 import { GameCredits } from "./GameCredits.component";
@@ -116,13 +120,14 @@ export function GameDetail({
               View on Meeplewall
             </Link>
           )}
-          <a
-            className={styles.source}
+          <Button
             href={externalLinks.bggGame(game.bggId)}
-            rel="noreferrer"
+            appearance="secondary"
+            size="sm"
+            isExternal
           >
-            View on BoardGameGeek
-          </a>
+            {VIEW_ON_BGG_LABEL}
+          </Button>
         </div>
       </div>
       <RelatedGames

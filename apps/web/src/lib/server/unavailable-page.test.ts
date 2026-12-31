@@ -26,7 +26,7 @@ describe("unavailableResponse", () => {
     );
     expect(html).toContain('<a href="/">Back to the home page</a>');
     expect(html).toContain(
-      '<a href="https://boardgamegeek.com" rel="noreferrer">'
+      '<a href="https://boardgamegeek.com" target="_blank" rel="noopener noreferrer" aria-label="Powered by BGG (opens in a new tab)">'
     );
     expect(html).toContain('alt="Powered by BGG"');
     expect(html).toContain(`<p>${BGG_NOTICE}</p>`);

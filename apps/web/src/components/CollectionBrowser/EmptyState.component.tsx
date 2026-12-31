@@ -1,3 +1,4 @@
+import { LinkExternal } from "@meeplewall/ui/atoms/LinkExternal";
 import { Button } from "@meeplewall/ui/molecules/Button";
 import { externalLinks } from "@/lib/navigation/external-links";
 import styles from "./CollectionBrowser.module.css";
@@ -18,12 +19,12 @@ export function EmptyState({
     return (
       <div className={styles.empty}>
         <p className={styles.emptyMessage}>No games on these shelves yet.</p>
-        <a
+        <LinkExternal
           className={styles.emptyLink}
           href={externalLinks.bggCollection(username)}
         >
           {`${username}'s collection on BoardGameGeek`}
-        </a>
+        </LinkExternal>
       </div>
     );
   }

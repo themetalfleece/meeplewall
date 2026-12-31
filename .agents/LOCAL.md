@@ -166,3 +166,10 @@ Verdicts: **upstream** (holds for any project on this stack, send it back), **pr
 - **Change:** How a version's dimensions are read as inches, centimetres or millimetres.
 - **Why:** Sizes typed in millimetres were stored ten times too large.
 - **Verdict:** project only.
+
+## Long lists, shared links and one close button
+
+- **Files:** `skills/performance/SKILL.md`, `skills/renderer/SKILL.md`, `skills/shared-libraries/SKILL.md`, `skills/ui-primitives/SKILL.md`
+- **Change:** What makes a list of thousands slow to lay out, when the 3D wall starts and which entries have a slot, the external link and close button in the catalogue, `em` for an icon that ends a run of text, and a spine's widest size.
+- **Why:** A large collection held a phone up for seconds on each tap.
+- **Verdict:** undecided. The long list rules hold for any project; the rest names this one.

@@ -21,3 +21,17 @@ export const COLLECTION_3D_STORAGE_KEY = "meeplewall:collection-3d";
 
 /** How many entries at the top of a view load their cover at once and first, for the first paint. */
 export const EAGER_ENTRY_COUNT = 3;
+
+/**
+ * How many entries are built whole before the window is measured, on the server and as the page
+ * hydrates: more than a phone shows at once, in any view but the spine's, whose entries past it wait
+ * for their 3D box alone. A wide window's grid can show a row or two past it, whose covers wait for
+ * the page to hydrate.
+ */
+export const FIRST_NEAR_COUNT = 24;
+
+/** How far past the window, in its heights, entries are built whole when they are measured. */
+export const NEAR_REACH = 1.5;
+
+/** The reach the window must still have on either side, in its heights, before they are measured anew. */
+export const NEAR_REACH_KEPT = 0.75;

@@ -31,6 +31,7 @@ import {
   type CollectionTag,
   searchTags,
 } from "@/lib/collection/collection-search";
+import { CollectionSelection } from "@/lib/collection/collection-selection";
 import {
   type CollectionQuery,
   type CollectionView,
@@ -39,7 +40,6 @@ import {
   type FilterRange,
   parseCollectionQuery,
   parseRatingMinimum,
-  selectCollectionEntries,
   shownView,
   type TagCount,
   WEIGHT_SCALE,
@@ -48,6 +48,7 @@ import {
 import type { CollectionCard } from "@/lib/collection/collections";
 import { isNarrowScreen } from "@/lib/display/narrow-screen";
 import { pinnedBarHeight } from "@/lib/display/pinned-bar";
+import { useStillPage } from "@/lib/display/still-page";
 import { isTouchFirst } from "@/lib/display/touch";
 import { warnStorageWriteFailed } from "@/lib/errors/storage-write-warning";
 import {
@@ -322,13 +323,14 @@ export function useCollectionBrowser({
   // or drawn again when React has time.
   const laggingQuery = useDeferredValue(query);
   const deferredQuery = restoredQuery === query ? query : laggingQuery;
+  const [selection] = useState(() => new CollectionSelection<CollectionCard>());
   // The list is memoised by hand though the React Compiler runs: it re-orders every game, on every
   // key typed, and the compiler skips a component it cannot compile without failing the build.
   const { entries, emptyState } = useMemo(() => {
     if (items === null) {
       return { entries: [], emptyState: null };
     }
-    const shown = selectCollectionEntries({
+    const shown = selection.select({
       records: items,
       tags,
       query: deferredQuery,
@@ -342,7 +344,7 @@ export function useCollectionBrowser({
         shownCount: shown.length,
       }),
     };
-  }, [items, tags, deferredQuery]);
+  }, [items, tags, deferredQuery, selection]);
   // Only a shelf or a pick changes the list, so typing in the search counts nothing again.
   const { shelves: chosenShelves, tags: pickedTags } = query;
   const tagCounts = useMemo(
@@ -381,7 +383,7 @@ export function useCollectionBrowser({
     if (items === null) {
       return;
     }
-    const count = selectCollectionEntries({
+    const count = selection.select({
       records: items,
       tags,
       query: next,
@@ -601,13 +603,14 @@ export function useCollectionBrowser({
   // A link followed while a write is held, such as a game's card clicked within the pause after
   // typing, writes it first, so Back returns to the state the visitor left. It listens on the
   // window in the capture phase, so it runs before every listener on the document, the router's
-  // and the collection's own link handling included. Unmounting only drops the timer: by then
+  // and the collection's own link handling included. A link that opens a new tab leaves the
+  // visitor here, so the write settles in its own time. Unmounting only drops the timer: by then
   // the address may already be the next page's.
   useEffect(() => {
     function handleLinkClick(event: globalThis.MouseEvent) {
       if (
         event.target instanceof Element &&
-        event.target.closest("a[href]") !== null
+        event.target.closest('a[href]:not([target="_blank"])') !== null
       ) {
         flushPending({ isBeforeLink: true });
       }
@@ -854,7 +857,7 @@ export function useTagSearch({
   TagDialogProps,
   "dialogRef" | "tags" | "picked" | "onToggle" | "onClosed"
 >): TagSearch {
-  useCloseWithPage(dialogRef);
+  useModalDialog(dialogRef);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const settleTimer = useRef<number | undefined>(undefined);
@@ -918,12 +921,12 @@ export function useTagSearch({
 }
 
 /**
- * Closes a modal dialog as its page hides or it goes. The router keeps a page it leaves, hidden,
+ * What every modal dialog here needs: the page behind it stays still under a finger, and it closes
+ * as its page hides or it goes. The router keeps a page it leaves, hidden,
  * and a modal left open in it still blocks the next page. Called by the component that renders it.
  */
-function useCloseWithPage(
-  dialogRef: RefObject<HTMLDialogElement | null>
-): void {
+function useModalDialog(dialogRef: RefObject<HTMLDialogElement | null>): void {
+  useStillPage(dialogRef);
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     return () => {
@@ -984,7 +987,7 @@ export function useFilterDialogBody({
   onClearFilters,
 }: Pick<FilterDialogProps, "dialogRef" | "onClearFilters">) {
   const titleRef = useRef<HTMLHeadingElement>(null);
-  useCloseWithPage(dialogRef);
+  useModalDialog(dialogRef);
 
   function handleClear(event: MouseEvent<HTMLAnchorElement>) {
     onClearFilters(event);

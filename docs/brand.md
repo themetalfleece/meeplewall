@@ -56,6 +56,7 @@ The two wish shelves share a colour, and so do the two trade shelves: related sh
 ## How it is used
 
 - **Colour:** the named values above; coral is the only accent, the shelf colours appear only where a shelf is named (its check, its count, an owned badge, a title card), on the picked button of a filter, where the six take turns, and on the home page's drawn shelf of blank boxes.
+- **Icons with one meaning:** a link to another site ends in the external icon and opens a new tab; one round, outlined X, 44 px, closes whatever is open over or beside the page. The small X in a field or on a picked tag clears that alone.
 - **Type:** two clearly different families, Comfortaa for display and Ubuntu for everything read; the scale is C1's four text sizes (14, 16, 20 and 32 px at the default root size).
 - **Layout:** a sticky rail, then the column, then the open game's page beside it behind a divider the visitor drags; on a phone the game is a sheet over the column.
 

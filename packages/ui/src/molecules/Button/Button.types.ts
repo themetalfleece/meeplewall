@@ -42,6 +42,8 @@ export type ButtonAsButtonProps = ButtonLook &
 /** A link drawn as a button, for an action that is also an address. */
 export interface ButtonAsLinkProps extends ButtonLook {
   href: string;
+  /** Whether it leads to another site: it opens in a new tab, says so and ends in the icon. */
+  isExternal?: boolean | undefined;
   /** Marks the link to the state already shown, such as the picked view, drawn as pressed. */
   "aria-current"?: "true" | undefined;
   onClick?: MouseEventHandler<HTMLAnchorElement> | undefined;

@@ -179,6 +179,9 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+/** The link to BGG; what computes a name here drops the no-break space a browser keeps. */
+const BGG_LINK_NAME = /^View it on BGG\s*\(opens in a new tab\)$/;
+
 describe("GameFetch on the server", () => {
   it("heads the page as fetching the game, says it shows on arrival, links to it on BGG and says fetching needs JavaScript", () => {
     const rendered = document.createElement("div");
@@ -194,9 +197,9 @@ describe("GameFetch on the server", () => {
       "It is not on Meeplewall yet. This page shows it as soon as it arrives."
     );
     expect(
-      getByRole(rendered, "link", { name: "View it on BGG" }).getAttribute(
-        "href"
-      )
+      getByRole(rendered, "link", {
+        name: BGG_LINK_NAME,
+      }).getAttribute("href")
     ).toBe("https://boardgamegeek.com/boardgame/99");
     expect(rendered.querySelector("noscript")?.innerHTML).toContain(
       "Fetching this game needs JavaScript."
@@ -421,7 +424,9 @@ describe("GameFetch", () => {
       }).getAttribute("href")
     ).toBe("/");
     expect(
-      queryByRole(container, "link", { name: "View it on BGG" })
+      queryByRole(container, "link", {
+        name: BGG_LINK_NAME,
+      })
     ).toBeNull();
     expect(waitingBlock()).toBe("absent");
     expect(button()).toBeNull();
@@ -442,9 +447,9 @@ describe("GameFetch", () => {
       "BoardGameGeek lists 99 as another kind of item, such as an accessory."
     );
     expect(
-      getByRole(container, "link", { name: "View it on BGG" }).getAttribute(
-        "href"
-      )
+      getByRole(container, "link", {
+        name: BGG_LINK_NAME,
+      }).getAttribute("href")
     ).toBe("https://boardgamegeek.com/thing/99");
     expect(button()).toBeNull();
   });
@@ -469,9 +474,9 @@ describe("GameFetch", () => {
     );
     expect(button()).toBeNull();
     expect(
-      getByRole(container, "link", { name: "View it on BGG" }).getAttribute(
-        "href"
-      )
+      getByRole(container, "link", {
+        name: BGG_LINK_NAME,
+      }).getAttribute("href")
     ).toBe("https://boardgamegeek.com/boardgame/99");
   });
 
@@ -631,7 +636,9 @@ describe("GameFetch", () => {
 
     render();
     await settle();
-    const link = getByRole(container, "link", { name: "View it on BGG" });
+    const link = getByRole(container, "link", {
+      name: BGG_LINK_NAME,
+    });
     link.focus();
     answerPost(status({ state: "not_found", kind: "unknown" }, 404));
     await settle();

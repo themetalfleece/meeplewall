@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LinkExternal } from "@meeplewall/ui/atoms/LinkExternal";
 import { LegalPage } from "@/components/LegalPage/LegalPage.component";
 import { externalLinks, LEGAL_EMAIL } from "@/lib/navigation/external-links";
 import { routes } from "@/lib/navigation/route-params";
@@ -29,14 +30,12 @@ export default function AboutPage() {
       <p>
         Collections, game details, credits, ratings, ranks, player counts,
         expansions, related games and cover images come from{" "}
-        <a href={externalLinks.bggHome} rel="noreferrer">
-          BoardGameGeek
-        </a>
-        , read only through its official XML API with a registered application
+        <LinkExternal href={externalLinks.bggHome}>BoardGameGeek</LinkExternal>,
+        read only through its official XML API with a registered application
         token, and are used under its{" "}
-        <a href={externalLinks.bggXmlApiTerms} rel="noreferrer">
+        <LinkExternal href={externalLinks.bggXmlApiTerms}>
           XML API Terms of Use
-        </a>
+        </LinkExternal>
         . Every game page links back to the game on BoardGameGeek. Meeplewall
         only reads public collections, never asks for a BoardGameGeek password,
         and refreshes a collection automatically when someone views it after it
@@ -73,9 +72,7 @@ export default function AboutPage() {
       <h2>Source code</h2>
       <p>
         The source code is on{" "}
-        <a href={externalLinks.sourceCode} rel="noreferrer">
-          GitHub
-        </a>{" "}
+        <LinkExternal href={externalLinks.sourceCode}>GitHub</LinkExternal>{" "}
         under the MIT license. That license covers the code only, not the game
         data or artwork.
       </p>

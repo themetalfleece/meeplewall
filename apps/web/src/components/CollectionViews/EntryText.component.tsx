@@ -18,6 +18,7 @@ export function EntryText({
   query,
   entry,
   openGameId,
+  isNear,
   onPointerEnter,
   onPointerLeave,
   onFocus,
@@ -35,6 +36,7 @@ export function EntryText({
           bggId: record.bggId,
           name: record.name,
         })}
+        prefetch={isNear ? "auto" : false}
         {...gameLinkAttributes(record)}
         aria-current={openGameId === record.bggId ? "page" : undefined}
         onPointerEnter={onPointerEnter}
@@ -52,6 +54,7 @@ export function EntryText({
           entry={entry}
           openGameId={openGameId}
           isLinked={false}
+          isNear={isNear}
         />
       )}
     </div>

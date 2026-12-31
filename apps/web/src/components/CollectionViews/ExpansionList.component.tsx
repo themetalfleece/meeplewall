@@ -20,6 +20,7 @@ export function ExpansionList({
   entry,
   openGameId,
   isLinked = true,
+  isNear,
 }: ExpansionListProps) {
   const { record, expansions } = entry;
 
@@ -48,6 +49,7 @@ export function ExpansionList({
                 bggId: expansion.bggId,
                 name: expansion.name,
               })}
+              prefetch={isNear ? "auto" : false}
             >
               {expansion.name}
             </Link>

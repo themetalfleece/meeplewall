@@ -13,7 +13,8 @@
   display: grid;
   gap: var(--ds-space-4);
   align-content: start;
-  padding-block: 40px;
+  /* Under the button that closes the game. */
+  padding-block: 48px 40px;
 }
 
 .title {

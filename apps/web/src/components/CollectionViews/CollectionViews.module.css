@@ -294,12 +294,14 @@
   overflow-wrap: break-word;
 }
 
-/* The column: each box in a slot the collection's widest box fills, its text beside it. */
+/*
+ * The column: each box in a slot the collection's widest box fills, its text beside it. A block
+ * list, not a flex one: a flex container measures every entry again each time one changes size,
+ * which on a phone holds up each tap in a collection of thousands.
+ */
 .column {
   --column-box-inline-size: var(--ds-collection-column-box-inline-size);
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-6);
+  display: flow-root;
 }
 
 @media (min-width: 768px) {
@@ -323,6 +325,15 @@
       (3 + var(--entry-expansions)) *
       (var(--entry-line) + var(--ds-space-2))
     );
+}
+
+/* The gap between two entries, whose margins would collapse, less the bleed each takes back. */
+.column > .columnEntry + .columnEntry {
+  margin-block-start: calc(var(--ds-space-6) - 2 * var(--entry-bleed));
+}
+
+.column > .columnEntry:not(:last-child) {
+  margin-block-end: 0;
 }
 
 .columnSlot {
@@ -381,12 +392,15 @@
   overflow-clip-margin: 32px;
 }
 
-/* The spine view: boxes standing side by side on shelves that wrap to fill the width. */
+/*
+ * The spine view: boxes standing side by side on shelves that wrap to fill the width. They wrap as
+ * words of a line do, not as flex items, which would all be measured again each time one changes.
+ */
 .spines {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--ds-space-6) var(--ds-space-1);
+  --shelf-gap: var(--ds-space-6);
+  --spine-gap: var(--ds-space-1);
+
+  margin-block-end: calc(-1 * var(--shelf-gap));
   container-type: inline-size;
 }
 
@@ -394,7 +408,10 @@
 .spineEntry {
   position: relative;
   min-inline-size: var(--ds-button-sm-height);
-  display: flex;
+  margin-block-end: var(--shelf-gap);
+  margin-inline-end: var(--spine-gap);
+  display: inline-flex;
+  vertical-align: bottom;
   flex-direction: column;
   align-items: center;
   gap: var(--ds-space-1);
@@ -406,7 +423,7 @@
  */
 .spine {
   position: relative;
-  max-inline-size: 100cqi;
+  max-inline-size: calc(100cqi - var(--spine-gap));
   block-size: auto;
   display: flex;
   align-items: center;

@@ -1,4 +1,8 @@
 import {
+  NEW_TAB_ATTRIBUTES,
+  NEW_TAB_NOTE,
+} from "@meeplewall/ui/atoms/LinkExternal/constants";
+import {
   BGG_NOTICE,
   BRAND_BACKGROUND_COLOR,
   BRAND_BACKGROUND_COLOR_DARK,
@@ -37,7 +41,7 @@ footer img { display: block; margin-bottom: 12px; }
 <a href="${routes.home()}">Back to the home page</a>
 </main>
 <footer>
-<a href="${externalLinks.bggHome}" rel="noreferrer"><picture><source srcset="/powered-by-bgg-reversed.svg" media="(prefers-color-scheme: dark)"><img src="/powered-by-bgg.svg" alt="Powered by BGG" width="171" height="38"></picture></a>
+<a href="${externalLinks.bggHome}" target="${NEW_TAB_ATTRIBUTES.target}" rel="${NEW_TAB_ATTRIBUTES.rel}" aria-label="Powered by BGG ${NEW_TAB_NOTE}"><picture><source srcset="/powered-by-bgg-reversed.svg" media="(prefers-color-scheme: dark)"><img src="/powered-by-bgg.svg" alt="Powered by BGG" width="171" height="38"></picture></a>
 <p>${BGG_NOTICE}</p>
 </footer>
 </body>

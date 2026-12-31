@@ -1,6 +1,6 @@
 "use client";
 
-import { XIcon } from "@meeplewall/ui/Icon";
+import { CloseButton } from "@meeplewall/ui/molecules/CloseButton";
 import { CLOSE_GAME_LABEL } from "./GameSheet.constants";
 import { useCloseGameButton } from "./GameSheet.hooks";
 import styles from "./GameSheet.module.css";
@@ -14,13 +14,10 @@ export function CloseGameButton({ onClose }: CloseGameButtonProps) {
   const { handleClick } = useCloseGameButton({ onClose });
 
   return (
-    <button
-      type="button"
+    <CloseButton
       className={styles.close}
-      aria-label={CLOSE_GAME_LABEL}
+      label={CLOSE_GAME_LABEL}
       onClick={handleClick}
-    >
-      <XIcon size={20} aria-hidden="true" />
-    </button>
+    />
   );
 }

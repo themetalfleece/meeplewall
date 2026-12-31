@@ -996,6 +996,22 @@ describe("CollectionBrowser's filter by tag", () => {
     expect(shownIds()).toEqual([3]);
   });
 
+  it("closes its dialog from the X in its corner too", () => {
+    renderBrowser();
+    const dialog = container.querySelector("dialog");
+    if (dialog === null) {
+      throw new Error("No dialog");
+    }
+    dialog.setAttribute("open", "");
+    dialog.close = vi.fn();
+
+    act(() => {
+      dialog.querySelector<HTMLButtonElement>("[aria-label=Close]")?.click();
+    });
+
+    expect(dialog.close).toHaveBeenCalledOnce();
+  });
+
   it.each([
     { on: "a touch screen", isCoarse: true, first: "H2" },
     { on: "any other", isCoarse: false, first: "INPUT" },
@@ -1383,7 +1399,7 @@ describe("CollectionBrowser's empty states", () => {
 
     expect(container.textContent).toContain("No games on these shelves yet.");
     expect(
-      button("Alice's collection on BoardGameGeek").getAttribute("href")
+      button("Alice's collection on BoardGameGeek\u00a0").getAttribute("href")
     ).toBe("https://boardgamegeek.com/collection/user/Alice");
     expect(shownIds()).toEqual([]);
   });
@@ -2305,6 +2321,33 @@ describe("CollectionBrowser beside an open game", () => {
     expect(navigation.replace).not.toHaveBeenCalled();
     expect(replaceState.mock.invocationCallOrder[0]).toBeLessThan(
       navigation.push.mock.invocationCallOrder[0] ?? 0
+    );
+  });
+
+  it("lets a held search settle through the router past a link that opens a new tab, so the open game's links still follow it", () => {
+    vi.useFakeTimers();
+    stubMedia(null);
+    openGame("13-catan");
+    const replaceState = vi.spyOn(window.history, "replaceState");
+    enter({
+      control: inputLabelled("Search names and tags"),
+      value: "bra",
+      event: "input",
+    });
+
+    act(() => {
+      container.querySelector<HTMLAnchorElement>('a[target="_blank"]')?.click();
+    });
+    expect(replaceState).not.toHaveBeenCalled();
+    act(() => {
+      vi.runOnlyPendingTimers();
+    });
+
+    expect(navigation.replace).toHaveBeenCalledWith(
+      "/u/Alice/g/13-catan?q=bra",
+      {
+        scroll: false,
+      }
     );
   });
 

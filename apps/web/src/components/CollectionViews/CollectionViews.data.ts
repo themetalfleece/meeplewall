@@ -347,3 +347,28 @@ export function panelPlacementOf({
 
   return { side: "end", roomPx: fromStart + entry.width };
 }
+
+/**
+ * The first of `count` indexes that `isPast` holds for, or `count` where it holds for none. It must
+ * hold for every index after the first it holds for, so only a few are asked.
+ */
+export function firstIndexWhere({
+  count,
+  isPast,
+}: {
+  count: number;
+  isPast: (index: number) => boolean;
+}): number {
+  let low = 0;
+  let high = count;
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    if (isPast(middle)) {
+      high = middle;
+    } else {
+      low = middle + 1;
+    }
+  }
+
+  return low;
+}

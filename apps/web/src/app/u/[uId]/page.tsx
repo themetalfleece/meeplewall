@@ -9,6 +9,7 @@ import {
   searchParamsOf,
   type UserRouteProps,
 } from "@/lib/navigation/route-params";
+import styles from "./layout.module.css";
 
 export async function generateMetadata({
   params,
@@ -36,11 +37,18 @@ async function RequestTimeMarker() {
   return null;
 }
 
-/** The collection alone: the layout draws it, and no game is open beside it. */
+/**
+ * The collection alone: the layout draws it, and no game is open beside it. The router opens a page
+ * at its top only where the page itself draws something to scroll to, so this draws an unseen mark
+ * there. Without it a collection opened as far down as the page its link was on.
+ */
 export default function CollectionPage() {
   return (
-    <Suspense fallback={null}>
-      <RequestTimeMarker />
-    </Suspense>
+    <>
+      <span className={styles.pageTop} aria-hidden="true" />
+      <Suspense fallback={null}>
+        <RequestTimeMarker />
+      </Suspense>
+    </>
   );
 }

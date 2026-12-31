@@ -735,7 +735,11 @@ export class BoxWallScene {
     if (this.#probe?.record(frameMs) === "slow") this.#options.onSlow?.();
   }
 
-  /** Placed in the page by `#placeCanvas`, and transparent to the pointer, so the page's links under it take every click. */
+  /**
+   * Placed in the page by `#placeCanvas`, and transparent to the pointer, so the page's links
+   * under it take every click. The browser never holds the page still by it (`overflow-anchor`):
+   * it covers the window, so it would be picked before the entries, and stays put as they move.
+   */
   static #styleCanvas(canvas: HTMLCanvasElement): void {
     canvas.setAttribute("aria-hidden", "true");
     canvas.style.position = "absolute";
@@ -745,5 +749,6 @@ export class BoxWallScene {
     canvas.style.height = "0px";
     canvas.style.display = "block";
     canvas.style.pointerEvents = "none";
+    canvas.style.setProperty("overflow-anchor", "none");
   }
 }

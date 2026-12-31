@@ -173,3 +173,10 @@ Verdicts: **upstream** (holds for any project on this stack, send it back), **pr
 - **Change:** What makes a list of thousands slow to lay out, when the 3D wall starts and which entries have a slot, the external link and close button in the catalogue, `em` for an icon that ends a run of text, and a spine's widest size.
 - **Why:** A large collection held a phone up for seconds on each tap.
 - **Verdict:** undecided. The long list rules hold for any project; the rest names this one.
+
+## What the page is held still by
+
+- **Files:** `skills/renderer/SKILL.md`
+- **Change:** Why the wall's canvas carries `overflow-anchor: none`.
+- **Why:** The column hopped about 30 px as it was scrolled up in 3D.
+- **Verdict:** project only.

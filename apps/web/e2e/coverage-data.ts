@@ -145,7 +145,11 @@ function bigCollectionGame(index: number): GameInput {
   return {
     ...EMPTY_GAME,
     id: BIG_COLLECTION_FIRST_ID + index,
-    name: `Shelf Filler ${index + 1}`,
+    // Every third name wraps on a phone, so the column cannot guess every entry's height.
+    name:
+      index % 3 === 1
+        ? `Shelf Filler ${index + 1}: The Long Road to the Northern Harbour`
+        : `Shelf Filler ${index + 1}`,
     year: 1980 + (index % 45),
     boxWidthMm: 150 + (index % 6) * 30,
     boxHeightMm: 200 + (index % 5) * 25,

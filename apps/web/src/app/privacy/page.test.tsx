@@ -20,13 +20,15 @@ function readPage<Result>(read: (container: HTMLElement) => Result): Result {
 }
 
 function pageText(): string {
-  return readPage((container) => container.textContent.replaceAll(/\s+/g, " "));
+  return readPage((container) =>
+    container.textContent.replaceAll("\u00a0", "").replaceAll(/\s+/g, " ")
+  );
 }
 
 function linkHref(name: string): string | null {
   return readPage((container) => {
     const link = Array.from(container.querySelectorAll("a")).find(
-      (anchor) => anchor.textContent === name
+      (anchor) => anchor.textContent.trim() === name
     );
 
     return link === undefined ? null : link.getAttribute("href");

@@ -1,12 +1,16 @@
-import { XIcon } from "@meeplewall/ui/Icon";
 import { Button } from "@meeplewall/ui/molecules/Button";
+import { CloseButton } from "@meeplewall/ui/molecules/CloseButton";
 import { clsx } from "clsx";
 import {
   hasSearchOrFilter,
   withoutSearchOrFilter,
 } from "@/lib/collection/collection-state";
 import { routes } from "@/lib/navigation/route-params";
-import { FILTER_DIALOG_LABEL, RAIL_IDS } from "./CollectionBrowser.constants";
+import {
+  CLOSE_DIALOG_LABEL,
+  FILTER_DIALOG_LABEL,
+  RAIL_IDS,
+} from "./CollectionBrowser.constants";
 import { describeGameCount, showGamesLabel } from "./CollectionBrowser.data";
 import { useFilterDialogBody } from "./CollectionBrowser.hooks";
 import styles from "./CollectionBrowser.module.css";
@@ -52,14 +56,7 @@ export function FilterDialog({
           >
             {FILTER_DIALOG_LABEL}
           </h2>
-          <button
-            className={styles.dialogClose}
-            type="button"
-            aria-label="Close"
-            onClick={onClose}
-          >
-            <XIcon size={20} aria-hidden="true" />
-          </button>
+          <CloseButton label={CLOSE_DIALOG_LABEL} onClick={onClose} />
         </div>
         <div className={styles.filterDialogControls}>{children}</div>
         <div className={styles.filterDialogFoot}>

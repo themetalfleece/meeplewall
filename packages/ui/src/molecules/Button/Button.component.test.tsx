@@ -53,6 +53,22 @@ describe("Button", () => {
     expect(link.hasAttribute("type")).toBe(false);
   });
 
+  it("opens a link to another site in a new tab, and says so", () => {
+    const link = render(
+      renderToStaticMarkup(
+        <Button href="https://example.com" isExternal>
+          Example
+        </Button>
+      )
+    );
+
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(
+      link.querySelector('svg[role="img"]')?.getAttribute("aria-label")
+    ).toBe("(opens in a new tab)");
+  });
+
   it("marks the link to the state already shown as current", () => {
     const link = render(
       renderToStaticMarkup(

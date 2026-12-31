@@ -118,3 +118,6 @@ export const VIEW_OPTIONS = COLLECTION_VIEWS.map((view) => ({
   view,
   label: VIEW_LABELS[view],
 }));
+
+/** What the X of the filters' and the tags' dialogs is called. */
+export const CLOSE_DIALOG_LABEL = "Close";

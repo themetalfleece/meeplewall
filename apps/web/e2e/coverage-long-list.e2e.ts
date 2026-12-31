@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { routes } from "../src/lib/navigation/route-params";
 import { test, waitForHydratedEffects } from "./browser";
 import { BIG_COLLECTION_SIZE, BIG_USERNAME } from "./coverage-data";
@@ -40,27 +40,29 @@ async function topGame(
 }
 
 for (const view of VIEWS) {
-  test(`draws only the games near the window in the ${view}, the rest still in the page`, async ({
+  test(`builds only the games near the window whole in the ${view}, the rest still in the page by name and link`, async ({
     page,
   }) => {
     await openView({ page, view });
-    const drawn = () =>
-      page.evaluate(() =>
-        [...document.querySelectorAll("#collection-view [data-box-slot]")].map(
-          (slot) => slot.checkVisibility({ contentVisibilityAuto: true })
-        )
-      );
+    const games = page.locator("#collection-view li[data-entry-id]");
+    const isWhole = (entry: Locator) =>
+      entry
+        .locator("[data-box-slot]")
+        .count()
+        .then((count) => count === 1);
 
-    const atTop = await drawn();
-    expect(atTop).toHaveLength(BIG_COLLECTION_SIZE);
-    expect(atTop.at(0)).toBe(true);
-    expect(atTop.at(-1)).toBe(false);
+    await expect(games).toHaveCount(BIG_COLLECTION_SIZE);
+    await expect(
+      page.locator("#collection-view a[data-game-name]")
+    ).toHaveCount(BIG_COLLECTION_SIZE);
+    expect(await isWhole(games.first())).toBe(true);
+    expect(await isWhole(games.last())).toBe(false);
 
     await page.evaluate(() =>
       window.scrollTo(0, document.documentElement.scrollHeight)
     );
-    await expect.poll(async () => (await drawn()).at(-1)).toBe(true);
-    expect((await drawn()).at(0)).toBe(false);
+    await expect.poll(() => isWhole(games.last())).toBe(true);
+    expect(await isWhole(games.first())).toBe(false);
   });
 
   test(`returns to the same game after a reload deep in the ${view}`, async ({

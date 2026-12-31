@@ -57,6 +57,7 @@ const { COVER_WAIT_MS } = await import(
   "@/components/GameBoxViewer/GameBoxViewer.constants"
 );
 const { viewScaleOf } = await import("./CollectionViews.data");
+const { FIRST_NEAR_COUNT } = await import("./CollectionViews.constants");
 const { default: styles } = await import("./CollectionViews.module.css");
 
 const NO_FLAGS = {
@@ -263,14 +264,17 @@ function render(
     items = ITEMS,
     openGameId = null,
     mode = "visible",
+    state = {},
   }: {
     items?: CollectionCard[];
     openGameId?: number | null;
     /** Whether the router shows the page or keeps it hidden. */
     mode?: "visible" | "hidden";
+    /** What the query names beside the view and the shelves. */
+    state?: Partial<CollectionQuery>;
   } = {}
 ) {
-  const shown = query({ view });
+  const shown = query({ view, ...state });
   act(() => {
     root.render(
       <Activity mode={mode}>
@@ -927,6 +931,223 @@ describe("CollectionView's spine view", () => {
 
     expect(press.defaultPrevented).toBe(false);
     expect(count?.getAttribute("aria-expanded")).toBe("false");
+  });
+});
+
+/**
+ * Lays the list out as rows of `ROW_HEIGHT`, or `rowHeight`, in a window 800 px tall, scrolled by
+ * `top`; both are read at each measure.
+ */
+const ROW_HEIGHT = 100;
+
+function layOutRows(scrolled: {
+  top: number;
+  rowHeight?: number;
+  isHidden?: boolean;
+}) {
+  vi.stubGlobal("innerHeight", 800);
+  // jsdom lays nothing out and reports no rects; only their number is read.
+  vi.spyOn(Element.prototype, "getClientRects").mockImplementation(() =>
+    Object.assign([], { length: scrolled.isHidden ? 0 : 1, item: () => null })
+  );
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
+    function rowRect(this: Element) {
+      const index = [...(this.parentElement?.children ?? [])].indexOf(this);
+      const { top, rowHeight = ROW_HEIGHT } = scrolled;
+      return new DOMRect(0, index * rowHeight - top, 390, rowHeight);
+    }
+  );
+}
+
+/** The names of the entries built whole, first and last, and how many there are. */
+function nearEntries() {
+  const near = entries().flatMap((candidate, index) =>
+    candidate.querySelector("[data-box-slot]") === null ? [] : [index]
+  );
+
+  return { first: near[0], last: near.at(-1), count: near.length };
+}
+
+describe("CollectionView's entries far from the window", () => {
+  const MANY = Array.from({ length: 200 }, (_, index) =>
+    card({
+      bggId: 1000 + index,
+      name: `Game ${String(index).padStart(3, "0")}`,
+      flags: { ...NO_FLAGS, owned: true },
+    })
+  );
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it.each<CollectionViewName>(["column", "grid"])(
+    "are their text and link in the %s, with no cover, and are built whole as the page scrolls to them",
+    (view) => {
+      const scrolled = { top: 0 };
+      layOutRows(scrolled);
+      render(view, { items: MANY });
+
+      // The first render's, which reach far enough past the window's 8 rows.
+      expect(nearEntries()).toEqual({
+        first: 0,
+        last: FIRST_NEAR_COUNT - 1,
+        count: FIRST_NEAR_COUNT,
+      });
+      const far = entry("Game 150");
+      const link = far.querySelector("a");
+      expect(far.querySelector("img, [data-box-slot]")).toBeNull();
+      expect(link?.getAttribute("href")).toContain("/g/1150-game-150");
+      expect(link?.textContent).toContain("Game 150");
+
+      scrolled.top = 150 * ROW_HEIGHT;
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+      });
+
+      expect(far.querySelector("[data-box-slot]")).not.toBeNull();
+      expect(entry("Game 000").querySelector("[data-box-slot]")).toBeNull();
+      // One element as it nears, so focus on it stays.
+      expect(far.querySelector("a")).toBe(link);
+    }
+  );
+
+  it("are measured anew only once the page nears their end", () => {
+    const scrolled = { top: 0 };
+    layOutRows(scrolled);
+    render("column", { items: MANY });
+
+    scrolled.top = 3 * ROW_HEIGHT;
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(nearEntries().last).toBe(FIRST_NEAR_COUNT - 1);
+
+    scrolled.top = 12 * ROW_HEIGHT;
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(nearEntries().last).toBe(32);
+  });
+
+  it("are only those near the window after a view that fits more games in it", () => {
+    const laidOut = { top: 0, rowHeight: 10 };
+    layOutRows(laidOut);
+    render("grid", { items: MANY });
+    expect(nearEntries().count).toBe(MANY.length);
+
+    laidOut.rowHeight = ROW_HEIGHT;
+    render("column", { items: MANY });
+
+    expect(nearEntries().count).toBe(FIRST_NEAR_COUNT);
+  });
+
+  it("ask for a cover that failed to load once, however often they near the window", () => {
+    const scrolled = { top: 0 };
+    layOutRows(scrolled);
+    render("column", {
+      items: MANY.map((game) => ({
+        ...game,
+        box: box({
+          front: {
+            kind: "cover",
+            url: "https://cdn.example.com/covers/1.webp",
+            srcSet: undefined,
+          },
+        }),
+      })),
+    });
+    act(() => {
+      entry("Game 000").querySelector("img")?.dispatchEvent(new Event("error"));
+    });
+    for (const top of [150 * ROW_HEIGHT, 0]) {
+      scrolled.top = top;
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+      });
+    }
+
+    expect(entry("Game 000").querySelector("[data-box-slot]")).not.toBeNull();
+    expect(entry("Game 000").querySelector("img")).toBeNull();
+    expect(entry("Game 001").querySelector("img")).not.toBeNull();
+  });
+
+  it("show the same names and links as the near ones in the spine view", () => {
+    layOutRows({ top: 0 });
+    render("spine", { items: MANY });
+
+    expect(entries()).toHaveLength(200);
+    expect(
+      entry("Game 150").querySelector("a")?.getAttribute("href")
+    ).toContain("/g/1150-game-150");
+  });
+
+  it("start no new wait for a pending cover as they near the window", () => {
+    vi.useFakeTimers();
+    try {
+      const scrolled = { top: 0 };
+      layOutRows(scrolled);
+      render("column", {
+        items: MANY.map((game) => ({
+          ...game,
+          box: box({ front: { kind: "pending" } }),
+        })),
+      });
+      act(() => {
+        vi.advanceTimersByTime(COVER_WAIT_MS);
+      });
+
+      scrolled.top = 150 * ROW_HEIGHT;
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+      });
+
+      const neared = entry("Game 150");
+      expect(neared.querySelector("[data-box-slot]")).not.toBeNull();
+      expect(neared.querySelector("img")).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stay as they were while the page is hidden and its list has no size", () => {
+    const laidOut = { top: 0, rowHeight: ROW_HEIGHT, isHidden: false };
+    layOutRows(laidOut);
+    render("column", { items: MANY });
+
+    laidOut.rowHeight = 0;
+    laidOut.isHidden = true;
+    act(() => {
+      window.dispatchEvent(new Event("resize"));
+    });
+
+    expect(nearEntries().count).toBe(FIRST_NEAR_COUNT);
+  });
+
+  it("link to the new state, as the near ones do, once it changes", () => {
+    layOutRows({ top: 0 });
+    render("column", { items: MANY });
+
+    render("column", { items: MANY, state: { players: 4 } });
+    render("column", { items: MANY, state: { sort: "year" } });
+
+    for (const name of ["Game 000", "Game 150"]) {
+      expect(entry(name).querySelector("a")?.getAttribute("href")).toContain(
+        "sort=year"
+      );
+    }
+  });
+
+  it("keep the open game's entry whole wherever it stands, and once it closes, for its box to travel back to", () => {
+    layOutRows({ top: 0 });
+    render("column", { items: MANY, openGameId: 1150 });
+    const slot = entry("Game 150").querySelector("[data-box-slot]");
+    expect(slot).not.toBeNull();
+
+    render("column", { items: MANY });
+
+    expect(entry("Game 150").querySelector("[data-box-slot]")).toBe(slot);
+    expect(entry("Game 149").querySelector("[data-box-slot]")).toBeNull();
   });
 });
 

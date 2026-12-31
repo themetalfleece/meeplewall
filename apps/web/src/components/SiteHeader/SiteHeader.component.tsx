@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { LinkExternal } from "@meeplewall/ui/atoms/LinkExternal";
 import {
   SkipLink,
   SkipLinkFallback,
@@ -19,13 +20,9 @@ export function SiteHeader() {
       <Link href={routes.home()} className={styles.brand}>
         {SITE_NAME}
       </Link>
-      <a
-        className={styles.credit}
-        href={externalLinks.bggHome}
-        rel="noreferrer"
-      >
+      <LinkExternal className={styles.credit} href={externalLinks.bggHome}>
         Data from BoardGameGeek
-      </a>
+      </LinkExternal>
     </header>
   );
 }

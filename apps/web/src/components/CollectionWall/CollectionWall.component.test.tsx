@@ -351,7 +351,7 @@ async function settle() {
 
 /**
  * Lets the wall's code load and the browser paint, so a wanted wall has mounted. The mount waits
- * for a frame and then a task (`afterNextPaint`), so this waits for one frame and one task asked
+ * for a frame, then a task, on a page no one is using (`whenPageIsQuiet`), so this waits for one frame and one task asked
  * for after it, which run after the mount's own however busy the machine is. A fixed wait alone
  * loses that race on a loaded machine, as under a full `pnpm test`.
  */

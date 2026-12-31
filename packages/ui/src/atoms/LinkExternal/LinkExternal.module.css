@@ -1,0 +1,20 @@
+/* Sized by the text it ends, so it grows with the reader's text size. */
+.icon {
+  flex-shrink: 0;
+  inline-size: 0.875em;
+  block-size: 0.875em;
+  vertical-align: -0.0625em;
+}
+
+/*
+ * Holds a no-break space and the icon. The space keeps to the word before it, and this keeps the
+ * icon to the space, since a browser may break a line beside an image whatever stands there.
+ */
+.tail {
+  white-space: nowrap;
+}
+
+/* Heard, not seen. */
+.note {
+  composes: ds-visually-hidden from global;
+}

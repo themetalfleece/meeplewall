@@ -42,6 +42,7 @@ describe("SiteFooter", () => {
       expect(logo.closest("a")?.getAttribute("href")).toBe(
         "https://boardgamegeek.com"
       );
+      expect(logo.closest("a")?.getAttribute("target")).toBe("_blank");
     }
     expect(container.textContent).toContain(
       "Meeplewall is an independent fan project, not affiliated with or endorsed by BoardGameGeek."
@@ -50,7 +51,9 @@ describe("SiteFooter", () => {
 
   it("links the source code at github.com/themetalfleece/meeplewall", () => {
     expect(
-      getByRole(container, "link", { name: "Source code" }).getAttribute("href")
+      getByRole(container, "link", {
+        name: /^Source code\s*\(opens in a new tab\)$/,
+      }).getAttribute("href")
     ).toBe("https://github.com/themetalfleece/meeplewall");
   });
 });

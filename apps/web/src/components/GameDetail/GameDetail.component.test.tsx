@@ -264,7 +264,7 @@ describe("GameDetail", () => {
     ]);
     expect(linksUnder("Promos (1)")).toEqual([
       {
-        text: "Catan: Frenemies Promo on BGG",
+        text: "Catan: Frenemies Promo on BGG\u00a0",
         href: "https://boardgamegeek.com/boardgame/278",
       },
     ]);
@@ -442,7 +442,7 @@ describe("GameDetail", () => {
     expect(linksUnder("Expansion for")).toEqual([
       { text: "CATAN (1997)", href: "/g/13-catan" },
       {
-        text: "Catan 3D on BGG",
+        text: "Catan 3D on BGG\u00a0",
         href: "https://boardgamegeek.com/boardgame/5",
       },
     ]);
@@ -504,7 +504,7 @@ describe("GameDetail", () => {
       },
       { text: "Catan Junior (1997)", href: "/g/7-catan-junior" },
       {
-        text: "Catan 3D on BGG",
+        text: "Catan 3D on BGG\u00a0",
         href: "https://boardgamegeek.com/boardgame/5",
       },
     ]);

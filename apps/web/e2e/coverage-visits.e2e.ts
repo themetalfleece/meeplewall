@@ -245,9 +245,9 @@ for (const { name, address, bggId } of [
     await page.goto(address);
 
     await expect(
-      page
-        .getByRole("main")
-        .getByRole("link", { name: /^View (it )?on (BGG|BoardGameGeek)$/ })
+      page.getByRole("main").getByRole("link", {
+        name: /^View (it )?on (BGG|BoardGameGeek)\s\(opens in a new tab\)$/,
+      })
     ).toHaveAttribute("href", externalLinks.bggGame(bggId));
   });
 }

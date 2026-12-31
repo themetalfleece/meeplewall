@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LinkExternal } from "@meeplewall/ui/atoms/LinkExternal";
 import { BGG_NOTICE } from "@/lib/config/brand";
 import { externalLinks } from "@/lib/navigation/external-links";
 import { routes } from "@/lib/navigation/route-params";
@@ -8,7 +9,11 @@ import styles from "./SiteFooter.module.css";
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <a className={styles.logo} href={externalLinks.bggHome} rel="noreferrer">
+      <LinkExternal
+        className={styles.logo}
+        href={externalLinks.bggHome}
+        hasIcon={false}
+      >
         {/* BGG's official files, unaltered: the colour logo on a light page, the reversed one on a dark page. CSS shows one. */}
         <Image
           className={styles.logoLight}
@@ -24,14 +29,12 @@ export function SiteFooter() {
           width={171}
           height={38}
         />
-      </a>
+      </LinkExternal>
       <p className={styles.notice}>{BGG_NOTICE}</p>
       <nav className={styles.links} aria-label="Site information">
         <Link href={routes.about()}>About</Link>
         <Link href={routes.privacy()}>Privacy</Link>
-        <a href={externalLinks.sourceCode} rel="noreferrer">
-          Source code
-        </a>
+        <LinkExternal href={externalLinks.sourceCode}>Source code</LinkExternal>
       </nav>
     </footer>
   );

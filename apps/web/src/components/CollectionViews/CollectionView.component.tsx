@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useRef, useState } from "react";
 import {
   type CollectionEntry,
   type CollectionView as CollectionViewName,
@@ -6,6 +6,7 @@ import {
 } from "@/lib/collection/collection-state";
 import type { CollectionCard } from "@/lib/collection/collections";
 import { EAGER_ENTRY_COUNT } from "./CollectionViews.constants";
+import { useFollowedQuery, useNearRange } from "./CollectionViews.hooks";
 import styles from "./CollectionViews.module.css";
 import type { CollectionViewProps } from "./CollectionViews.types";
 import { ColumnEntry } from "./ColumnEntry.component";
@@ -77,9 +78,11 @@ function entryOf(view: CollectionViewName) {
  * within the collection: the column (the default), the grid or the spine view, drawn flat. Every
  * box of a view is at one scale, so their relative sizes show. The game open beside the collection
  * is marked as the current page, a base game or an expansion. While a game is open the view is
- * beside it or under its sheet, so no cover loads ahead of the game's. It is memoised by hand, so a
- * key typed in the rail redraws no entry until the list it shows changes, whether or not the React
- * Compiler could compile its parent.
+ * beside it or under its sheet, so no cover loads ahead of the game's. Only the entries near the
+ * window are built whole: the rest are their text and link, so a collection of thousands sorts and
+ * scrolls as a small one does, and their links take up a new state just after the near ones. It is
+ * memoised by hand, so a key typed in the rail redraws no entry until the list it shows changes,
+ * whether or not the React Compiler could compile its parent.
  */
 export const CollectionView = memo(function CollectionView({
   username,
@@ -90,20 +93,36 @@ export const CollectionView = memo(function CollectionView({
 }: CollectionViewProps) {
   const view = shownView(query);
   const Entry = entryOf(view);
+  const listRef = useRef<HTMLUListElement>(null);
+  const near = useNearRange({ listRef, view, listKey: entries });
+  const farQuery = useFollowedQuery(query);
+  // The game last open. Its entry stays whole once it closes: its box travels back to it, before
+  // the page scrolled to it is measured.
+  const [travelledId, setTravelledId] = useState(openGameId);
+  if (openGameId !== null && openGameId !== travelledId) {
+    setTravelledId(openGameId);
+  }
 
   return (
-    <ul className={listClassOf(view)} aria-label="Games">
-      {entries.map((entry, index) => (
-        <Entry
-          key={entry.record.bggId}
-          isEager={openGameId === null && index < EAGER_ENTRY_COUNT}
-          username={username}
-          query={query}
-          entry={entry}
-          scale={scale}
-          openGameId={openGameIn({ entry, openGameId })}
-        />
-      ))}
+    <ul ref={listRef} className={listClassOf(view)} aria-label="Games">
+      {entries.map((entry, index) => {
+        const isNear =
+          (near.start <= index && index < near.end) ||
+          openGameIn({ entry, openGameId: travelledId }) !== null;
+
+        return (
+          <Entry
+            key={entry.record.bggId}
+            isEager={openGameId === null && index < EAGER_ENTRY_COUNT}
+            isNear={isNear}
+            username={username}
+            query={isNear ? query : farQuery}
+            entry={entry}
+            scale={scale}
+            openGameId={openGameIn({ entry, openGameId })}
+          />
+        );
+      })}
     </ul>
   );
 });

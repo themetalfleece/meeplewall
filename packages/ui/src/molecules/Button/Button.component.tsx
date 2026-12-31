@@ -1,3 +1,5 @@
+import { NEW_TAB_ATTRIBUTES } from "@meeplewall/ui/atoms/LinkExternal/constants";
+import { NewTabMark } from "@meeplewall/ui/atoms/NewTabMark";
 import { clsx } from "clsx";
 import styles from "./Button.module.css";
 import type {
@@ -14,6 +16,7 @@ function LinkButton({
   appearance,
   size,
   className,
+  isExternal = false,
   children,
 }: ButtonAsLinkProps) {
   return (
@@ -25,8 +28,11 @@ function LinkButton({
       data-appearance={appearance}
       data-size={size}
       className={clsx(styles.button, className)}
+      target={isExternal ? NEW_TAB_ATTRIBUTES.target : undefined}
+      rel={isExternal ? NEW_TAB_ATTRIBUTES.rel : undefined}
     >
       {children}
+      {isExternal && <NewTabMark />}
     </a>
   );
 }
@@ -57,7 +63,8 @@ function NativeButton({
 /**
  * Every button. `appearance` and `size` render as data attributes the module matches. With an
  * `href` it renders a link drawn as a button, for an action that also has an address, such as
- * one that works without JavaScript as a plain link; otherwise a `<button>`, `type="button"`
+ * one that works without JavaScript as a plain link, and one to another site (`isExternal`) opens
+ * in a new tab with the external icon at its end; otherwise a `<button>`, `type="button"`
  * unless the caller names another, so it never submits a form by accident.
  */
 export function Button(props: ButtonProps) {

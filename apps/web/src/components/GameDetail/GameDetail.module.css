@@ -313,7 +313,7 @@
   padding-block: 3px;
 }
 
-/* Underlined at rest, as "View on BoardGameGeek" is, so each reads as a link without a hover. */
+/* Underlined at rest, as "View on Meeplewall" is, so each reads as a link without a hover. */
 .related {
   color: var(--ds-text);
   overflow-wrap: anywhere;
@@ -405,6 +405,7 @@
 .sources {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--ds-space-1) var(--ds-space-4);
 }
 

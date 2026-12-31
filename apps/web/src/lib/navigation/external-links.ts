@@ -25,3 +25,6 @@ export const externalLinks = {
   sourceCode: "https://github.com/themetalfleece/meeplewall",
   legalEmail: `mailto:${LEGAL_EMAIL}`,
 };
+
+/** The button from a collection or a game to the same one on BoardGameGeek. */
+export const VIEW_ON_BGG_LABEL = "View on BoardGameGeek";

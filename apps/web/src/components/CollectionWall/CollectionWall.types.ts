@@ -103,16 +103,31 @@ export interface UseWallSlotOptions {
   year: number | null;
   tokens: CardTokens;
   view: WallView;
+  /** The element the box draws over. */
+  slotRef: RefObject<HTMLElement | null>;
+  /** What turns the box (`useBoxLift`); a box without one never turns. */
+  liftRef: RefObject<BoxLift> | undefined;
 }
 
-/** A slot's part in the wall: the element its box draws over, and whether it has drawn. */
-export interface WallSlot<Slot extends HTMLElement> {
-  slotRef: RefObject<Slot | null>;
-  /** The box draws over the slot, so the slot's own front hides. */
-  isDrawn: boolean;
-  /** For the grid: the box turns while the pointer is over it or it has focus, either one. */
+/** Whether an entry's box is turned toward the visitor, and what tells its box. */
+export interface BoxLift {
+  hovered: boolean;
+  focused: boolean;
+  /** Null while the entry has no box on the wall. */
+  apply: ((lift: { lifted: boolean }) => void) | null;
+}
+
+/** An entry's lift, and the handlers its link sets it with. */
+export interface BoxLiftState {
+  liftRef: RefObject<BoxLift>;
   handlePointerEnter: () => void;
   handlePointerLeave: () => void;
   handleFocus: () => void;
   handleBlur: () => void;
+}
+
+/** A slot's part in the wall. */
+export interface WallSlot {
+  /** The box draws over the slot, so the slot's own front hides. */
+  isDrawn: boolean;
 }

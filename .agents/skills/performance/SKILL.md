@@ -77,6 +77,16 @@ For a product screen behind sign-in: trace the main interaction and the navigati
 
 **Cumulative Layout Shift.** Find the element that moved first, then what moved it. The element that shifted is often the victim of something inserted above it.
 
+## Long lists
+
+Learned on a collection of 2,000 games, at 4x CPU slowdown:
+
+- **A list of thousands is a block, never a flex or grid container, where its layout allows.** A flex container measures every item again each time one changes size: 58 ms a layout against 6 for `display: flow-root` with margins, and 275 ms against 9 for wrapping spines laid out as `inline-flex` words of a line. `content-visibility: auto` on the items does not help with that.
+- **`overflow: hidden` on the root behind a dialog lays the whole page out** as the dialog starts to slide. `useStillPage` (`apps/web/src/lib/display/still-page.ts`) holds the page by the touch instead.
+- **Reading a rect after writing a style forces that layout.** Count them in a trace (`Layout` events with few dirty objects and a long duration) before touching script.
+- **Build whole only what is near the window** (`useNearRange`), keep each item's element and size when it is not, and hand an unchanged item the same props (`CollectionSelection`). Start the range over when the layout changes: one measured in a dense view builds hundreds in a sparse one.
+- **What is left of a sort is the reorder itself**: of about 300 ms, a third is React comparing the items and half is the browser moving, styling and laying out 2,000 list items. Opening a modal dialog costs about 85 ms of style and layout, since everything behind it turns inert. Only fewer items in the page would lower either.
+
 ## Real-user monitoring
 
 Lab traces cannot show what real devices and networks do. A project that cares about these numbers reports the vitals from real visits, grouped by route pattern and release, and reads the 75th percentile, never the average.

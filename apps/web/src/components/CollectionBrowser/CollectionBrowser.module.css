@@ -415,16 +415,6 @@
 }
 
 /*
- * A finger on the dialog does not move the page behind it. Only on touch, whose scroll bars take no
- * room: elsewhere the bar would go and the page shift, or its empty room show beside the backdrop.
- */
-@media (hover: none) {
-  :global(html):has(.dialog[open]) {
-    overflow: hidden;
-  }
-}
-
-/*
  * The phone's sort and filters: a sheet from the window's foot, short of its top so the page
  * shows behind, its controls scrolling between its title and its foot. It slides, and its
  * backdrop fades with it.
@@ -496,28 +486,6 @@
   flex-shrink: 0;
 }
 
-.dialogClose {
-  composes: ds-pressable from global;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: var(--ds-button-md-height);
-  block-size: var(--ds-button-md-height);
-  margin-inline-end: calc(-1 * var(--ds-space-2));
-  padding: 0;
-  border: 0;
-  border-radius: var(--ds-radius-control);
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .dialogClose:hover {
-    background: var(--ds-surface-hover);
-  }
-}
-
 /* Quieter than the button beside it, which is the way on. */
 .dialogClear {
   padding-block: var(--ds-space-2);
@@ -525,7 +493,6 @@
   font: var(--ds-text-label);
 }
 
-.dialogClose:focus-visible,
 .dialogClear:focus-visible {
   outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
   outline-offset: calc(-1 * var(--ds-focus-ring-width));
@@ -544,6 +511,14 @@
   padding: var(--ds-space-4);
 }
 
+.tagDialogHead,
+.tagDialogFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+}
+
 .dialogTitle {
   margin: 0;
   font: var(--ds-text-heading);
@@ -556,11 +531,7 @@
 }
 
 .tagDialogFoot {
-  display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ds-space-2);
 }
 
 /* Scrolls by itself, so the field and the button stay in reach. */

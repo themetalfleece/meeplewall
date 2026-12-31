@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { NEW_TAB_ATTRIBUTES } from "@meeplewall/ui/atoms/LinkExternal/constants";
+import { NewTabMark } from "@meeplewall/ui/atoms/NewTabMark";
 import { Button } from "@meeplewall/ui/molecules/Button";
 import { clsx } from "clsx";
 import { BotCheck } from "@/components/Turnstile/Turnstile.component";
@@ -56,10 +58,12 @@ export function GameFetch({ bggId }: GameFetchProps) {
         {/* One element in every state, so a focused link keeps focus as its target changes. */}
         <Link
           href={view.link.href}
-          rel={view.link.external ? "noreferrer" : undefined}
           prefetch={false}
+          target={view.link.external ? NEW_TAB_ATTRIBUTES.target : undefined}
+          rel={view.link.external ? NEW_TAB_ATTRIBUTES.rel : undefined}
         >
           {view.link.label}
+          {view.link.external && <NewTabMark isInText />}
         </Link>
       </div>
       <BotCheck actions={BOT_CHECK_ACTIONS} />

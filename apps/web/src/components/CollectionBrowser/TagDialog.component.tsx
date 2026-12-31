@@ -1,7 +1,12 @@
 import { Button } from "@meeplewall/ui/molecules/Button";
+import { CloseButton } from "@meeplewall/ui/molecules/CloseButton";
 import { TextInput } from "@meeplewall/ui/molecules/TextInput";
 import { clsx } from "clsx";
-import { RAIL_IDS, TAG_DIALOG_LABEL } from "./CollectionBrowser.constants";
+import {
+  CLOSE_DIALOG_LABEL,
+  RAIL_IDS,
+  TAG_DIALOG_LABEL,
+} from "./CollectionBrowser.constants";
 import { describeTagCount, describeTagPicks } from "./CollectionBrowser.data";
 import { useTagSearch } from "./CollectionBrowser.hooks";
 import styles from "./CollectionBrowser.module.css";
@@ -44,15 +49,18 @@ export function TagDialog({
       onClose={handleClosed}
     >
       <div className={styles.tagDialogBody}>
-        {/* Takes the first focus on a touch screen, in place of the field (`useTagDialog`). */}
-        <h2
-          ref={titleRef}
-          className={styles.dialogTitle}
-          id={RAIL_IDS.tagDialogTitle}
-          tabIndex={-1}
-        >
-          {TAG_DIALOG_LABEL}
-        </h2>
+        <div className={styles.tagDialogHead}>
+          {/* Takes the first focus on a touch screen, in place of the field (`useTagDialog`). */}
+          <h2
+            ref={titleRef}
+            className={styles.dialogTitle}
+            id={RAIL_IDS.tagDialogTitle}
+            tabIndex={-1}
+          >
+            {TAG_DIALOG_LABEL}
+          </h2>
+          <CloseButton label={CLOSE_DIALOG_LABEL} onClick={onClose} />
+        </div>
         <TextInput
           ref={searchRef}
           id={RAIL_IDS.tagSearch}

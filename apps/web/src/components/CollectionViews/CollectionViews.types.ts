@@ -4,6 +4,7 @@ import type {
   KeyboardEvent,
   RefObject,
 } from "react";
+import type { BoxLift } from "@/components/CollectionWall/CollectionWall.types";
 import type { CardTokens } from "@/components/GameBoxViewer/GameBoxViewer.types";
 import type { CollectionFront } from "@/lib/collection/collection-box";
 import type {
@@ -35,6 +36,12 @@ export interface CollectionViewProps {
   openGameId: number | null;
 }
 
+/** The entries near the window, by index: from `start` up to `end`, which is not one of them. */
+export interface NearRange {
+  start: number;
+  end: number;
+}
+
 export interface ViewEntryProps {
   username: string;
   query: CollectionQuery;
@@ -42,6 +49,11 @@ export interface ViewEntryProps {
   scale: ViewScale;
   /** Whether the entry is among the first a visitor sees, whose cover loads at once. */
   isEager: boolean;
+  /**
+   * Whether the entry is near the window. One that is not is its text and its link, in the room its
+   * box will take: it loads no cover, takes no slot on the 3D wall and prefetches nothing.
+   */
+  isNear: boolean;
   /**
    * The game open beside the collection where it is this entry's or one of its expansions, else
    * null: the open game's link is the current page, and its box or its line is marked.
@@ -62,6 +74,15 @@ export interface LoadedImage {
   shownSrc: string;
 }
 
+/** What an entry knows of its cover however often its front mounts, from `useCoverMemory`. */
+export interface CoverMemory {
+  /** Whether a pending cover's wait is over. */
+  hasWaitEnded: boolean;
+  /** The image that failed to load, or null. */
+  failedSrc: string | null;
+  onFail: (src: string | null) => void;
+}
+
 /** The image a front shows now, from `useFrontImage`, and what its `<img>` takes. */
 export interface FrontImageState {
   /** Null for the title card. */
@@ -74,6 +95,30 @@ export interface FrontImageState {
   shownSrc: string | null;
   handleError: () => void;
   handleLoad: () => void;
+}
+
+/** What the front of a column or grid entry near the window takes, in its slot. */
+export interface EntryFrontProps
+  extends Pick<ViewEntryProps, "entry" | "isEager"> {
+  tokens: CardTokens;
+  view: "column" | "grid";
+  /** The front's size at the view's scale. */
+  size: CSSProperties;
+  memory: CoverMemory;
+  liftRef: RefObject<BoxLift>;
+}
+
+/** What the room of a column or grid entry's box takes, near the window or not. */
+export interface EntrySlotProps
+  extends Omit<EntryFrontProps, "memory">,
+    Pick<ViewEntryProps, "isNear"> {}
+
+/** What a spine near the window takes to stand on the 3D wall, in the slot its link is. */
+export interface SpineBoxProps extends Pick<ViewEntryProps, "entry"> {
+  tokens: CardTokens;
+  memory: CoverMemory;
+  slotRef: RefObject<HTMLAnchorElement | null>;
+  onDrawnChange: (change: { isDrawn: boolean }) => void;
 }
 
 export interface BoxFrontProps {
@@ -103,6 +148,8 @@ export interface ExpansionListProps {
   openGameId: number | null;
   /** Whether each name links to its page, as by default. Not inside a card that is one link. */
   isLinked?: boolean | undefined;
+  /** Whether the entry is near the window; the links of one that is not prefetch nothing. */
+  isNear: boolean;
 }
 
 /** The spine's expansion list, shown and hidden by its count button. */
@@ -124,7 +171,10 @@ export interface SpineDisclosure {
 
 /** What a card's text takes: its game, and the handlers that turn its box. */
 export interface EntryTextProps
-  extends Pick<ViewEntryProps, "username" | "query" | "entry" | "openGameId"> {
+  extends Pick<
+    ViewEntryProps,
+    "username" | "query" | "entry" | "openGameId" | "isNear"
+  > {
   onPointerEnter: () => void;
   onPointerLeave: () => void;
   onFocus: () => void;

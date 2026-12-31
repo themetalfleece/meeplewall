@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@meeplewall/ui/molecules/Button";
 import { clsx } from "clsx";
@@ -11,10 +11,11 @@ import {
   spineShelfTextOf,
   spineSizeOf,
 } from "./CollectionViews.data";
-import { useEntryBox, useSpineDisclosure } from "./CollectionViews.hooks";
+import { useCoverMemory, useSpineDisclosure } from "./CollectionViews.hooks";
 import styles from "./CollectionViews.module.css";
 import type { ViewEntryProps } from "./CollectionViews.types";
 import { ExpansionList } from "./ExpansionList.component";
+import { SpineBox } from "./SpineBox.component";
 
 /** A spine's accessible name: its title, then the context line and the shelves it sits on. */
 function spineNameOf({
@@ -46,18 +47,20 @@ export function SpineEntry({
   username,
   query,
   entry,
+  isNear,
   openGameId,
 }: ViewEntryProps) {
   const { record, isContext, expansions } = entry;
   const isOpen = openGameId === record.bggId;
   const { box } = record;
   const tokens = entryTokensOf({ card: record, shelves: query.shelves });
-  const { wallSlot } = useEntryBox<HTMLAnchorElement>({
-    record,
-    tokens,
-    view: "spine",
-  });
-  const { slotRef, isDrawn } = wallSlot;
+  const slotRef = useRef<HTMLAnchorElement>(null);
+  const memory = useCoverMemory(box.front);
+  const [isDrawn, setIsDrawn] = useState(false);
+  const handleDrawnChange = useCallback(
+    (change: { isDrawn: boolean }) => setIsDrawn(change.isDrawn),
+    []
+  );
   const {
     isOpen: isListOpen,
     placement,
@@ -93,6 +96,7 @@ export function SpineEntry({
           isDrawn && styles.drawn
         )}
         href={href}
+        prefetch={isNear ? "auto" : false}
         {...gameLinkAttributes(record)}
         aria-current={isOpen ? "page" : undefined}
         // Named as one string, since the hidden parts a name is built from read with a space
@@ -136,6 +140,15 @@ export function SpineEntry({
           )}
         </span>
       </Link>
+      {isNear && (
+        <SpineBox
+          entry={entry}
+          tokens={tokens}
+          memory={memory}
+          slotRef={slotRef}
+          onDrawnChange={handleDrawnChange}
+        />
+      )}
       <div className={styles.spineFoot}>
         {expansions.length > 0 && (
           <>
@@ -172,6 +185,7 @@ export function SpineEntry({
                 query={query}
                 entry={entry}
                 openGameId={openGameId}
+                isNear={isNear}
               />
             </div>
           </>

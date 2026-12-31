@@ -236,7 +236,7 @@
     overflow-y: auto;
     scrollbar-gutter: stable;
     /* Keeps a focused control clear of the button that closes the game. */
-    scroll-padding-block-start: 48px;
+    scroll-padding-block-start: 56px;
     padding-inline-start: var(--ds-space-2);
     /*
      * An overlay scroll bar, as Edge draws, takes no gutter and lies over the pane's edge, so the

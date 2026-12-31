@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LinkExternal } from "@meeplewall/ui/atoms/LinkExternal";
 import { COLLECTION_VIEW_STORAGE_KEY } from "@/components/CollectionBrowser/CollectionBrowser.constants";
 import {
   SPLIT_COOKIE,
@@ -140,9 +141,9 @@ export default function PrivacyPage() {
         person from a bot; most visitors never see it. Other pages never load
         it. When you start a fetch, the server sends your IP address to
         Cloudflare with the check. Meeplewall stores neither. Cloudflare&apos;s{" "}
-        <a href={externalLinks.turnstilePrivacy} rel="noreferrer">
+        <LinkExternal href={externalLinks.turnstilePrivacy}>
           Turnstile privacy policy
-        </a>{" "}
+        </LinkExternal>{" "}
         covers what it does with them.
       </p>
       <p>
@@ -266,9 +267,9 @@ export default function PrivacyPage() {
         anything about you is BoardGameGeek&apos;s image servers, through the
         small pictures that load from them. Page views stay on Meeplewall&apos;s
         own server. Data is fetched from BoardGameGeek, whose own{" "}
-        <a href={externalLinks.bggPrivacy} rel="noreferrer">
+        <LinkExternal href={externalLinks.bggPrivacy}>
           privacy policy
-        </a>{" "}
+        </LinkExternal>{" "}
         covers what you publish there.
       </p>
 
@@ -276,9 +277,9 @@ export default function PrivacyPage() {
       <p>
         To have a collection removed from Meeplewall, send a message on
         BoardGameGeek from that collection&apos;s account to{" "}
-        <a href={externalLinks.bggOperator} rel="noreferrer">
+        <LinkExternal href={externalLinks.bggOperator}>
           {BGG_OPERATOR}
-        </a>
+        </LinkExternal>
         , asking for it. The message shows the account is yours. If you can no
         longer use the account, email{" "}
         <a href={externalLinks.legalEmail}>{LEGAL_EMAIL}</a> with the

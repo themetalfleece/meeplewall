@@ -159,8 +159,12 @@ One section per package under `packages/`, each registered under `packageCatalog
 ### @meeplewall/ui
 
 - `Icon`: the library icons in use, one export each, such as `ArrowDownNarrowWideIcon`.
+- `atoms/LinkExternal`: a link in text to another site: a new tab with `rel="noopener noreferrer"`, the external icon at its end, named "(opens in a new tab)". `hasIcon={false}` for a logo.
+- `atoms/LinkExternal/constants`: `NEW_TAB_ATTRIBUTES` and `NEW_TAB_NOTE`, for a link that is only sometimes external and must stay one element.
+- `atoms/NewTabMark`: that link's icon alone, for the same case; `isInText` keeps it beside the last word.
 - `atoms/Surface`: a card on the surface colour inside the strong edge, the surface radius and the light scheme's shadow, as a `div`, `section` or `article`; its look is under `:where()`, so a caller's class may change its padding or layout.
-- `molecules/Button`: every button, `primary` or `secondary`, `md` or `sm`. With an `href` it is a link drawn as a button, for an action that also has an address, which `aria-current="true"` marks and draws as pressed when it leads to the state already shown; otherwise a `<button>`, `type="button"` unless told otherwise.
+- `molecules/Button`: every button, `primary` or `secondary`, `md` or `sm`. With an `href` it is a link drawn as a button, for an action that also has an address, which `aria-current="true"` marks and draws as pressed when it leads to the state already shown; with `isExternal` it opens in a new tab and ends in the external icon; otherwise a `<button>`, `type="button"` unless told otherwise.
+- `molecules/CloseButton`: the one X that closes a dialog, a sheet or a pane, round, outlined and 44 px; `className` places it.
 - `molecules/Checkbox`: a labelled native checkbox, its tick in `--checkbox-accent` (a shelf's colour) when a parent sets it.
 - `molecules/ChoiceGroup`: one pick from a few short choices, native radios drawn as a grid of small buttons in a fieldset named by its legend; `isSet` marks a pick off its default, the first, and fills it with one of the shelves' colours, by its place.
 - `molecules/RangeSlider`: two native range thumbs on one track in a fieldset named by its legend, with a summary beside it and an optional hint. Each thumb has its own name and `valueText`; a thumb stops at the other (`moveThumb`), where the two meet a pointer drag toward the other's side goes to the other thumb until released (`handedThumb`), while a key moves only the focused thumb, a tap on the track moves the nearer thumb there, and arrows, Home and End come from the browser. Thumbs are `--ds-slider-thumb-size`, at least 24 px. `isSet` marks a range that filters.

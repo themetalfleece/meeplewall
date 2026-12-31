@@ -129,8 +129,14 @@ export function Rail({
             autoComplete="off"
             spellCheck={false}
           />
+          {/*
+           * On Android, Chromium looks for the next field as one is focused, before the keyboard
+           * shows. It stops at a submit button; past this one it would lay out dozens of games
+           * not yet drawn. With no form around it, the type does nothing else.
+           */}
           <Button
             ref={filterDialog.openerRef}
+            type="submit"
             className={styles.filterOpener}
             appearance="secondary"
             aria-haspopup="dialog"

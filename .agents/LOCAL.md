@@ -194,3 +194,10 @@ Verdicts: **upstream** (holds for any project on this stack, send it back), **pr
 - **Change:** A route whose layout draws everything needs an element of its page's own at the top.
 - **Why:** A collection opened as far down as the page its link was on.
 - **Verdict:** upstream. It holds for any App Router project.
+
+## The first tap on a field on Android
+
+- **Files:** `skills/performance/SKILL.md`
+- **Change:** Focusing a field there styles the focusable elements after it, up to a submit button.
+- **Why:** The first tap on the search field waited for games not yet drawn, which no desktop trace shows.
+- **Verdict:** upstream. It holds for any long list after a field.

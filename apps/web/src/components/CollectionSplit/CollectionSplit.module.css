@@ -132,6 +132,12 @@
     /* Past the button that closes the game, which hangs below the bar. */
     scroll-padding-block-start: 56px;
     scroll-padding-block-end: calc(100dvh - var(--sheet-shown));
+    /*
+     * See-through, so the browser paints the background on the sheet and not on what scrolls in
+     * it. With a canvas in the sheet it draws that layer as an opaque rectangle on a GPU, black
+     * where the rounded corners cut it. Forced colours show it, in place of the shadow.
+     */
+    border-block-start: 1px solid transparent;
     border-start-start-radius: var(--ds-radius-surface);
     border-start-end-radius: var(--ds-radius-surface);
     background: var(--ds-page);
@@ -156,13 +162,6 @@
   .pane[data-sheet-closing] {
     pointer-events: none;
     transition: transform var(--ds-duration-sheet-exit) var(--ds-ease);
-  }
-
-  /* The shadow goes under forced colours, so a rule marks the sheet's top edge instead. */
-  @media (forced-colors: active) {
-    .pane {
-      border-block-start: 1px solid CanvasText;
-    }
   }
 
   :global(body):has(.pane[data-open]) {

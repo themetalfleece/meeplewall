@@ -398,6 +398,7 @@ test.describe("on a phone", () => {
       .poll(async () => (await boxOf(paneOf(page))).y)
       .toBeCloseTo(667 * 0.4, 0);
     const barAt = await boxOf(handle);
+    const sheetAt = await boxOf(paneOf(page));
 
     // The game may still be streaming in, so the scroll runs again until its last link shows.
     const lastLink = paneOf(page).getByRole("link", { name: /^Next/ });
@@ -417,7 +418,7 @@ test.describe("on a phone", () => {
     await page.mouse.move(180, grip);
     await page.mouse.down();
     await page.mouse.move(180, grip - 100, { steps: 5 });
-    expect((await boxOf(paneOf(page))).y).toBeCloseTo(barAt.y - 100, 0);
+    expect((await boxOf(paneOf(page))).y).toBeCloseTo(sheetAt.y - 100, 0);
     await page.mouse.move(180, grip - 200, { steps: 5 });
     await page.mouse.up();
     await expect

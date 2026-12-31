@@ -180,3 +180,10 @@ Verdicts: **upstream** (holds for any project on this stack, send it back), **pr
 - **Change:** Why the wall's canvas carries `overflow-anchor: none`.
 - **Why:** The column hopped about 30 px as it was scrolled up in 3D.
 - **Verdict:** project only.
+
+## Black corners on a scrolling sheet
+
+- **Files:** `skills/ui-primitives/SKILL.md`
+- **Change:** A rounded, scrolling box with a canvas in it gets a transparent border, and how to see the fault.
+- **Why:** The phone sheet's corners were black on a real GPU only, which no check here shows.
+- **Verdict:** upstream. It holds for any project with a canvas in a sheet.

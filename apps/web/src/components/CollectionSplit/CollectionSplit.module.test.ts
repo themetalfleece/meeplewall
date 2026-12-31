@@ -65,4 +65,13 @@ describe("CollectionSplit's styles", () => {
       );
     }
   });
+
+  it("keeps the sheet's background off what scrolls in it by a see-through top edge, so its corners are never black", () => {
+    const declarations = declarationsOf({ selector: ".pane" });
+
+    expect(declarations).toContain("background: var(--ds-page);");
+    expect(declarations).toContain(
+      "border-block-start: 1px solid transparent;"
+    );
+  });
 });

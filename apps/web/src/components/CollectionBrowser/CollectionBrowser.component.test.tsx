@@ -1139,6 +1139,17 @@ describe("CollectionBrowser's filter by tag", () => {
 });
 
 describe("CollectionBrowser's sort", () => {
+  it("points the direction's arrow up for ascending and down for descending", () => {
+    renderBrowser({ initialQuery: query({ shelves: ["owned"] }) });
+    const iconOf = () =>
+      directionButton().querySelector("svg")?.getAttribute("class") ?? "";
+    expect(iconOf()).toContain("lucide-arrow-up-wide-narrow");
+
+    act(() => directionButton().click());
+
+    expect(iconOf()).toContain("lucide-arrow-down-wide-narrow");
+  });
+
   it("reorders by the picked sort in its own direction, and turns the order with the toggle", () => {
     const { pushState } = renderBrowser({
       initialQuery: query({ shelves: ["owned", "wishlist"] }),

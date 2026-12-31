@@ -158,7 +158,7 @@ One section per package under `packages/`, each registered under `packageCatalog
 
 ### @meeplewall/ui
 
-- `Icon`: the library icons in use, one export each, such as `ArrowDownNarrowWideIcon`.
+- `Icon`: the library icons in use, one export each, such as `ArrowDownWideNarrowIcon`.
 - `atoms/LinkExternal`: a link in text to another site: a new tab with `rel="noopener noreferrer"`, the external icon at its end, named "(opens in a new tab)". `hasIcon={false}` for a logo.
 - `atoms/LinkExternal/constants`: `NEW_TAB_ATTRIBUTES` and `NEW_TAB_NOTE`, for a link that is only sometimes external and must stay one element.
 - `atoms/NewTabMark`: that link's icon alone, for the same case; `isInText` keeps it beside the last word.
